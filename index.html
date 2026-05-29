@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Operator | Execution Loops in Production</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --surface: #131a26;
+            --border: #1e293b;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        header {
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px dashed var(--border);
+            margin: 30px 0;
+        }
+        ul {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+        li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        li strong {
+            color: var(--text);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--text);
+            font-weight: 600;
+        }
+        td {
+            color: var(--text-muted);
+        }
+        td strong {
+            color: var(--text);
+        }
+        blockquote {
+            background-color: var(--surface);
+            border-left: 3px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        blockquote p {
+            color: var(--text);
+            margin-bottom: 0;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footer-links {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>agentoperator.io</h1>
+        <p style="color: var(--text); font-weight: 600;">The AI infrastructure is built. Now it needs to be run.</p>
+    </header>
+
+    <main>
+        <p>Foundational models are cheap, fast, and highly capable. But models do not run businesses. Workflows do.</p>
+        <p>I don't sell AI strategy slides or build foundational models from scratch. I build and deploy autonomous agent loops that execute production workloads.</p>
+
+        <hr>
+
+        <h2>What an Agent Operator Does</h2>
+        <ul>
+            <li><strong>Orchestration over Infrastructure:</strong> Moving the plan out of the context window and into deterministic execution code.</li>
+            <li><strong>Parallel Execution Loops:</strong> Designing multi agent systems that fan out, execute subtasks, and run adversarial verification until results converge.</li>
+            <li><strong>Production Deployment:</strong> Wiring Claude API, custom MCP servers, and Node.js/Express layers into live business environments.</li>
+        </ul>
+
+        <hr>
+
+        <h2>Active Systems</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Focus</th>
+                    <th>Stack</th>
+                    <th>Live Demo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Sella</strong></td>
+                    <td>Conversational sales agent for e-commerce</td>
+                    <td>Node.js, Claude API, WhatsApp</td>
+                    <td><a href="https://whatsapp-sales.vercel.app" target="_blank">whatsapp-sales.vercel.app</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ScoutHalo</strong></td>
+                    <td>Real-time location intelligence for visual production</td>
+                    <td>Vercel, Location DB, Weather API</td>
+                    <td><a href="https://scouthalo.vercel.app" target="_blank">scouthalo.vercel.app</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <blockquote>
+            <p>"You don't need a PhD to deploy agents. You need to understand how the business workflow actually loops in production."</p>
+        </blockquote>
+
+        <hr>
+
+        <h2>Work With Me</h2>
+        <p>Building from Montevideo, operating globally. Open to remote contract roles or core execution teams in San Francisco and New York.</p>
+        <p><strong>Inbound:</strong> facundo@agentoperator.io</p>
+        <p class="footer-links">
+            <strong>Signal:</strong> 
+            <a href="https://linkedin.com/in/facundo-franco" target="_blank">LinkedIn</a> / 
+            <a href="https://x.com/facundofranco_" target="_blank">X</a>
+        </p>
+    </main>
+</div>
+
+</body>
+</html>
