@@ -1,189 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agent Operator | Execution Loops in Production</title>
-    <style>
-        :root {
-            --bg: #0b0f19;
-            --surface: #131a26;
-            --border: #1e293b;
-            --text: #e2e8f0;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-            font-size: 14px;
-            line-height: 1.6;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-        }
-        header {
-            margin-bottom: 40px;
-        }
-        h1 {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-        h2 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-top: 30px;
-            margin-bottom: 16px;
-            color: var(--text);
-        }
-        p {
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-        hr {
-            border: 0;
-            border-top: 1px dashed var(--border);
-            margin: 30px 0;
-        }
-        ul {
-            list-style-type: none;
-            margin-bottom: 20px;
-        }
-        li {
-            margin-bottom: 12px;
-            position: relative;
-            padding-left: 20px;
-            color: var(--text-muted);
-        }
-        li::before {
-            content: ">";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-        }
-        li strong {
-            color: var(--text);
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 13px;
-        }
-        th, td {
-            text-align: left;
-            padding: 10px;
-            border-bottom: 1px solid var(--border);
-        }
-        th {
-            color: var(--text);
-            font-weight: 600;
-        }
-        td {
-            color: var(--text-muted);
-        }
-        td strong {
-            color: var(--text);
-        }
-        blockquote {
-            background-color: var(--surface);
-            border-left: 3px solid var(--accent);
-            padding: 15px;
-            margin: 20px 0;
-            font-style: italic;
-        }
-        blockquote p {
-            color: var(--text);
-            margin-bottom: 0;
-        }
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .footer-links {
-            margin-top: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Operator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #ECE7DD;
+    --paper-dim: #b8b2a4;
+    --paper-faint: #6f6a5e;
+    --gold: #BA7517;
+    --line: rgba(236,231,221,0.12);
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+ 
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+ 
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+ 
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+  }
+  .topbar .mark { color: var(--paper); letter-spacing: 3px; }
+  .topbar .gold { color: var(--gold); }
+ 
+  .hero {
+    padding: 90px 0 70px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: rise 0.9s ease 0.1s forwards;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 7vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+  }
+  .hero h1 .em { font-style: italic; color: var(--gold); }
+  .hero h1 span { display: block; opacity: 0; animation: rise 0.9s ease forwards; }
+  .hero h1 span:nth-child(1) { animation-delay: 0.25s; }
+  .hero h1 span:nth-child(2) { animation-delay: 0.4s; }
+  .hero h1 span:nth-child(3) { animation-delay: 0.55s; }
+ 
+  .hero-sub {
+    max-width: 540px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--paper-dim);
+    opacity: 0;
+    animation: rise 0.9s ease 0.8s forwards;
+  }
+ 
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  .sec-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sec-label::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+ 
+  .lead {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(24px, 3.4vw, 38px);
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    margin-bottom: 28px;
+  }
+  .lead .gold { color: var(--gold); font-style: italic; }
+  p.body {
+    font-size: 14px;
+    line-height: 1.95;
+    color: var(--paper-dim);
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+ 
+  .cycle {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 20px;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+  .epoch {
+    background: var(--ink);
+    padding: 40px 28px;
+    position: relative;
+    transition: background 0.4s ease;
+  }
+  .epoch:hover { background: #141414; }
+  .epoch .year {
+    font-family: 'Fraunces', serif;
+    font-size: 46px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+    color: var(--paper);
+  }
+  .epoch.now .year { color: var(--gold); }
+  .epoch .what {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin-bottom: 12px;
+  }
+  .epoch .desc {
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--paper-faint);
+  }
+  .epoch.now::before {
+    content: 'NOW';
+    position: absolute;
+    top: 18px; right: 18px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 3px 8px;
+  }
+ 
+  .def-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    margin-top: 8px;
+  }
+  .def-grid .col h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .def-grid .col p {
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: var(--paper-dim);
+  }
+ 
+  .principles { list-style: none; margin-top: 8px; }
+  .principles li {
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 28px;
+    align-items: baseline;
+  }
+  .principles li:last-child { border-bottom: 1px solid var(--line); }
+  .principles .n {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .principles .t {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(18px, 2.4vw, 26px);
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+    color: var(--paper);
+  }
+  .principles .t small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--paper-faint);
+    margin-top: 12px;
+    letter-spacing: 0;
+  }
+ 
+  .closer { padding: 110px 0; text-align: left; }
+  .closer .big {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(30px, 5vw, 58px);
+    line-height: 1.18;
+    letter-spacing: -1px;
+    margin-bottom: 44px;
+  }
+  .closer .big .gold { color: var(--gold); font-style: italic; }
+  .closer-meta {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--paper-faint);
+    line-height: 2.2;
+  }
+  .closer-meta a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 1px; }
+  .closer-meta a:hover { color: var(--gold); }
+ 
+  footer {
+    padding: 36px 0 60px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+ 
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+ 
+  @media (max-width: 720px) {
+    .cycle { grid-template-columns: 1fr; }
+    .def-grid { grid-template-columns: 1fr; gap: 36px; }
+    .principles li { grid-template-columns: 40px 1fr; gap: 18px; }
+    section { padding: 60px 0; }
+    .hero { padding: 60px 0 50px; }
+  }
+</style>
 </head>
 <body>
-
-<div class="container">
-    <header>
-        <h1>agentoperator.io</h1>
-        <p style="color: var(--text); font-weight: 600;">The AI infrastructure is built. Now it needs to be run.</p>
-    </header>
-
-    <main>
-        <p>Foundational models are cheap, fast, and highly capable. But models do not run businesses. Workflows do.</p>
-        <p>I don't sell AI strategy slides or build foundational models from scratch. I build and deploy autonomous agent loops that execute production workloads.</p>
-
-        <hr>
-
-        <h2>What an Agent Operator Does</h2>
-        <ul>
-            <li><strong>Orchestration over Infrastructure:</strong> Moving the plan out of the context window and into deterministic execution code.</li>
-            <li><strong>Parallel Execution Loops:</strong> Designing multi agent systems that fan out, execute subtasks, and run adversarial verification until results converge.</li>
-            <li><strong>Production Deployment:</strong> Wiring Claude API, custom MCP servers, and Node.js/Express layers into live business environments.</li>
-        </ul>
-
-        <hr>
-
-        <h2>Active Systems</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Focus</th>
-                    <th>Stack</th>
-                    <th>Live Demo</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Sella</strong></td>
-                    <td>Conversational sales agent for e-commerce</td>
-                    <td>Node.js, Claude API, WhatsApp</td>
-                    <td><a href="https://whatsapp-sales.vercel.app" target="_blank">whatsapp-sales.vercel.app</a></td>
-                </tr>
-                <tr>
-                    <td><strong>ScoutHalo</strong></td>
-                    <td>Real-time location intelligence for visual production</td>
-                    <td>Vercel, Location DB, Weather API</td>
-                    <td><a href="https://scouthalo.vercel.app" target="_blank">scouthalo.vercel.app</a></td>
-                </tr>
-            </tbody>
-        </table>
-
-        <blockquote>
-            <p>"You don't need a PhD to deploy agents. You need to understand how the business workflow actually loops in production."</p>
-        </blockquote>
-
-        <hr>
-
-        <h2>Work With Me</h2>
-        <p>Building from Montevideo, operating globally. Open to remote contract roles or core execution teams in San Francisco and New York.</p>
-        <p><strong>Inbound:</strong> facundo@agentoperator.io</p>
-        <p class="footer-links">
-            <strong>Signal:</strong> 
-            <a href="https://linkedin.com/in/facundo-franco" target="_blank">LinkedIn</a> / 
-            <a href="https://x.com/facundofranco_" target="_blank">X</a>
+ 
+<div class="wrap">
+ 
+  <div class="topbar">
+    <span class="mark">AGENT<span class="gold">·</span>OPERATOR</span>
+    <span>EST. 2026</span>
+  </div>
+ 
+  <header class="hero">
+    <p class="eyebrow">The Category</p>
+    <h1>
+      <span>The model is</span>
+      <span>a commodity.</span>
+      <span>The <span class="em">operator</span> is not.</span>
+    </h1>
+    <p class="hero-sub">
+      Every decade, a new layer of the economy opens up to people who move first.
+      Software did it once. Expertise did it again. Now it's agent labor.
+      The Agent Operator is who runs that layer.
+    </p>
+  </header>
+ 
+  <section>
+    <p class="sec-label">The Thesis</p>
+    <p class="lead">
+      The same window opens every ten years. <span class="gold">Different capability, same timing.</span>
+    </p>
+    <p class="body">
+      A new layer of the economy gets unlocked for independent operators on a roughly ten year clock.
+      Each time, a capability that used to require a company, a budget, and a team collapses into something
+      one capable person can wield. The people who recognize the window early own the decade.
+    </p>
+ 
+    <div class="cycle">
+      <div class="epoch reveal">
+        <div class="year">2006</div>
+        <div class="what">Software</div>
+        <div class="desc">Building and shipping software stops requiring a company. One person can put a product in front of the world.</div>
+      </div>
+      <div class="epoch reveal">
+        <div class="year">2016</div>
+        <div class="what">Expertise</div>
+        <div class="desc">Knowledge and consulting get democratized. Distribution and a laptop turn one operator into a business.</div>
+      </div>
+      <div class="epoch now reveal">
+        <div class="year">2026</div>
+        <div class="what">Agent Labor</div>
+        <div class="desc">Autonomous agents become deployable work. The bottleneck is no longer the model. It's the operator who runs it.</div>
+      </div>
+    </div>
+  </section>
+ 
+  <section>
+    <p class="sec-label">The Role</p>
+    <p class="lead">The human layer between the AI and the outcome.</p>
+    <div class="def-grid">
+      <div class="col reveal">
+        <h3>What it is not</h3>
+        <p>
+          Not a prompt. Not a strategy deck. Not a foundational model.
+          Not a vendor selling you software that half fits and locks you in.
+          The work is not theoretical and it does not stop at the demo.
         </p>
-    </main>
+      </div>
+      <div class="col reveal">
+        <h3>What it is</h3>
+        <p>
+          The judgment to know which process to automate first, the skill to make
+          the system reliable, and the discipline to keep it running in a real
+          business after the novelty wears off. The model is given. The operator
+          is the scarce part.
+        </p>
+      </div>
+    </div>
+  </section>
+ 
+  <section>
+    <p class="sec-label">What the Operator Knows</p>
+    <ul class="principles">
+      <li class="reveal">
+        <span class="n">01</span>
+        <span class="t">The bottleneck was never the model.
+          <small>Foundational models are cheap, fast, and capable. The hard part is that nobody wrote down how decisions actually get made. Getting that out of people's heads is the first job.</small>
+        </span>
+      </li>
+      <li class="reveal">
+        <span class="n">02</span>
+        <span class="t">A demo is not a deployment.
+          <small>Anything works in a controlled environment. The operator builds for the edge cases, the 2am failures, and the workflows that only exist because someone once figured them out.</small>
+        </span>
+      </li>
+      <li class="reveal">
+        <span class="n">03</span>
+        <span class="t">Judgment compounds. Models reset.
+          <small>The next model will be better than the one you used today. What carries forward is the scar tissue of knowing where agents break and how to stop it.</small>
+        </span>
+      </li>
+    </ul>
+  </section>
+ 
+  <section class="closer reveal">
+    <p class="sec-label">The Window</p>
+    <p class="big">
+      The infrastructure is built.<br>
+      Now it needs to be <span class="gold">run.</span>
+    </p>
+    <div class="closer-meta">
+      A field record of the work, the lessons, and the playbook for operating agents in production.<br>
+      Building the category in public.<br><br>
+      <a href="https://x.com/facundofranco_" target="_blank">X / @facundofranco_</a> &nbsp;·&nbsp;
+      <a href="https://linkedin.com/in/facundo-franco" target="_blank">LinkedIn</a>
+    </div>
+  </section>
+ 
+  <footer>
+    <span>AGENTOPERATOR.IO</span>
+    <span>The Category · Est. 2026</span>
+  </footer>
+ 
 </div>
-
+ 
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), (i % 3) * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+ 
 </body>
 </html>
