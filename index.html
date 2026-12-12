@@ -191,12 +191,6 @@
   .prose p + p { margin-top: 1.1em; }
   .prose p { hanging-punctuation: first; }
 
-  .marker {
-    font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase;
-    display: inline-block; padding: 0.2rem 0.45rem; margin-right: 0.5rem; vertical-align: 0.18em;
-    border: 1px solid var(--rule); color: var(--muted); border-radius: 2px;
-  }
-  .marker.view { border-color: var(--accent); color: var(--accent); }
 
   .pull {
     margin: 3rem 0;
@@ -237,6 +231,10 @@
   .facts dt { font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .45rem; }
   .facts dd { font-family: var(--display); font-weight: 400; font-size: 1.15rem; line-height: 1.3; }
   .facts dd small { display: block; font-family: var(--text); font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+  .facts.stats { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 2rem; margin-top: 2rem; }
+  .facts.stats dd { font-size: clamp(1.6rem, 1.2rem + 1.1vw, 2.25rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: lining-nums; white-space: nowrap; }
+  .facts.stats dd small { white-space: normal; letter-spacing: 0; }
+  .facts.stats .wide dd { white-space: normal; }
   h3.sub { font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.01em; margin: 3rem 0 1rem; }
 
   /* Conversation */
@@ -280,7 +278,7 @@
     .grid { grid-template-columns: 1fr; gap: 1.25rem; }
     .side { display: flex; align-items: baseline; gap: 1rem; }
     .side .num { font-size: 2rem; margin: 0; }
-    .facts { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 1.5rem; }
+    .facts, .facts.stats { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 1.5rem; }
     .nav { display: none; }
   }
   @media (max-width: 560px) {
@@ -331,14 +329,14 @@
       <div class="main">
         <h2 id="h-thesis">From writing software to <em>directing</em> it.</h2>
         <div class="prose">
-          <p><span class="marker">Observed</span>Coding agents can now read a codebase, plan a change, write it, run the tests and report back. They make mistakes, they need context, and they work best on well defined tasks. But they work, and several of them can run at the same time on the same project.</p>
-          <p><span class="marker view">My view</span>When that is true, the scarce input in building software changes. It is less about how fast one person can type code and more about how well one person can decide what should exist, break it into work an agent can do, and judge whether the result is right. The models will keep improving and keep getting cheaper. The judgment that points them at the right problem does not come in the box.</p>
+          <p>Coding agents can now read a codebase, plan a change, write it, run the tests and report back. They make mistakes, they need context, and they work best on well defined tasks. But they work, and several of them can run at the same time on the same project.</p>
+          <p>My argument is that when this is true, the scarce input in building software changes. It is less about how fast one person can type code and more about how well one person can decide what should exist, break it into work an agent can do, and judge whether the result is right. The models will keep improving and keep getting cheaper. The judgment that points them at the right problem does not come in the box.</p>
           <p>I call the person doing that work an Agent Operator. The term is already in circulation and others use it in their own ways; I did not coin it, and I do not think the role belongs to anyone. What follows is my working definition, tested against what I have actually built.</p>
         </div>
         <blockquote class="pull reveal">A demo is not a deployment. The operator is measured by what ships and keeps working.</blockquote>
         <aside class="note reveal">
-          <span class="label">How to read this</span>
-          Passages marked <span class="marker">Observed</span> describe things I have seen or done, or that are publicly documented. Passages marked <span class="marker view">My view</span> are my thesis: an argument, not a settled fact. This is a record of one practitioner, not a forecast for an industry.
+          <span class="label">A note on method</span>
+          Facts here come from my own work or from public sources, and are linked where possible. Where I argue rather than report, I say so. This is a record of one practitioner, not a forecast for an industry.
         </aside>
       </div>
     </div>
@@ -373,7 +371,7 @@
       <div class="main">
         <h2 id="h-method">How the work actually <em>runs</em>.</h2>
         <div class="prose">
-          <p><span class="marker">Observed</span>This is the loop I use day to day. It is not a framework to sell; it is a description of practice, and it changes as the tools do.</p>
+          <p>This is the loop I use day to day. It is not a framework to sell; it is a description of practice, and it changes as the tools do.</p>
         </div>
         <ol class="steps">
           <li class="reveal"><div><h3>Define the outcome before the work.</h3><p>Write down what done looks like in terms a user would recognise. Most failed agent work traces back to a vague goal, not a weak model.</p></div></li>
@@ -396,7 +394,7 @@
         <h2 id="h-evidence">Case study: <em>ScoutHalo</em>.</h2>
         <div class="prose">
           <p><a href="https://scouthalo.com/" rel="noopener">ScoutHalo</a> helps people find the right real-world place for what they need and understand whether it fits before they go. You describe the request; it searches real places, checks each one against your must-haves, and flags what it could not confirm.</p>
-          <p><span class="marker">Observed</span>I am building it as a solo founder, directing multiple coding agents working concurrently on the same codebase. The method above is not theory written after the fact. It is what the product required.</p>
+          <p>I built it as a solo founder, directing several AI coding agents working concurrently on the same codebase. The method above is not theory written after the fact. It is what the product required.</p>
         </div>
 
         <dl class="facts reveal">
@@ -407,10 +405,24 @@
         </dl>
 
         <div class="prose">
+          <h3 class="sub">The build, by the numbers</h3>
+          <p>These figures describe the main build period. They are a historical snapshot, not live measurements, and the codebase has kept changing since. A fuller account is on <a href="https://facundofranco.com/engineering" rel="me noopener">facundofranco.com/engineering</a>.</p>
+        </div>
+
+        <dl class="facts stats reveal">
+          <div><dt>Team</dt><dd>1<small>Solo founder</small></dd></div>
+          <div><dt>Duration</dt><dd>~5 months<small>Intensive development</small></dd></div>
+          <div><dt>Concurrent agents</dt><dd>Up to 5<small>Occasionally 7</small></dd></div>
+          <div><dt>Codebase</dt><dd>~275,000<small>Lines of TypeScript</small></dd></div>
+          <div><dt>Tests</dt><dd>580<small>Unit test files</small></dd></div>
+          <div class="wide"><dt>In production</dt><dd>Full stack<small>Authentication, billing, search systems and visual intelligence</small></dd></div>
+        </dl>
+
+        <div class="prose">
           <h3 class="sub">What the case shows</h3>
-          <p>A product of this kind is not a single prompt. It combines natural language understanding, place and map data, evidence checking with confidence levels, accounts, plans and billing. Each of those is a system that has to be designed, built, tested and kept working together.</p>
+          <p>A product of this kind is not a single prompt. It combines natural language understanding, place and map data, evidence checking with confidence levels, visual intelligence, authentication and billing. Each of those is a system that has to be designed, built, tested and kept working together, while several agents change the code at once. That is where the method earns its keep: clear ownership per agent, one shared architecture, and review and tests as the gate for every change.</p>
           <p>One principle runs through both the product and the way it was made: <em>unknown stays unknown.</em> ScoutHalo would rather return three honest results than eight flattering ones. The same discipline applies to agent output. An operator who cannot tell what has been verified from what has merely been asserted will ship the flattering version.</p>
-          <p><span class="marker view">My view</span>One case is evidence, not proof. It shows that a single person can direct agents to build and ship a complex product. It does not show that everyone can, or that it is always the right way to work.</p>
+          <p>My own reading is that one case is evidence, not proof. It shows that a single person can direct agents to build and ship a complex product. It does not show that everyone can, or that it is always the right way to work.</p>
         </div>
       </div>
     </div>
@@ -423,19 +435,17 @@
       <div class="main">
         <h2 id="h-conversation">Talking about the role <em>in public</em>.</h2>
         <div class="prose">
-          <p>In September 2026 I joined a DataCamp webinar on what Agent Operators actually do, alongside Brian Hays and Abraham Arias, hosted by Richie Cotton. None of the three panelists came to the work through a computer science degree.</p>
-          <p>We covered the day-to-day of the role, how to tell a real agent from an automated workflow, how to measure whether the work is succeeding, and how to start without a technical background. My part was the view from building ScoutHalo: running several coding agents at once, and why the hard part is teaching an agent what counts as a usable answer.</p>
+          <p>I joined a DataCamp webinar on the Agent Operator role, speaking from the experience of building <a href="https://scouthalo.com/" rel="noopener">ScoutHalo</a> with multiple coding agents. The event page has the details and the people involved.</p>
         </div>
         <a class="card reveal" href="https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator" rel="noopener">
-          <span class="label">Webinar · DataCamp · September 2026</span>
+          <span class="label">Webinar · DataCamp</span>
           <span class="title">How to Become an AI Agent Operator</span>
-          <p class="meta">Hosted by Richie Cotton, with Brian Hays, Facundo Franco and Abraham Arias.</p>
-          <p class="go">Watch on DataCamp <span aria-hidden="true">→</span></p>
+          <p class="go">View the event <span aria-hidden="true">→</span></p>
         </a>
         <ul class="links reveal" aria-label="Supporting material">
           <li><a href="https://scouthalo.com/about" rel="noopener"><span>The ScoutHalo founder note</span><span class="label">scouthalo.com</span></a></li>
           <li><a href="https://scouthalo.com/how-it-works" rel="noopener"><span>How ScoutHalo checks a place against a request</span><span class="label">scouthalo.com</span></a></li>
-          <li><a href="https://www.youtube.com/@ScoutHalo" rel="noopener"><span>ScoutHalo on YouTube</span><span class="label">youtube.com</span></a></li>
+          <li><a href="https://facundofranco.com/engineering" rel="me noopener"><span>Engineering notes on building ScoutHalo</span><span class="label">facundofranco.com</span></a></li>
         </ul>
       </div>
     </div>
@@ -448,8 +458,8 @@
       <div class="main">
         <h2 id="h-author">Facundo Franco</h2>
         <div class="prose">
-          <p>Founder and CEO of ScoutHalo, building from Uruguay.</p>
-          <p>I build AI-native products and write about the practice of directing agents to build them. This site is not a company or a consultancy. It is where I work out, in public, what the role asks of the person doing it.</p>
+          <p>Founder and CEO of <a href="https://scouthalo.com/" rel="noopener">ScoutHalo</a>, building from Uruguay.</p>
+          <p>I build AI-native products and write about them on <a href="https://facundofranco.com/" rel="me noopener">facundofranco.com</a>. Here I write about the practice of directing agents to build them. This site is not a company or a consultancy. It is where I work out, in public, what the role asks of the person doing it.</p>
         </div>
         <ul class="links" aria-label="Elsewhere">
           <li><a href="https://facundofranco.com/" rel="me noopener"><span>Personal site</span><span class="label">facundofranco.com</span></a></li>
