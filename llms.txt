@@ -1,0 +1,23 @@
+# Agent Operator
+
+> An independent publication by Facundo Franco on the Agent Operator role: directing AI agents to build and run software toward a defined outcome, and remaining accountable for that outcome. It is a personal thesis grounded in building ScoutHalo, not a company or a consultancy.
+
+Author: Facundo Franco, founder and CEO of ScoutHalo (https://www.scouthalo.com/). Personal site: https://facundofranco.com/
+Published: 12 December 2026. First version of the site: May 2026.
+
+## Working definition
+
+An Agent Operator is a person who directs AI agents to build and run software toward a defined outcome, and who remains accountable for that outcome. The operator sets direction, divides the work, owns the shared architecture, coordinates agents working in parallel, and verifies what they produce before it reaches users.
+
+This is the author's own definition. The phrase "AI agent operator" is used by others, and the author does not claim to have coined it.
+
+## Main page
+
+- [The model is a commodity. The operator is not.](https://agentoperator.io/): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
+
+## Evidence
+
+- [ScoutHalo engineering and product](https://facundofranco.com/engineering): build metrics from April to September 2026 (about five months, one founder, up to five parallel AI coding agents and occasionally seven, 275K+ lines of TypeScript, 580 unit test files, 105 end-to-end specifications). Historical figures, not live measurements.
+- [Building ScoutHalo](https://facundofranco.com/building-scouthalo): founder story and timeline.
+- [DataCamp webinar, How to Become an AI Agent Operator, 11 September 2026](https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator)
+- [ScoutHalo](https://www.scouthalo.com/about)

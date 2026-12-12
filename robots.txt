@@ -1,3 +1,5 @@
+# Agent Operator: an independent publication by Facundo Franco.
+# Search engines and AI discovery systems are welcome to crawl and cite it.
 User-agent: *
 Allow: /
 
