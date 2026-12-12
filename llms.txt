@@ -13,7 +13,7 @@ This is the author's own definition. The phrase "AI agent operator" is used by o
 
 ## Main page
 
-- [The model is a commodity. The operator is not.](https://agentoperator.io/): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
+- [The model is a commodity. The operator is not.](https://www.agentoperator.io/): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
 
 ## Origins of the thesis (dated public record)
 

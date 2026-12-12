@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://agentoperator.io/sitemap.xml
+Sitemap: https://www.agentoperator.io/sitemap.xml
