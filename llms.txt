@@ -21,11 +21,11 @@ This is the author's own definition. The phrase "AI agent operator" is used by o
 - 21 April 2026: naming the Agent Operator role. https://x.com/facundofranco_/status/2046586412376436878
 - 5 May 2026: agent orchestration as a systems thinking skill. https://x.com/facundofranco_/status/2051671239916159119
 - 11 May 2026: supervising agents in production and noticing drift. https://x.com/facundofranco_/status/2053874737961484540
-- 18 May 2026: the model and the harness (framing credited to Viv, @Vtrivedy10, at LangChain). https://www.linkedin.com/feed/update/urn:li:activity:7462210987908280321/
-- 28 May 2026: judgment over execution. https://www.linkedin.com/feed/update/urn:li:activity:7465846246180544512/
+- 18 May 2026: the model and the harness (framing credited to Viv, @Vtrivedy10, at LangChain). https://lnkd.in/p/db9Ek5Je
+- 28 May 2026: judgment over execution. https://lnkd.in/p/dzFyfhjv
 - 28 May 2026: acquiring agentoperator.io. https://x.com/facundofranco_/status/2060097120976154833
 - 18 August 2026: announcing the DataCamp session. https://x.com/facundofranco_/status/2089772999582871972
-- 26 August 2026: coordinating four Claude Code agents on ScoutHalo. https://www.linkedin.com/feed/update/urn:li:activity:7498375672545898497/
+- 26 August 2026: coordinating four Claude Code agents on ScoutHalo. https://lnkd.in/p/dM_sskiZ
 - 11 September 2026: DataCamp webinar, How to Become an AI Agent Operator (independent record). https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator
 - 12 December 2026: this edition of agentoperator.io.
 
