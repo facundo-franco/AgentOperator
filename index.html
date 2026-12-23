@@ -421,6 +421,24 @@
     .frontispiece img { width: 100%; margin: 0; }
   }
 
+  /* Plates: one frame and one scale for every in-text drawing (95 to 1505 of 1600 across, 90 to 805 of 900 down). */
+  .plate { margin: 2.5rem 0; }
+  .plate .art { aspect-ratio: 1410 / 715; overflow: hidden; }
+  .plate img { width: 113.48%; max-width: none; margin: -6.38% 0 0 -6.74%; }
+  .plate figcaption { margin-top: .75rem; font-size: .9rem; line-height: 1.55; color: var(--muted); max-width: var(--measure); }
+  /* This drawing runs off its left edge, so it bleeds into the gutter and its cut lines fade into the paper. */
+  .plate.bleed .art {
+    margin-left: -6.74%; aspect-ratio: 1505 / 715;
+    -webkit-mask: linear-gradient(transparent, #000 14%, #000 86%, transparent), linear-gradient(90deg, transparent, #000 12%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(transparent, #000 14%, #000 86%, transparent) intersect, linear-gradient(90deg, transparent, #000 12%);
+  }
+  .plate.bleed img { width: 106.31%; margin: -5.98% 0 0; }
+  @media (prefers-color-scheme: dark) {
+    .plate .art, .plate.bleed .art { aspect-ratio: 16 / 9; margin-left: 0; border-radius: 2px; -webkit-mask: none; mask: none; }
+    .plate img, .plate.bleed img { width: 100%; margin: 0; }
+  }
+
   .brief {
     margin-top: clamp(3rem, 6vw, 4.5rem);
     display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1rem clamp(2rem, 5vw, 5rem);
@@ -676,11 +694,19 @@
       <div class="side"><span class="num" aria-hidden="true">I</span><span class="label">The Thesis</span></div>
       <div class="main">
         <h2 id="h-thesis">From implementing software to <em>directing</em> it.</h2>
+        <figure class="plate">
+          <div class="art"><img src="/images/evolution-of-software-engineering-1600.webp" srcset="/images/evolution-of-software-engineering-800.webp 800w, /images/evolution-of-software-engineering-1200.webp 1200w, /images/evolution-of-software-engineering-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration in three stages, left to right, joined by a teal line. A person bends over a desk, writing with one hand and stacking blocks with the other. The same person stands and guides a geometric solid that lifts a beam onto two columns. Finally, with one raised hand, they direct five solids at once, each lowering a block onto a taller tower." loading="lazy" decoding="async"></div>
+          <figcaption>From building every piece by hand, to guiding one agent, to directing several at once.</figcaption>
+        </figure>
         <div class="prose">
           <p>For most of the history of software, building a product meant implementing it by hand. Ideas were cheap and implementation was the constraint. Teams, budgets and timelines were sized around it.</p>
           <p>That constraint has loosened. Coding agents can now read a codebase, plan a change, write it, run the tests and report back. They are fallible, they need context, and they do their best work on well scoped tasks. But several of them can work on the same project at once, and one person directing them can take on work that used to need a team.</p>
           <p>My thesis is that this moves the bottleneck rather than removing it. When implementation becomes abundant, the scarce inputs are the ones that decide what implementation is for: the ambition to attempt something worth building, the taste to know what good looks like, the judgment to choose what comes first, an understanding of how the parts of a system fit together, and the discipline to verify the result. Models keep improving and keep getting cheaper, and they are increasingly interchangeable. The person directing them is not. Hence the headline.</p>
         </div>
+        <figure class="plate bleed">
+          <div class="art"><img src="/images/judgment-as-the-bottleneck-1600.webp" srcset="/images/judgment-as-the-bottleneck-800.webp 800w, /images/judgment-as-the-bottleneck-1200.webp 1200w, /images/judgment-as-the-bottleneck-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration of hundreds of small blocks on branching lines that converge from the left into a single queue of five. The queue ends at the open hand of one standing person. From their other hand, a teal line leads to one finished geometric solid inside a circle." loading="lazy" decoding="async"></div>
+          <figcaption>Output multiplies. Attention and judgment do not.</figcaption>
+        </figure>
 
         <h3>Generating code is not building a system</h3>
         <div class="prose">
@@ -773,6 +799,10 @@
         <div class="prose">
           <p>This is the loop I use to coordinate several coding agents on one codebase, the kind of work often called AI agent orchestration. It describes practice rather than a framework, and it changes as the tools do.</p>
         </div>
+        <figure class="plate">
+          <div class="art"><img src="/images/agent-operator-workflow-1600.webp" srcset="/images/agent-operator-workflow-800.webp 800w, /images/agent-operator-workflow-1200.webp 1200w, /images/agent-operator-workflow-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration of a person seen from behind, arms outstretched, at the center of a loop. Above, five lines arc through five geometric solids. Below, the same solids reappear in teal outline inside circles, set against a measuring scale. Four marks on the scale are filled; the fifth is open, and a dotted line leads from it back to its solid above." loading="lazy" decoding="async"></div>
+          <figcaption>The work goes out in parallel, comes back to be checked, and what falls short goes round again.</figcaption>
+        </figure>
         <ol class="steps">
           <li><div><h3>Define the outcome before the work.</h3><p>Write down what done looks like in terms a user would recognize. In my experience, most failed agent work traces back to a vague goal, not a weak model.</p></div></li>
           <li><div><h3>Give each agent a responsibility, not just a task.</h3><p>Separate concerns so that agents working at the same time are not editing the same thing. One owns a data layer, another an interface, another the tests.</p></div></li>
