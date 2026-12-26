@@ -15,13 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script>
-/* The thesis lived at this address until December 2026. Links to its sections (/#method, /#origins) go to /thesis. */
-(() => {
-  const id = location.hash.slice(1);
-  if (/^(thesis|definition|agent-operator|role|method|evidence|origins|origin-[\d-]+(judgment)?|datacamp-webinar|author|references|content|h-(thesis|definition|role|method|evidence|origins|author|references))$/.test(id)) location.replace('/thesis#' + id);
-})();
-</script>
+<script src="/scripts/forward.js"></script>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agent Operator">
@@ -81,7 +75,8 @@
         "https://x.com/agentoperatorio",
         "https://www.linkedin.com/company/agentoperator/",
         "https://www.instagram.com/agentoperatorio/"
-      ]
+      ],
+      "publishingPrinciples": "https://www.agentoperator.io/editorial-policy"
     },
     {
       "@type": "WebPage",
@@ -172,7 +167,7 @@
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="/#research">Research</a></li>
-        <li><a href="/thesis#method">Methodology</a></li>
+        <li><a href="/#methodology">Methodology</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -227,6 +222,25 @@
     </article>
   </section>
 
+  <section class="chapter" id="methodology" aria-labelledby="h-methodology">
+    <div class="shell grid">
+      <div class="side"><h2 class="label" id="h-methodology">Methodology</h2></div>
+      <div class="main">
+        <p class="statement">A working method for AI agent orchestration, drawn from <span class="nowrap">multi-agent</span> software development on one production system.</p>
+        <ol class="outline">
+          <li>Define the outcome before the work.</li>
+          <li>Give each agent a responsibility, not just a task.</li>
+          <li>Own the shared architecture yourself.</li>
+          <li>Run agents in parallel, and coordinate them.</li>
+          <li>Review every implementation.</li>
+          <li>Test and evaluate against reality.</li>
+          <li>Deploy, supervise and stay accountable.</li>
+        </ol>
+        <p class="more"><a href="/thesis#method">Read the method in full</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="areas" aria-labelledby="h-areas">
     <div class="shell">
       <h2 id="h-areas">Areas of focus</h2>
@@ -256,9 +270,23 @@
       <div class="main">
         <h2 id="h-founder">Founded on practice</h2>
         <div class="prose">
-          <p>Agent Operator was founded by Facundo Franco, who leads its research. It grew out of firsthand experience: independently building and deploying software products by directing AI coding agents, most recently <a href="https://www.scouthalo.com/">ScoutHalo</a>, an AI search product for real-world places.</p>
+          <p>Agent Operator was founded by Facundo Franco, who leads its research. It grew out of firsthand experience: independently building and deploying software products by directing AI coding agents, most notably <a href="https://www.scouthalo.com/">ScoutHalo</a>, an AI search product for real-world places.</p>
           <p>The questions studied here came up in that work, and the method is tested against it. More at <a href="https://facundofranco.com">facundofranco.com</a>.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="contact" aria-labelledby="h-contact">
+    <div class="shell grid">
+      <div class="side"><h2 class="label" id="h-contact">Contact</h2></div>
+      <div class="main">
+        <p class="statement">Corrections, questions and research correspondence are welcome.</p>
+        <ul class="links">
+          <li><a href="https://facundofranco.com/#contact"><span>Email the founder</span><span class="label">facundofranco.com</span></a></li>
+          <li><a href="https://www.linkedin.com/company/agentoperator/"><span>Message on LinkedIn</span><span class="label">company/agentoperator</span></a></li>
+          <li><a href="https://x.com/agentoperatorio"><span>Message on X</span><span class="label">@agentoperatorio</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -287,14 +315,17 @@
     <nav aria-label="Footer">
       <ul>
         <li><a href="/#research">Research</a></li>
-        <li><a href="/thesis#method">Methodology</a></li>
+        <li><a href="/#methodology">Methodology</a></li>
         <li><a href="/#about">About</a></li>
-        <li><a href="https://facundofranco.com/#contact">Contact</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/editorial-policy">Editorial policy</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
       </ul>
     </nav>
     <div class="small">
       <p>© 2026 Facundo Franco. An independent initiative, since May 2026.</p>
-      <p>This site sets no cookies and uses no analytics. Set in Fraunces and Newsreader.</p>
+      <p>No cookies, no analytics. Set in Fraunces and Newsreader.</p>
     </div>
   </div>
 </footer>

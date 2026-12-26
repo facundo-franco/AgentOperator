@@ -20,10 +20,15 @@ Static HTML with no build step, deployed on Vercel.
 
 - `index.html`: homepage, served at `/`
 - `thesis.html`: the thesis, served at `/thesis`
+- `privacy.html`, `terms.html`, `editorial-policy.html`, `404.html`: policies and error page
 - `styles/site.css`: the shared design system
+- `scripts/`: old-link forwarding on the homepage, section menu on the thesis
+- `vercel.json`: clean URLs, caching and security headers. The content security policy allows only files served by this site, so inline scripts and styles will not run
 - `sitemap.xml`, `llms.txt`: update both when a page is added
 
 The thesis was served at `/` until December 2026. A short script in `index.html` forwards old section links such as `/#method` to `/thesis#method`, so do not reuse the thesis section ids on the homepage.
+
+The masthead and footer are repeated in every page; change them together.
 
 ## Founder
 

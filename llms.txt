@@ -16,6 +16,8 @@ This is the author's own definition. The phrase "AI agent operator" is used by o
 
 - [Agent Operator](https://www.agentoperator.io/): the initiative, its areas of focus and its founder.
 - [The model is a commodity. The operator is not.](https://www.agentoperator.io/thesis): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
+- [Editorial and Research Policy](https://www.agentoperator.io/editorial-policy): how claims are sourced, corrected and disclosed.
+- [Privacy Policy](https://www.agentoperator.io/privacy) and [Terms of Use](https://www.agentoperator.io/terms).
 
 ## Origins of the thesis (dated public record)
 
@@ -35,7 +37,7 @@ The author does not claim to have coined the term or to have been the first to u
 
 ## Evidence
 
-- [ScoutHalo engineering and product](https://facundofranco.com/engineering): build metrics from April to September 2026 (about five months, one founder, up to five parallel AI coding agents and occasionally seven, 275K+ lines of TypeScript, 580 unit test files, 105 end-to-end specifications). Historical figures, not live measurements.
+- [ScoutHalo engineering and product](https://facundofranco.com/engineering): build metrics from April to September 2026 (about five months, one founder, up to five parallel AI coding agents and occasionally seven, 275K+ lines of TypeScript, 580 unit test files, 105 end-to-end specifications). Historical figures as cited in the thesis on 12 December 2026; the linked page has since been updated and no longer lists the test counts.
 - [Building ScoutHalo](https://facundofranco.com/building-scouthalo): founder story and timeline.
 - [DataCamp webinar, How to Become an AI Agent Operator, 11 September 2026](https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator)
 - [ScoutHalo](https://www.scouthalo.com/about)
