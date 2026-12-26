@@ -1,9 +1,9 @@
 # Agent Operator
 
-> An independent publication by Facundo Franco on the Agent Operator role: directing AI agents to build and run software toward a defined outcome, and remaining accountable for that outcome. It is a personal thesis grounded in building ScoutHalo, not a company or a consultancy.
+> The discipline of building with AI. An independent research and educational initiative exploring how humans direct, orchestrate and verify the work of AI agents that build software. Founded by Facundo Franco. Its flagship publication is a thesis on the Agent Operator role, grounded in building ScoutHalo. Education is a future direction: no courses, programs or services are offered today.
 
-Author: Facundo Franco, founder and CEO of ScoutHalo (https://www.scouthalo.com/). Personal site: https://facundofranco.com/
-Published: 12 December 2026. First version of the site: May 2026.
+Founder and author: Facundo Franco, founder and CEO of ScoutHalo (https://www.scouthalo.com/). Personal site: https://facundofranco.com/
+Thesis published: 12 December 2026. First version of the site: May 2026.
 
 ## Working definition
 
@@ -11,9 +11,10 @@ An Agent Operator is a person who directs AI agents to build and run software to
 
 This is the author's own definition. The phrase "AI agent operator" is used by others, and the author does not claim to have coined it.
 
-## Main page
+## Pages
 
-- [The model is a commodity. The operator is not.](https://www.agentoperator.io/): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
+- [Agent Operator](https://www.agentoperator.io/): the initiative, its areas of focus and its founder.
+- [The model is a commodity. The operator is not.](https://www.agentoperator.io/thesis): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
 
 ## Origins of the thesis (dated public record)
 

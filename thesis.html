@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model is a commodity. The operator is not. | Agent Operator</title>
+<meta name="description" content="Explore Facundo Franco's thesis on the Agent Operator role, multi-agent software development and AI-native engineering, grounded in his experience building ScoutHalo.">
+<meta name="author" content="Facundo Franco">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.agentoperator.io/thesis">
+<link rel="author" href="https://facundofranco.com/">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Agent Operator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The model is a commodity. The operator is not.">
+<meta property="og:description" content="Facundo Franco's thesis on the Agent Operator role and multi-agent software development, grounded in building ScoutHalo.">
+<meta property="og:url" content="https://www.agentoperator.io/thesis">
+<meta property="og:image" content="https://www.agentoperator.io/og-agent-operator-illustrated.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The model is a commodity. The operator is not. A working thesis on AI-native engineering by Facundo Franco, founder of ScoutHalo. Beside the headline, an illustration of a person directing five lines through geometric solids.">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://facundofranco.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@facundofranco_">
+<meta name="twitter:title" content="The model is a commodity. The operator is not.">
+<meta name="twitter:description" content="Facundo Franco's thesis on the Agent Operator role and multi-agent software development, grounded in building ScoutHalo.">
+<meta name="twitter:image" content="https://www.agentoperator.io/og-agent-operator-illustrated.png">
+<meta name="twitter:image:alt" content="The model is a commodity. The operator is not. A working thesis on AI-native engineering by Facundo Franco, founder of ScoutHalo. Beside the headline, an illustration of a person directing five lines through geometric solids.">
+
+<link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.agentoperator.io/#website",
+      "url": "https://www.agentoperator.io/",
+      "name": "Agent Operator",
+      "description": "Independent research on directing, orchestrating and verifying the work of AI agents.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.agentoperator.io/#organization",
+      "name": "Agent Operator",
+      "url": "https://www.agentoperator.io/",
+      "slogan": "The discipline of building with AI.",
+      "description": "An independent research and educational initiative exploring the emerging discipline of building software through AI agents.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.agentoperator.io/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://facundofranco.com/#website",
+      "url": "https://facundofranco.com/",
+      "name": "Facundo Franco",
+      "publisher": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.agentoperator.io/thesis#article",
+      "headline": "The model is a commodity. The operator is not.",
+      "alternativeHeadline": "Agent Operator: The Emerging Discipline of AI-Native Engineering",
+      "description": "Facundo Franco's thesis on the Agent Operator role, multi-agent software development and AI-native engineering, grounded in his experience building ScoutHalo.",
+      "url": "https://www.agentoperator.io/thesis",
+      "mainEntityOfPage": "https://www.agentoperator.io/thesis",
+      "isPartOf": {
+        "@id": "https://www.agentoperator.io/#website"
+      },
+      "inLanguage": "en",
+      "wordCount": 3481,
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      },
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://www.agentoperator.io/og-agent-operator-illustrated.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://www.agentoperator.io/images/agent-operator-illustration-1600.webp",
+          "width": 1600,
+          "height": 900
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://www.agentoperator.io/thesis#agent-operator"
+        },
+        "Multi-agent software development",
+        "AI agent orchestration",
+        "AI-native engineering"
+      ],
+      "mentions": [
+        {
+          "@id": "https://scouthalo.com/#organization"
+        },
+        {
+          "@id": "https://www.agentoperator.io/thesis#datacamp-webinar"
+        },
+        {
+          "@id": "https://facundofranco.com/#website"
+        }
+      ],
+      "citation": [
+        "https://www.scouthalo.com/about",
+        "https://facundofranco.com/engineering",
+        "https://facundofranco.com/building-scouthalo",
+        "https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator",
+        "https://facundofranco.com/media",
+        "https://github.com/facundo-franco/Sella-AI",
+        "https://x.com/facundofranco_/status/2044874874271776802",
+        "https://x.com/facundofranco_/status/2046586412376436878",
+        "https://x.com/facundofranco_/status/2051671239916159119",
+        "https://x.com/facundofranco_/status/2053874737961484540",
+        "https://x.com/facundofranco_/status/2060097120976154833",
+        "https://x.com/facundofranco_/status/2089772999582871972",
+        "https://x.com/facundofranco_/status/2098448293063807117",
+        "https://lnkd.in/p/db9Ek5Je",
+        "https://lnkd.in/p/dzFyfhjv",
+        "https://lnkd.in/p/dM_sskiZ"
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.agentoperator.io/thesis#agent-operator",
+      "name": "Agent Operator",
+      "alternateName": "AI Agent Operator",
+      "description": "A person who directs AI agents to build and run software toward a defined outcome, and who remains accountable for that outcome.",
+      "url": "https://www.agentoperator.io/thesis#definition"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://facundofranco.com/#facundo-franco",
+      "name": "Facundo Franco",
+      "givenName": "Facundo",
+      "familyName": "Franco",
+      "url": "https://facundofranco.com/",
+      "image": "https://facundofranco.com/images/facundo-franco-800.jpg",
+      "jobTitle": "Founder & CEO",
+      "description": "Founder & CEO of ScoutHalo, AI search for real-world places.",
+      "worksFor": {
+        "@id": "https://scouthalo.com/#organization"
+      },
+      "homeLocation": {
+        "@type": "Country",
+        "name": "Uruguay"
+      },
+      "knowsAbout": [
+        "Agent Operator",
+        "Multi-agent software development",
+        "AI-assisted software development",
+        "AI search",
+        "Product development"
+      ],
+      "sameAs": [
+        "https://x.com/facundofranco_",
+        "https://www.linkedin.com/in/facundo-franco",
+        "https://www.instagram.com/facundofranco_1",
+        "https://www.youtube.com/@facundofrancon"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://scouthalo.com/#organization",
+      "name": "ScoutHalo",
+      "legalName": "ScoutHalo, Inc.",
+      "url": "https://www.scouthalo.com/",
+      "foundingDate": "2026-09-09",
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://www.agentoperator.io/thesis#datacamp-webinar",
+      "name": "How to Become an AI Agent Operator",
+      "startDate": "2026-09-11",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      "location": {
+        "@type": "VirtualLocation",
+        "url": "https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator"
+      },
+      "url": "https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator",
+      "image": "https://www.agentoperator.io/images/datacamp-webinar-live-2026-09-11.webp",
+      "organizer": {
+        "@type": "Organization",
+        "name": "DataCamp",
+        "url": "https://www.datacamp.com"
+      },
+      "performer": [
+        {
+          "@id": "https://facundofranco.com/#facundo-franco"
+        },
+        {
+          "@type": "Person",
+          "name": "Richie Cotton"
+        },
+        {
+          "@type": "Person",
+          "name": "Brian Hays"
+        },
+        {
+          "@type": "Person",
+          "name": "Abraham Arias"
+        }
+      ],
+      "subjectOf": {
+        "@id": "https://x.com/facundofranco_/status/2098448293063807117"
+      }
+    },
+    {
+      "@type": "SocialMediaPosting",
+      "@id": "https://x.com/facundofranco_/status/2044874874271776802",
+      "url": "https://x.com/facundofranco_/status/2044874874271776802",
+      "name": "From commerce to AI operations",
+      "datePublished": "2026-04-16T20:25:36Z",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "SocialMediaPosting",
+      "@id": "https://x.com/facundofranco_/status/2046586412376436878",
+      "url": "https://x.com/facundofranco_/status/2046586412376436878",
+      "name": "Naming the Agent Operator role",
+      "datePublished": "2026-04-21T13:46:39Z",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "SocialMediaPosting",
+      "@id": "https://x.com/facundofranco_/status/2051671239916159119",
+      "url": "https://x.com/facundofranco_/status/2051671239916159119",
+      "name": "Agent orchestration as systems thinking",
+      "datePublished": "2026-05-05T14:31:56Z",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "SocialMediaPosting",
+      "@id": "https://x.com/facundofranco_/status/2053874737961484540",
+      "url": "https://x.com/facundofranco_/status/2053874737961484540",
+      "name": "Agent supervision and drift",
+      "datePublished": "2026-05-11T16:27:51Z",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "SocialMediaPosting",
+      "@id": "https://x.com/facundofranco_/status/2060097120976154833",
+      "url": "https://x.com/facundofranco_/status/2060097120976154833",
+      "name": "Acquiring agentoperator.io",
+      "datePublished": "2026-05-28T20:33:23Z",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "SocialMediaPosting",
+      "@id": "https://x.com/facundofranco_/status/2089772999582871972",
+      "url": "https://x.com/facundofranco_/status/2089772999582871972",
+      "name": "Announcing the DataCamp session",
+      "datePublished": "2026-08-18T17:54:43Z",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "SocialMediaPosting",
+      "@id": "https://x.com/facundofranco_/status/2098448293063807117",
+      "url": "https://x.com/facundofranco_/status/2098448293063807117",
+      "name": "Live from the DataCamp webinar",
+      "datePublished": "2026-09-11T16:27:15Z",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="wordmark" href="/" aria-label="Agent Operator, home">Agent<span>·</span>Operator</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/#research">Research</a></li>
+        <li><a href="/thesis#method">Methodology</a></li>
+        <li><a href="/#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="sections">
+  <nav class="shell" aria-label="Sections of the thesis">
+    <ul class="nav">
+      <li><a href="#thesis">Thesis</a></li>
+      <li><a href="#definition">Definition</a></li>
+      <li><a href="#role">Role</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#evidence">Evidence</a></li>
+      <li><a href="#origins">Origins</a></li>
+      <li><a href="#author">Author</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
+</div>
+
+<main id="content">
+<article>
+  <header class="hero">
+    <div class="shell">
+      <p class="label">An essay on an emerging discipline</p>
+      <h1>The model is a commodity. The <em>operator</em> is not.</h1>
+      <p class="dek">A working thesis on the Agent Operator: the person who directs AI agents to build and run real software, and who stays accountable for the result. Written from the experience of building ScoutHalo.</p>
+      <div class="byline">
+        <span class="who">
+          <img src="/images/facundo-franco-96.webp" width="48" height="48" alt="" decoding="async">
+          <span class="label">By <a href="#author" rel="author">Facundo Franco</a></span>
+        </span>
+        <span class="label">Published <time datetime="2026-12-12">12 December 2026</time></span>
+        <span class="label">15 min read</span>
+      </div>
+
+      <figure class="frontispiece">
+        <img src="/images/agent-operator-illustration-1600.webp" srcset="/images/agent-operator-illustration-800.webp 800w, /images/agent-operator-illustration-1200.webp 1200w, /images/agent-operator-illustration-1600.webp 1600w" sizes="(prefers-color-scheme: dark) and (min-width: 1152px) 1056px, (prefers-color-scheme: dark) 92vw, (min-width: 1152px) 1449px, 126vw" width="1600" height="900" alt="Engraving-style illustration of a person in a long coat, seen from behind with arms outstretched. Five lines rise from the left hand, each arcing overhead through a different geometric solid and down to a tilted ring at the right. Four pass through the ring and return to the right hand in teal; the fifth stops at an open circle, with a dotted teal line leading back along its path." decoding="async">
+      </figure>
+
+      <div class="brief">
+        <p class="label">In brief</p>
+        <div>
+          <p>An Agent Operator decides what should be built, divides it into work that AI agents can carry out in parallel, holds the shared architecture together, and verifies every result before it reaches users. Models can generate code. Operators are accountable for systems that work. This essay sets out that view, the method behind it, the evidence from building <a href="https://www.scouthalo.com/">ScoutHalo</a> as a solo founder, and a public record of the idea that begins in April 2026.</p>
+          <nav aria-label="Contents">
+            <ol class="toc">
+              <li><a href="#thesis"><span>I</span>The thesis</a></li>
+              <li><a href="#definition"><span>II</span>What is an Agent Operator?</a></li>
+              <li><a href="#role"><span>III</span>The role</a></li>
+              <li><a href="#method"><span>IV</span>The method</a></li>
+              <li><a href="#evidence"><span>V</span>The evidence</a></li>
+              <li><a href="#origins"><span>VI</span>Origins, 2026</a></li>
+              <li><a href="#author"><span>VII</span>The author</a></li>
+              <li><a href="#references"><span>VIII</span>References</a></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- I. Thesis -->
+  <section class="chapter" id="thesis" aria-labelledby="h-thesis">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">I</span><span class="label">The Thesis</span></div>
+      <div class="main">
+        <h2 id="h-thesis">From implementing software to <em>directing</em> it.</h2>
+        <figure class="plate">
+          <div class="art"><img src="/images/evolution-of-software-engineering-1600.webp" srcset="/images/evolution-of-software-engineering-800.webp 800w, /images/evolution-of-software-engineering-1200.webp 1200w, /images/evolution-of-software-engineering-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration in three stages, left to right, joined by a teal line. A person bends over a desk, writing with one hand and stacking blocks with the other. The same person stands and guides a geometric solid that lifts a beam onto two columns. Finally, with one raised hand, they direct five solids at once, each lowering a block onto a taller tower." loading="lazy" decoding="async"></div>
+          <figcaption>From building every piece by hand, to guiding one agent, to directing several at once.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>For most of the history of software, building a product meant implementing it by hand. Ideas were cheap and implementation was the constraint. Teams, budgets and timelines were sized around it.</p>
+          <p>That constraint has loosened. Coding agents can now read a codebase, plan a change, write it, run the tests and report back. They are fallible, they need context, and they do their best work on well scoped tasks. But several of them can work on the same project at once, and one person directing them can take on work that used to need a team.</p>
+          <p>My thesis is that this moves the bottleneck rather than removing it. When implementation becomes abundant, the scarce inputs are the ones that decide what implementation is for: the ambition to attempt something worth building, the taste to know what good looks like, the judgment to choose what comes first, an understanding of how the parts of a system fit together, and the discipline to verify the result. Models keep improving and keep getting cheaper, and they are increasingly interchangeable. The person directing them is not. Hence the headline.</p>
+        </div>
+        <figure class="plate bleed">
+          <div class="art"><img src="/images/judgment-as-the-bottleneck-1600.webp" srcset="/images/judgment-as-the-bottleneck-800.webp 800w, /images/judgment-as-the-bottleneck-1200.webp 1200w, /images/judgment-as-the-bottleneck-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration of hundreds of small blocks on branching lines that converge from the left into a single queue of five. The queue ends at the open hand of one standing person. From their other hand, a teal line leads to one finished geometric solid inside a circle." loading="lazy" decoding="async"></div>
+          <figcaption>Output multiplies. Attention and judgment do not.</figcaption>
+        </figure>
+
+        <h3>Generating code is not building a system</h3>
+        <div class="prose">
+          <p>An agent can produce a working function in seconds. A production system is something else: sign-in that holds, payments that reconcile, search that returns the right answer for reasons you can explain, and data that stays consistent while several agents change the code around it. Generated code is an input. A reliable system is an outcome, and the distance between the two is where most of the work now lives.</p>
+        </div>
+
+        <h3>Why verification and execution still decide</h3>
+        <div class="prose">
+          <p>Agents are persuasive. Their summaries sound equally confident whether the work is right or wrong. That makes verification more important, not less: reading the diff rather than the summary, running the tests, evaluating outputs against real cases, and deploying to find out what actually happens. Execution, the unglamorous work of getting something into users’ hands and keeping it running, is still where products succeed or fail.</p>
+        </div>
+
+        <h3>Why “operator”</h3>
+        <div class="prose">
+          <p>The word comes from operations, not engineering, and that is where I learned what it means. For about a year and a half I ran day-to-day operations for a Mercado Libre seller in Montevideo, at 30 to 50 orders a day. Operations is judged by outcomes: orders shipped, customers answered, reputation kept. Nobody is paid for activity.</p>
+          <p>When I began building with AI agents in 2026, the same instinct applied. An agent’s output is activity. The operator’s job is to turn it into outcomes, and to notice early when it stops doing so.</p>
+        </div>
+
+        <blockquote class="pull"><p>A demo is not a deployment. The operator is measured by what ships and keeps working.</p></blockquote>
+
+        <aside class="note" aria-label="A note on claims">
+          <span class="label">A note on claims</span>
+          This page separates three kinds of statement. My <strong>thesis</strong> is argument, and reads as such. My <strong>documented experience</strong> is what I did, backed by dated posts and published figures. <strong>Independently verified facts</strong> come from sources outside my own accounts, such as DataCamp’s event page. All are listed in the <a href="#references">references</a>. This is one practitioner’s account of an emerging way of working, not a forecast for an industry.
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- II. Definition -->
+  <section class="chapter" id="definition" aria-labelledby="h-definition">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">II</span><span class="label">Definition</span></div>
+      <div class="main">
+        <h2 id="h-definition">What is an Agent Operator?</h2>
+        <div class="definition">
+          <span class="label">Working definition</span>
+          <p>An <dfn id="agent-operator">Agent Operator</dfn> is a person who directs AI agents to build and run software toward a defined outcome, and who remains accountable for that outcome.</p>
+        </div>
+        <div class="prose">
+          <p>In software development, the operator sets direction, divides the work, owns the shared architecture, coordinates agents working in parallel, and verifies what they produce before it reaches users. The agents implement. The operator decides, checks and answers for the result.</p>
+          <p>This is my definition, not a standard one. The phrase “AI agent operator” is already in use, including in the title of the DataCamp webinar I joined in September 2026, and different people mean different things by it. I did not coin the term, and the role does not belong to anyone. What I can offer is a definition tested against a real build.</p>
+        </div>
+
+        <h3>How it differs from neighboring disciplines</h3>
+        <dl class="contrast">
+          <div>
+            <dt>Prompt engineering</dt>
+            <dd>Writing instructions that get good output from a model. Operators rely on it constantly, but it is one skill inside the role. The operator’s unit of work is a system, not a prompt.</dd>
+          </div>
+          <div>
+            <dt>Software engineering</dt>
+            <dd>Designing and implementing reliable software. The operator depends on this knowledge to judge architecture and review code. What changes is the balance of the work: less time typing the implementation, more time specifying, coordinating and verifying it. Engineering judgment becomes more valuable, not less.</dd>
+          </div>
+          <div>
+            <dt>Workflow automation</dt>
+            <dd>Connecting tools so that a known process runs on its own. It is valuable, and often the right answer. An operator works on open-ended problems, where the path is not known in advance and agents have to be steered as the work unfolds.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- III. Role -->
+  <section class="chapter" id="role" aria-labelledby="h-role">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">III</span><span class="label">The Role</span></div>
+      <div class="main">
+        <h2 id="h-role">The human layer between agents and <em>outcomes</em>.</h2>
+        <div class="prose">
+          <p>Prompts are the smallest part of the job. The role is closer to an editor, an architect and an engineering lead compressed into one person, answerable for a result rather than a task list. In my experience it rests on seven capacities, none of which come with the model.</p>
+        </div>
+        <ul class="qualities">
+          <li><h3>Ambition</h3><p>Taking on work that would once have needed a team. Leverage is wasted on small problems.</p></li>
+          <li><h3>Taste</h3><p>Knowing when an output is correct but still not good. Agents converge on the average; the operator holds the bar.</p></li>
+          <li><h3>Judgment</h3><p>Deciding what is worth building, in what order, and what to leave out. Agents multiply effort; they do not choose where it goes.</p></li>
+          <li><h3>Systems thinking</h3><p>Seeing the product as interacting parts, so that a change in one place does not quietly break another.</p></li>
+          <li><h3>Delegation</h3><p>Turning intent into scoped, unambiguous work with clear boundaries, inputs and a definition of done.</p></li>
+          <li><h3>Verification</h3><p>Trusting nothing by default. Reading the diff, running the code, checking the claim against reality, and noticing when an agent starts to drift.</p></li>
+          <li class="span"><h3>Accountability</h3><p>The agent wrote it; the operator shipped it. When something fails in production, the responsibility does not pass to the model.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. Method -->
+  <section class="chapter" id="method" aria-labelledby="h-method">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">IV</span><span class="label">The Method</span></div>
+      <div class="main">
+        <h2 id="h-method">Multi-agent software development <em>in practice</em>.</h2>
+        <div class="prose">
+          <p>This is the loop I use to coordinate several coding agents on one codebase, the kind of work often called AI agent orchestration. It describes practice rather than a framework, and it changes as the tools do.</p>
+        </div>
+        <figure class="plate">
+          <div class="art"><img src="/images/agent-operator-workflow-1600.webp" srcset="/images/agent-operator-workflow-800.webp 800w, /images/agent-operator-workflow-1200.webp 1200w, /images/agent-operator-workflow-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration of a person seen from behind, arms outstretched, at the center of a loop. Above, five lines arc through five geometric solids. Below, the same solids reappear in teal outline inside circles, set against a measuring scale. Four marks on the scale are filled; the fifth is open, and a dotted line leads from it back to its solid above." loading="lazy" decoding="async"></div>
+          <figcaption>The work goes out in parallel, comes back to be checked, and what falls short goes round again.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li><div><h3>Define the outcome before the work.</h3><p>Write down what done looks like in terms a user would recognize. In my experience, most failed agent work traces back to a vague goal, not a weak model.</p></div></li>
+          <li><div><h3>Give each agent a responsibility, not just a task.</h3><p>Separate concerns so that agents working at the same time are not editing the same thing. One owns a data layer, another an interface, another the tests.</p></div></li>
+          <li><div><h3>Own the shared architecture yourself.</h3><p>Conventions, interfaces and the shape of the system are the operator’s job. Agents work well inside a structure and badly at inventing one in parallel.</p></div></li>
+          <li><div><h3>Run agents in parallel, and coordinate them.</h3><p>Parallel work is the leverage; sequencing, merging and resolving conflicts between outputs is the cost. During ScoutHalo’s intensive development that meant up to five agents at once, occasionally seven.</p></div></li>
+          <li><div><h3>Review every implementation.</h3><p>Read what was written, not what the agent says it wrote. Summaries are confident; diffs are honest.</p></div></li>
+          <li><div><h3>Test and evaluate against reality.</h3><p>Automated tests for what must never break, evaluation sets for what must be judged, and real data for everything else. Anything works in a controlled environment.</p></div></li>
+          <li><div><h3>Deploy, supervise and stay accountable.</h3><p>Shipping is where the work is proven, and production feeds the next decision. Agents drift: their output can move away from what was intended while still looking plausible. What carries forward is knowing where agents break and how to catch it early.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- V. Evidence -->
+  <section class="chapter" id="evidence" aria-labelledby="h-evidence">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">V</span><span class="label">The Evidence</span></div>
+      <div class="main">
+        <h2 id="h-evidence">Case study: <em>ScoutHalo</em>.</h2>
+        <div class="prose">
+          <p><a href="https://www.scouthalo.com/">ScoutHalo</a> is AI search for real-world places. You describe what you need; it searches real places, checks each one against your requirements, and flags what it could not confirm.</p>
+          <p>I built it independently over about five months of focused development, from April to September 2026, by directing AI coding agents in Claude Code, with ChatGPT as a reasoning partner. The method above is a description of that build, not a theory written after it. The full engineering account is on <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>.</p>
+        </div>
+
+        <dl class="facts" aria-label="ScoutHalo timeline">
+          <div><dt><time datetime="2025-10-09">9 Oct 2025</time></dt><dd>The note<small>The idea is written down on a phone</small></dd></div>
+          <div><dt><time datetime="2026-03">Mar 2026</time></dt><dd>ScoutNYC<small>First version: a hand-built library of New York locations</small></dd></div>
+          <div><dt><time datetime="2026-05">May 2026</time></dt><dd>ScoutHalo<small>Renamed, and rebuilt so AI finds and evaluates places</small></dd></div>
+          <div><dt><time datetime="2026-09-09">9 Sep 2026</time></dt><dd>ScoutHalo, Inc.<small>Incorporated in Delaware</small></dd></div>
+        </dl>
+
+        <h3>The build, by the numbers</h3>
+        <p class="source">Historical figures from the main build period, April to September 2026, as published on <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>. Engineering figures come from an internal ScoutHalo repository audit; the timeline and agent usage are founder-reported. They are a snapshot, not live measurements.</p>
+        <dl class="facts stats">
+          <div><dt>Builder</dt><dd>1<small>Independent founder</small></dd></div>
+          <div><dt>Duration</dt><dd>~5<small>Months of focused development</small></dd></div>
+          <div><dt>Agents</dt><dd>Up to 5<small>In parallel, occasionally 7</small></dd></div>
+          <div><dt>Codebase</dt><dd>275K+<small>Lines of TypeScript</small></dd></div>
+          <div><dt>Unit tests</dt><dd>580<small>Unit test files</small></dd></div>
+          <div><dt>End to end</dt><dd>105<small>End-to-end test specifications</small></dd></div>
+          <div><dt>API</dt><dd>70<small>API routes</small></dd></div>
+          <div><dt>Data</dt><dd>~40<small>Database tables</small></dd></div>
+        </dl>
+
+        <h3>What the numbers show</h3>
+        <ul class="readings">
+          <li><strong>Scale is not the point.</strong> Lines of code measure how much was built, not how well. They matter here for a different reason: a system with this many routes, tables and moving parts cannot be held together by generating code. It needs an architecture that someone owns.</li>
+          <li><strong>Verification is structural.</strong> 580 unit test files and 105 end-to-end specifications are how work from parallel agents was checked before it was trusted. Tests are the operator’s contract with the agents.</li>
+          <li><strong>Evaluation over assertion.</strong> In an internal benchmark of landmark visibility across four cities, every one of the 37 views the system confirmed was correct, and it found 37 of the 42 evaluated views. It is one internal benchmark, but it shows the habit: claims are measured, not assumed.</li>
+          <li><strong>Coordination, not typing.</strong> Up to five agents at once describes a coordination load, not a productivity trick. The achievement is not the number of agents but deciding what to build, splitting it into parallel work and judging what comes back.</li>
+        </ul>
+
+        <h3>What was built</h3>
+        <ul class="systems">
+          <li><strong>Search and ranking</strong>Multi-source retrieval, structured query understanding, deterministic ranking and AI evaluation of fit.</li>
+          <li><strong>Landmark visibility</strong>Finding places with views of specific landmarks, using geographic verification and visual evidence analysis.</li>
+          <li><strong>Evidence and verification</strong>Claims need evidence, unsupported ones are removed, and each requirement gets a confidence level.</li>
+          <li><strong>Knowledge infrastructure</strong>A location knowledge graph with canonical identities and scheduled data acquisition.</li>
+          <li><strong>Geospatial reasoning</strong>Interactive mapping, geographic search interpretation and verified coordinates.</li>
+          <li><strong>Production infrastructure</strong>Authentication, cross-device sync, subscriptions and payments, saved places, planning and private media storage.</li>
+        </ul>
+
+        <h3>What the build taught me about the role</h3>
+        <ul class="readings">
+          <li><strong>Coordinating concurrent agents.</strong> Parallel work exposes ambiguity. With several agents running at once, any vagueness in a task returns as conflicting changes, so precise scopes matter more than clever prompts.</li>
+          <li><strong>Defining responsibilities.</strong> A bounded area of ownership works better than a long list of steps. An agent that owns one part of the system makes fewer surprising changes to the rest.</li>
+          <li><strong>Reviewing architecture.</strong> Architecture does not emerge from parallel work. Agents follow conventions well and invent them inconsistently, so the shared structure has to be decided, written down and defended by the operator.</li>
+          <li><strong>Verifying outputs.</strong> Confidence is not evidence. Tests, evaluation sets and reading the actual diff replace reading the agent’s summary of what it did.</li>
+          <li><strong>Managing production deployments.</strong> Production is the final review. Sign-in, payments and search behave differently with real users and real data, and deployment is where accountability stops being abstract.</li>
+        </ul>
+
+        <h3>Where the human decisions sat</h3>
+        <div class="prose">
+          <p>Agents implemented, researched and debugged. I kept ownership of product direction, design decisions, system evaluation and quality standards: what ScoutHalo should be, which results were good enough, and when something was ready for users.</p>
+          <p>One principle runs through both the product and the way it was made: <em>unknown stays unknown</em>. ScoutHalo would rather return three honest results than eight flattering ones. The same discipline applies to agent output. An operator who cannot tell what has been verified from what has merely been asserted will ship the flattering version.</p>
+          <p>My own reading is that one case is evidence, not proof. It shows that a single person can direct agents to build and ship a complex product. It does not show that everyone can, or that it is always the right way to work.</p>
+        </div>
+        <ul class="links" aria-label="ScoutHalo sources">
+          <li><a href="https://www.scouthalo.com/"><span>ScoutHalo</span><span class="label">scouthalo.com</span></a></li>
+          <li><a href="https://facundofranco.com/engineering"><span>Engineering and product, in full</span><span class="label">facundofranco.com</span></a></li>
+          <li><a href="https://facundofranco.com/building-scouthalo"><span>The founder story</span><span class="label">facundofranco.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VI. Origins -->
+  <section class="chapter" id="origins" aria-labelledby="h-origins">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">VI</span><span class="label">Origins</span></div>
+      <div class="main">
+        <h2 id="h-origins">How the thesis <em>formed</em>, 2026.</h2>
+        <div class="prose">
+          <p>These ideas formed in public during 2026, as my work moved from running commerce operations to directing AI agents on a production product. By the time I joined DataCamp’s panel on the role in September, I had been practicing it and writing about it publicly for five months.</p>
+          <p>Many people were working through the same questions that year. This record shows my part in that conversation, drawn from what I posted on X and LinkedIn, with dates and original sources. It does not claim that I started it.</p>
+        </div>
+        <p class="source legend">Three kinds of source appear below. <strong>Original posts</strong> are my own, linked and quoted in excerpt, dated as recorded by X or LinkedIn. The <strong>independent record</strong> is DataCamp’s event page. <strong>This publication</strong> marks changes to agentoperator.io itself.</p>
+
+        <ol class="chronicle">
+          <li id="origin-2026-04-16">
+            <time datetime="2026-04-16">16 April 2026</time>
+            <h3>From commerce to AI operations</h3>
+            <p>A public note on moving from running e-commerce operations toward an operator role built on AI. The starting point was commercial, not technical: knowing how a business actually runs, and asking which parts of it agents could carry.</p>
+            <p class="src">Original post · <a href="https://x.com/facundofranco_/status/2044874874271776802">View on X</a></p>
+          </li>
+          <li id="origin-2026-04-21">
+            <time datetime="2026-04-21">21 April 2026</time>
+            <h3>Naming the role</h3>
+            <p>After running the commercial side of an e-commerce business, I described the Agent Operator as the role I was working toward: someone who understands a business function and the tooling that can run it.</p>
+            <blockquote cite="https://x.com/facundofranco_/status/2046586412376436878">
+              <p>“This is the role I’m actively building toward.”</p>
+              <p>“The people who understand both the business function AND the tooling will be the most valuable hires of the next decade.”</p>
+            </blockquote>
+            <p class="src">Original post · <a href="https://x.com/facundofranco_/status/2046586412376436878">View on X</a></p>
+          </li>
+          <li id="origin-2026-05-05">
+            <time datetime="2026-05-05">5 May 2026</time>
+            <h3>Orchestration as systems thinking</h3>
+            <p>The first statement of the idea at the center of this essay: directing agents is less a coding skill than a judgment about delegation, verification and feedback loops.</p>
+            <blockquote cite="https://x.com/facundofranco_/status/2051671239916159119">
+              <p>“The ‘one person team’ only works if that person can orchestrate the agents.”</p>
+              <p>“That’s not a technical skill. It’s a systems thinking skill […] knowing what to delegate, how to verify output, and where the loop breaks.”</p>
+              <p>“Most companies will hire for the wrong thing first.”</p>
+            </blockquote>
+            <p class="src">Original post · <a href="https://x.com/facundofranco_/status/2051671239916159119">View on X</a></p>
+          </li>
+          <li id="origin-2026-05-11">
+            <time datetime="2026-05-11">11 May 2026</time>
+            <h3>Supervision and drift</h3>
+            <p>In a reply to Claude’s account on X, from running agents in production: the hard part is not starting them but noticing when their behavior quietly moves away from what was intended. That observation shaped the supervision step of the method.</p>
+            <blockquote cite="https://x.com/facundofranco_/status/2053874737961484540">
+              <p>“Been running agents in production for months. The part Anthropic can’t ship for you is knowing when they drift.”</p>
+            </blockquote>
+            <p class="src">Original post · <a href="https://x.com/facundofranco_/status/2053874737961484540">View on X</a></p>
+          </li>
+          <li id="origin-2026-05-18">
+            <time datetime="2026-05-18">18 May 2026</time>
+            <h3>The model and the harness</h3>
+            <p>An early technical articulation of the thesis, separating the underlying model from the tools, orchestration and verification around it. The model and harness framing is not mine: the post credits it to Viv (@Vtrivedy10) at LangChain.</p>
+            <blockquote cite="https://lnkd.in/p/db9Ek5Je">
+              <p>“Agent = Model + Harness.”</p>
+              <p>“The model is a commodity. The system around it is not.”</p>
+            </blockquote>
+            <p class="src">Original post · <a href="https://lnkd.in/p/db9Ek5Je">View on LinkedIn</a></p>
+          </li>
+          <li id="origin-2026-05-28-judgment">
+            <time datetime="2026-05-28">28 May 2026</time>
+            <h3>Judgment over execution</h3>
+            <p>As AI reduced the cost of implementation, I argued that judgment, taste and knowing what to build remained human responsibilities.</p>
+            <blockquote cite="https://lnkd.in/p/dzFyfhjv">
+              <p>“AI lowers the cost of creation. It doesn’t lower the cost of being wrong.”</p>
+              <p>“Judgment is still the whole game.”</p>
+            </blockquote>
+            <p class="src">Original post · <a href="https://lnkd.in/p/dzFyfhjv">View on LinkedIn</a></p>
+          </li>
+          <li id="origin-2026-05-28" class="key">
+            <time datetime="2026-05-28">28 May 2026</time>
+            <h3>agentoperator.io</h3>
+            <p>I announced that I had acquired this domain, as a commitment to the Agent Operator as an emerging discipline worth documenting. The first version of this site, a one-page statement under the same headline, was written the next day.</p>
+            <p class="src">Original post · <a href="https://x.com/facundofranco_/status/2060097120976154833">View on X</a></p>
+          </li>
+          <li id="origin-2026-08-18">
+            <time datetime="2026-08-18">18 August 2026</time>
+            <h3>Announcing the DataCamp session</h3>
+            <p>I announced that I would speak at a DataCamp event during its AI Week, connecting what I had learned building ScoutHalo with the Agent Operator role.</p>
+            <p class="src">Original post · <a href="https://x.com/facundofranco_/status/2089772999582871972">View on X</a></p>
+          </li>
+          <li id="origin-2026-08-26">
+            <time datetime="2026-08-26">26 August 2026</time>
+            <h3>Multi-agent orchestration in practice</h3>
+            <p>A firsthand account of coordinating four Claude Code agents during ScoutHalo’s development, across bug fixing, search, product improvements and testing. The practice was in place before the thesis was formally published.</p>
+            <blockquote cite="https://lnkd.in/p/dM_sskiZ">
+              <p>“As a solo founder, that was probably the first time I felt like I wasn’t actually building alone.”</p>
+              <p>“Still a lot of chaos. Still had to review everything.”</p>
+            </blockquote>
+            <p class="src">Original post · <a href="https://lnkd.in/p/dM_sskiZ">View on LinkedIn</a></p>
+          </li>
+          <li id="datacamp-webinar" class="key">
+            <time datetime="2026-09-11">11 September 2026</time>
+            <h3>The DataCamp webinar</h3>
+            <p>Two days after ScoutHalo was incorporated, I joined DataCamp’s webinar <cite>How to Become an AI Agent Operator</cite>, hosted by Richie Cotton with Brian Hays and Abraham Arias. It was my first public talk. I spoke about what I had learned building ScoutHalo by directing AI coding agents.</p>
+            <figure class="frame">
+              <img src="/images/datacamp-webinar-live-2026-09-11.webp" width="552" height="295" loading="lazy" decoding="async" alt="The live DataCamp webinar How to Become an AI Agent Operator, 27 minutes in: four speakers on video, including Facundo Franco, with the audience chat alongside.">
+              <figcaption>The live session, 27 minutes in. Screenshot from <a href="https://x.com/facundofranco_/status/2098448293063807117">my post on X</a>, 11 September 2026.</figcaption>
+            </figure>
+            <a class="card" href="https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator">
+              <span class="label">Independent record · DataCamp · 11 September 2026</span>
+              <span class="title">How to Become an AI Agent Operator</span>
+              <span class="meta">DataCamp’s on-demand event page. The replay opens after a free sign-up.</span>
+              <span class="go">View the event <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li id="origin-2026-12">
+            <time datetime="2026-12-12">12 December 2026</time>
+            <h3>Formalizing the thesis</h3>
+            <p>This edition turns the one-page statement into a dedicated publication on the philosophy, method and practice of AI-native engineering, with its evidence and sources.</p>
+            <p class="src">This publication</p>
+          </li>
+        </ol>
+        <ul class="links" aria-label="Appearances">
+          <li><a href="https://facundofranco.com/media"><span>Talks and appearances</span><span class="label">facundofranco.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VII. Author -->
+  <section class="chapter author" id="author" aria-labelledby="h-author">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">VII</span><span class="label">The Author</span></div>
+      <div class="main">
+        <div class="author-head">
+          <img src="/images/facundo-franco.webp" width="160" height="160" loading="lazy" decoding="async" alt="Portrait of Facundo Franco.">
+          <h2 id="h-author">Facundo Franco</h2>
+        </div>
+        <p class="lead">Founder and CEO of <a href="https://www.scouthalo.com/">ScoutHalo</a>, AI search for real-world places. Based in Uruguay. More at <a href="https://facundofranco.com/" rel="me">facundofranco.com</a>.</p>
+
+        <h3>From operations to AI-native development</h3>
+        <ol class="path">
+          <li><span class="label">2022 to 2024</span><p><strong>Technical foundation.</strong> Self-directed software development through Udemy courses and about 20 hands-on projects, from full-stack applications to geospatial interfaces.</p></li>
+          <li><span class="label">About 1.5 years</span><p><strong>Commercial experience.</strong> Running day-to-day operations for a Mercado Libre seller in Montevideo, at 30 to 50 orders a day. My first real experience of operating a business.</p></li>
+          <li><span class="label">2025</span><p><strong>AI exploration.</strong> Learning what AI could do, and writing down the idea that became ScoutHalo on 9 October 2025.</p></li>
+          <li><span class="label">Mar to Jun 2026</span><p><strong>Sella.</strong> My first AI product: a sales assistant prototype for e-commerce, built as a functioning demonstration and taken to potential customers. <a href="https://github.com/facundo-franco/Sella-AI">Source on GitHub</a>.</p></li>
+          <li><span class="label">Apr to Sep 2026</span><p><strong>ScoutHalo.</strong> About five months of focused development, directing AI coding agents toward the first functioning version.</p></li>
+          <li><span class="label">Sep 2026</span><p><strong>Company and first talk.</strong> ScoutHalo, Inc. incorporated in Delaware; the <a href="#datacamp-webinar">DataCamp webinar</a> two days later.</p></li>
+        </ol>
+
+        <h3>Practice before theory</h3>
+        <div class="prose">
+          <p>Each step fed the thesis. Self-taught engineering made it possible to judge code I did not type. Commercial operations taught me to measure work by outcomes. Sella was my first AI product built alone, and ScoutHalo is where I directed several coding agents on one production system. The dated record of how the idea formed is in <a href="#origins">Origins</a>.</p>
+          <p>Agent Operator is an independent research and educational initiative. It is where I work out, in public, what the role asks of the person doing it.</p>
+        </div>
+        <ul class="links" aria-label="Elsewhere">
+          <li><a href="https://facundofranco.com/" rel="me"><span>Personal site</span><span class="label">facundofranco.com</span></a></li>
+          <li><a href="https://www.scouthalo.com/"><span>ScoutHalo</span><span class="label">scouthalo.com</span></a></li>
+          <li><a href="https://x.com/facundofranco_" rel="me"><span>X</span><span class="label">@facundofranco_</span></a></li>
+          <li><a href="https://www.linkedin.com/in/facundo-franco" rel="me"><span>LinkedIn</span><span class="label">in/facundo-franco</span></a></li>
+          <li><a href="https://www.youtube.com/@facundofrancon" rel="me"><span>YouTube</span><span class="label">@facundofrancon</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIII. References -->
+  <section class="chapter" id="references" aria-labelledby="h-references">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">VIII</span><span class="label">Sources</span></div>
+      <div class="main">
+        <h2 id="h-references">References</h2>
+        <ol class="refs">
+          <li>ScoutHalo. “About.” <a href="https://www.scouthalo.com/about">scouthalo.com/about</a>. Product description and company history.</li>
+          <li>Franco, Facundo. “Engineering &amp; Product.” <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>. Build metrics, systems, evaluation results and development method.</li>
+          <li>Franco, Facundo. “Building ScoutHalo.” <a href="https://facundofranco.com/building-scouthalo">facundofranco.com/building-scouthalo</a>. Founder story, timeline and incorporation.</li>
+          <li>DataCamp. <cite>How to Become an AI Agent Operator</cite>. Webinar, 11 September 2026. <a href="https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator">datacamp.com</a>.</li>
+          <li>Franco, Facundo. Post on X with a frame from the live webinar, 11 September 2026. <a href="https://x.com/facundofranco_/status/2098448293063807117">x.com/facundofranco_</a>.</li>
+          <li>Franco, Facundo. Posts on X, 2026: <a href="https://x.com/facundofranco_/status/2044874874271776802">16 April</a>, <a href="https://x.com/facundofranco_/status/2046586412376436878">21 April</a>, <a href="https://x.com/facundofranco_/status/2051671239916159119">5 May</a>, <a href="https://x.com/facundofranco_/status/2053874737961484540">11 May</a>, <a href="https://x.com/facundofranco_/status/2060097120976154833">28 May</a> and <a href="https://x.com/facundofranco_/status/2089772999582871972">18 August</a>. Quoted in excerpt in <a href="#origins">Origins</a>.</li>
+          <li>Franco, Facundo. Posts on LinkedIn, 2026: <a href="https://lnkd.in/p/db9Ek5Je">18 May</a>, <a href="https://lnkd.in/p/dzFyfhjv">28 May</a> and <a href="https://lnkd.in/p/dM_sskiZ">26 August</a>. Quoted in excerpt in <a href="#origins">Origins</a>.</li>
+          <li>Franco, Facundo. “Talks and appearances.” <a href="https://facundofranco.com/media">facundofranco.com/media</a>.</li>
+          <li>Franco, Facundo. Sella source repository, 2026. <a href="https://github.com/facundo-franco/Sella-AI">github.com/facundo-franco/Sella-AI</a>.</li>
+        </ol>
+        <div class="cite">
+          <span class="label">Cite this essay</span>
+          Franco, Facundo. “The model is a commodity. The operator is not.” <i>Agent Operator</i>, 12 December 2026. https://www.agentoperator.io/thesis
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <div class="identity">
+      <a class="wordmark" href="/" aria-label="Agent Operator, home">Agent<span>·</span>Operator</a>
+      <p class="tagline">The discipline of building with AI.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/#research">Research</a></li>
+        <li><a href="/thesis#method">Methodology</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="https://facundofranco.com/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="small">
+      <p>© 2026 Facundo Franco. An independent initiative, since May 2026.</p>
+      <p>This site sets no cookies and uses no analytics. Set in Fraunces and Newsreader.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const bar = document.querySelector('.progress');
+  const links = [...document.querySelectorAll('.sections .nav a')];
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const strip = document.querySelector('.sections .shell');
+  let ticking = false, current = -1;
+  const update = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+    const y = h.scrollTop + innerHeight * 0.35;
+    let active = -1;
+    sections.forEach((s, i) => { if (s && s.offsetTop <= y) active = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', i === active ? 'true' : 'false'));
+    if (active !== current) {
+      current = active;
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: active < 0 ? 0 : links[active].offsetLeft - 20 });
+    }
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  requestAnimationFrame(update);
+})();
+</script>
+</body>
+</html>

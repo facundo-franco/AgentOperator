@@ -1,26 +1,30 @@
 # Agent Operator
 
-**The model is a commodity. The operator is not.**
+**The discipline of building with AI.**
 
-A personal thesis on the emerging role of the AI Agent Operator, shaped by my experience building ScoutHalo through multi-agent orchestration.
-
-## The Thesis
-
-An exploration of AI-native engineering, systems thinking, delegation, verification and human judgment.
-
-## Background
-
-- First publicly explored in April 2026.
-- Developed through the practical experience of building ScoutHalo.
-- Presented at DataCamp in September 2026.
-- Formalized as an independent personal thesis in December 2026.
-
-## Website
+An independent research and educational initiative exploring how humans direct, orchestrate and build with intelligent agents.
 
 [agentoperator.io](https://www.agentoperator.io/)
 
-## Author
+## Flagship publication
 
-Facundo Franco — Founder of ScoutHalo.
+[The model is a commodity. The operator is not.](https://www.agentoperator.io/thesis) A thesis on the emerging role of the Agent Operator, by Facundo Franco, shaped by the experience of building ScoutHalo through multi-agent orchestration.
 
-[facundofranco.com](https://www.facundofranco.com/)
+- First publicly explored in April 2026.
+- Presented at DataCamp in September 2026.
+- Published in December 2026.
+
+## The site
+
+Static HTML with no build step, deployed on Vercel.
+
+- `index.html`: homepage, served at `/`
+- `thesis.html`: the thesis, served at `/thesis`
+- `styles/site.css`: the shared design system
+- `sitemap.xml`, `llms.txt`: update both when a page is added
+
+The thesis was served at `/` until December 2026. A short script in `index.html` forwards old section links such as `/#method` to `/thesis#method`, so do not reuse the thesis section ids on the homepage.
+
+## Founder
+
+Facundo Franco, founder of ScoutHalo. [facundofranco.com](https://www.facundofranco.com/)

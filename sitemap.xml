@@ -2,7 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.agentoperator.io/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/og-agent-operator-home.png</image:loc></image:image>
+    <image:image><image:loc>https://www.agentoperator.io/images/agent-operator-workflow-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/thesis</loc>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/og-agent-operator-illustrated.png</image:loc></image:image>
     <image:image><image:loc>https://www.agentoperator.io/images/agent-operator-illustration-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://www.agentoperator.io/images/evolution-of-software-engineering-1600.webp</image:loc></image:image>
