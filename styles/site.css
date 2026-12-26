@@ -479,6 +479,7 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
   .side, .side .num, .label, .chronicle time { break-after: avoid; }
   .chronicle > li:not(:has(figure)), .chronicle > li a { break-inside: avoid; }
   .chapter { padding: 1.5rem 0; }
+  #author { break-before: page; }
   figure, blockquote, .note, .cite, .facts div, .steps li, .refs li { break-inside: avoid; }
   p { orphans: 3; widows: 3; }
 }
