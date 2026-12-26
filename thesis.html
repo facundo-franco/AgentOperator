@@ -100,7 +100,7 @@
         "@id": "https://www.agentoperator.io/#website"
       },
       "inLanguage": "en",
-      "wordCount": 3481,
+      "wordCount": 3956,
       "datePublished": "2026-12-12",
       "dateModified": "2026-12-26",
       "author": {
@@ -143,6 +143,12 @@
         }
       ],
       "citation": [
+        "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+        "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+        "https://metr.org/blog/2026-02-24-uplift-update/",
+        "https://dora.dev/research/2025/dora-report/",
+        "https://cognition.com/blog/dont-build-multi-agents",
+        "https://cognition.com/blog/multi-agents-working",
         "https://www.scouthalo.com/about",
         "https://facundofranco.com/engineering",
         "https://facundofranco.com/building-scouthalo",
@@ -389,7 +395,7 @@
           <span class="label">By <a href="#author" rel="author">Facundo Franco</a></span>
         </span>
         <span class="label">Published <time datetime="2026-12-12">12 December 2026</time></span>
-        <span class="label">15 min read</span>
+        <span class="label">16 min read</span>
       </div>
 
       <figure class="frontispiece">
@@ -431,6 +437,10 @@
           <p>For most of the history of software, building a product meant implementing it by hand. Ideas were cheap and implementation was the constraint. Teams, budgets and timelines were sized around it.</p>
           <p>That constraint has loosened. Coding agents can now read a codebase, plan a change, write it, run the tests and report back. They are fallible, they need context, and they do their best work on well scoped tasks. But several of them can work on the same project at once, and one person directing them can take on work that used to need a team.</p>
           <p>My thesis is that this moves the bottleneck rather than removing it. When implementation becomes abundant, the scarce inputs are the ones that decide what implementation is for: the ambition to attempt something worth building, the taste to know what good looks like, the judgment to choose what comes first, an understanding of how the parts of a system fit together, and the discipline to verify the result. Models keep improving and keep getting cheaper, and they are increasingly interchangeable. The person directing them is not. Hence the headline.</p>
+          <h3>What others have found</h3>
+          <p>Some independent evidence supports the premise. Stanford’s 2025 AI Index reports that the cost of running a model at the level of GPT-3.5 fell more than 280-fold between November 2022 and October 2024, and that the gap between the first and tenth ranked models on one public leaderboard narrowed from 11.9% to 5.4% in about a year.&#8288;<a class="ref" href="#ref-hai" aria-label="Reference 10">[10]</a> That shows models converging. It does not show that they are interchangeable for every task.</p>
+          <p>Other evidence complicates the argument. In a randomized trial by METR, experienced open-source developers took 19% longer when they used early-2025 AI tools, while believing the tools had made them faster.&#8288;<a class="ref" href="#ref-metr" aria-label="Reference 11">[11]</a> In 2026 METR said a speedup had become likely, but that its newer data was too unreliable to measure it.&#8288;<a class="ref" href="#ref-metr26" aria-label="Reference 12">[12]</a> Google’s DORA research describes AI as an amplifier of an organization’s existing strengths and weaknesses.&#8288;<a class="ref" href="#ref-dora" aria-label="Reference 13">[13]</a></p>
+          <p>Running agents in parallel is disputed too. Cognition, which makes the coding agent Devin, argued in 2025 that parallel agents make conflicting decisions and produce fragile systems. In 2026 it reported that multi-agent setups work best when only one agent writes.&#8288;<a class="ref" href="#ref-cognition" aria-label="Reference 14">[14]</a> The method below takes the other side of that question, and rests on one build.</p>
         </div>
         <figure class="plate bleed">
           <div class="art"><img src="/images/judgment-as-the-bottleneck-1600.webp" srcset="/images/judgment-as-the-bottleneck-800.webp 800w, /images/judgment-as-the-bottleneck-1200.webp 1200w, /images/judgment-as-the-bottleneck-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration of hundreds of small blocks on branching lines that converge from the left into a single queue of five. The queue ends at the open hand of one standing person. From their other hand, a teal line leads to one finished geometric solid inside a circle." loading="lazy" decoding="async"></div>
@@ -457,7 +467,7 @@
 
         <aside class="note" aria-label="A note on claims">
           <span class="label">A note on claims</span>
-          This page separates three kinds of statement. My <strong>thesis</strong> is argument, and reads as such. My <strong>documented experience</strong> is what I did, backed by dated posts and published figures. <strong>Independently verified facts</strong> come from sources outside my own accounts, such as DataCamp’s event page. All are listed in the <a href="#references">references</a>. This is one practitioner’s account of an emerging way of working, not a forecast for an industry.
+          This page separates three kinds of statement. My <strong>thesis</strong> is argument, and reads as such. My <strong>documented experience</strong> is what I did, backed by dated posts and published figures. <strong>Independently verified facts</strong> come from sources outside my own accounts, such as DataCamp’s event page and the outside research cited here. All are listed in the <a href="#references">references</a>. This is one practitioner’s account of an emerging way of working, not a forecast for an industry.
         </aside>
       </div>
     </div>
@@ -554,6 +564,7 @@
         <div class="prose">
           <p><a href="https://www.scouthalo.com/">ScoutHalo</a> is AI search for real-world places. You describe what you need; it searches real places, checks each one against your requirements, and flags what it could not confirm.</p>
           <p>I built it independently over about five months of focused development, from April to September 2026, by directing AI coding agents in Claude Code, with ChatGPT as a reasoning partner. The method above is a description of that build, not a theory written after it. The full engineering account is on <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>.</p>
+          <p>ScoutHalo is still early. As of December 2026 a small number of people use it and no one is paying yet. It is evidence that one person can build a production system this way, not that the product has found its market.</p>
         </div>
 
         <dl class="facts" aria-label="ScoutHalo timeline">
@@ -791,6 +802,11 @@
           <li>Franco, Facundo. Posts on LinkedIn, 2026: <a href="https://lnkd.in/p/db9Ek5Je">18 May</a>, <a href="https://lnkd.in/p/dzFyfhjv">28 May</a> and <a href="https://lnkd.in/p/dM_sskiZ">26 August</a>. Quoted in excerpt in <a href="#origins">Origins</a>.</li>
           <li>Franco, Facundo. “Talks and appearances.” <a href="https://facundofranco.com/media">facundofranco.com/media</a>.</li>
           <li>Franco, Facundo. Sella source repository, 2026. <a href="https://github.com/facundo-franco/Sella-AI">github.com/facundo-franco/Sella-AI</a>.</li>
+          <li id="ref-hai">Stanford HAI. <cite>The 2025 AI Index Report</cite>, 2025. <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">Overview</a> and <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance">Technical Performance</a>.</li>
+          <li id="ref-metr">METR. “Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.” 10 July 2025. <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">metr.org</a>.</li>
+          <li id="ref-metr26">METR. “We are Changing our Developer Productivity Experiment Design.” 24 February 2026. <a href="https://metr.org/blog/2026-02-24-uplift-update/">metr.org</a>.</li>
+          <li id="ref-dora">DORA, Google Cloud. <cite>State of AI-assisted Software Development</cite>, 2025. <a href="https://dora.dev/research/2025/dora-report/">dora.dev</a>.</li>
+          <li id="ref-cognition">Yan, Walden. Cognition. “<a href="https://cognition.com/blog/dont-build-multi-agents">Don’t Build Multi-Agents</a>,” 12 June 2025, and “<a href="https://cognition.com/blog/multi-agents-working">Multi-Agents: What’s Actually Working</a>,” 22 April 2026.</li>
         </ol>
         <div class="cite">
           <span class="label">Cite this essay</span>
@@ -798,7 +814,7 @@
         </div>
         <div class="cite">
           <span class="label">Publication record</span>
-          First published 12 December 2026 at agentoperator.io. LinkedIn sources added to Origins on 22 December and illustrations on 23 December. Moved to this address on 26 December 2026, when the description of the site and the note on the build figures were updated. Every revision is kept in the <a href="https://github.com/facundo-franco/AgentOperator">public repository</a>. Corrections follow the <a href="/editorial-policy">editorial and research policy</a>.
+          First published 12 December 2026 at agentoperator.io. LinkedIn sources added to Origins on 22 December and illustrations on 23 December. Moved to this address on 26 December 2026, when the description of the site and the note on the build figures were updated, and outside research and ScoutHalo’s current stage were added. Every revision is kept in the <a href="https://github.com/facundo-franco/AgentOperator">public repository</a>. Corrections follow the <a href="/editorial-policy">editorial and research policy</a>.
         </div>
       </div>
     </div>

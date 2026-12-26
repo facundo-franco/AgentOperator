@@ -345,8 +345,8 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 }
 .home-hero h1 em { font-style: italic; color: var(--accent); }
 .home-hero .dek { margin-top: clamp(1.75rem, 3vw, 2.5rem); max-width: 27rem; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.5; color: var(--ink-2); }
-/* The drawing occupies 425 to 1100 across and 90 to 805 down of a 1600 x 900 file. It runs past the column toward the page edge. */
-.home-hero .art { aspect-ratio: 675 / 715; overflow: hidden; width: calc(100% + clamp(0rem, 7vw, 8rem)); }
+/* The drawing occupies 425 to 1100 across and 90 to 805 down of a 1600 x 900 file. It runs past the column only into the free margin outside the 72rem shell, so it is never cut off. */
+.home-hero .art { aspect-ratio: 675 / 715; overflow: hidden; width: calc(100% + clamp(0rem, min(7vw, (100vw - 72rem) / 2), 8rem)); }
 .home-hero .art img { width: 237.04%; max-width: none; margin: -13.33% 0 0 -62.96%; }
 
 .actions { margin-top: clamp(2rem, 3.5vw, 2.75rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
@@ -458,3 +458,7 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
   .author-head img { width: 4.5rem; height: 4.5rem; }
   .chronicle > li { padding-left: 1.25rem; }
 }
+
+/* Numbered citations in running text */
+.ref { margin-left: 0.15em; font-size: 0.75em; white-space: nowrap; }
+.refs li:target { background: color-mix(in srgb, currentColor 8%, transparent); }
