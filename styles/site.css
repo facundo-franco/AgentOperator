@@ -462,3 +462,23 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 /* Numbered citations in running text */
 .ref { margin-left: 0.15em; font-size: 0.75em; white-space: nowrap; }
 .refs li:target { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+/* Print: ink on white, without the navigation */
+@media print {
+  @page { margin: 2cm; }
+  :root {
+    --paper: #fff; --paper-2: #fff; --ink: #000; --ink-2: #222; --muted: #555;
+    --rule: #ccc; --underline: #888; --accent: #0B6574; --mark: #096B7D; --accent-soft: transparent;
+  }
+  body { font-size: 10.5pt; line-height: 1.5; }
+  .skip, .masthead, .sections, .colophon { display: none; }
+  h1, h2, h3 { break-after: avoid; }
+  .grid, .brief { display: block; }
+  .side { display: block; margin-bottom: .75rem; }
+  .side { break-inside: avoid; }
+  .side, .side .num, .label, .chronicle time { break-after: avoid; }
+  .chronicle > li:not(:has(figure)), .chronicle > li a { break-inside: avoid; }
+  .chapter { padding: 1.5rem 0; }
+  figure, blockquote, .note, .cite, .facts div, .steps li, .refs li { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+}
