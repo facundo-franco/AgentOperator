@@ -71,7 +71,7 @@ The fonts in `fonts/` belong to their authors and are used under the SIL Open Fo
 
 **Facundo Franco**
 
-Founder of Agent Operator, and founder and CEO of ScoutHalo. His background combines software development, commercial operations and visual design.
+Founder of Agent Operator, and founder and CEO of ScoutHalo, the AI-powered discovery platform for real-world places. His background combines software development, commercial operations and visual design.
 
 [facundofranco.com](https://facundofranco.com/)
 

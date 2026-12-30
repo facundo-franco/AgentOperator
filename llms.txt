@@ -2,7 +2,7 @@
 
 > The discipline of building with AI. An independent research and educational initiative exploring how humans direct, orchestrate and verify the work of AI agents that build software. Founded and operated by Facundo Franco. Its flagship publication is a thesis on the Agent Operator role, grounded in building ScoutHalo. Its work rests on four pillars: research, methodology, practice and education. Education is a future direction: no courses, programs or services are offered today.
 
-Founder and author: Facundo Franco, founder and CEO of ScoutHalo (https://www.scouthalo.com/). His background combines software development, commercial operations and visual design. Personal site: https://facundofranco.com/
+Founder and author: Facundo Franco, founder and CEO of ScoutHalo (https://www.scouthalo.com/), the AI-powered discovery platform for real-world places. His background combines software development, commercial operations and visual design. Personal site: https://facundofranco.com/
 Official channels: https://x.com/agentoperatorio, https://www.linkedin.com/company/agentoperator/, https://www.instagram.com/agentoperatorio/, https://www.youtube.com/@agentoperatorio
 Contact: agentoperatorio@gmail.com
 Thesis published: 12 December 2026. First version of the site: May 2026.
