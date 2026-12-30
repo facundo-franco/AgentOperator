@@ -2,7 +2,7 @@
 
 **The discipline of building with AI.**
 
-An independent research and education initiative exploring how humans direct, orchestrate and build with intelligent agents.
+An independent research and educational initiative exploring how humans direct, orchestrate and build with intelligent agents.
 
 Research · Methodology · Practice · Education
 
@@ -51,6 +51,8 @@ Built with static HTML, CSS and JavaScript, with no build step. Deployed on Verc
 - `vercel.json`: Clean URLs, caching and security headers.
 - `sitemap.xml`, `llms.txt`: Search and machine-readable discovery.
 
+`fonts/*-license.txt` must stay beside the fonts.
+
 The content security policy restricts resources to files served by the website. Inline scripts and styles are not permitted.
 
 ## Maintenance
@@ -59,13 +61,19 @@ The thesis was originally served at `/`. Legacy section links, such as `/#method
 
 Keep the shared masthead, footer, sitemap and discovery files consistent when updating or adding pages.
 
+## Rights
+
+© 2026 Agent Operator. All rights reserved. Agent Operator is an independent initiative, not a legal entity; the rights are held by Facundo Franco. This repository is public so that the site's history can be checked. It carries no open-source license: the [Terms of Use](https://www.agentoperator.io/terms) say what may be quoted and reused.
+
+The fonts in `fonts/` belong to their authors and are used under the SIL Open Font License. Each license text is in the same folder. The image of the DataCamp webinar belongs to its owner.
+
 ## Founder
 
 **Facundo Franco**
 
 Founder of Agent Operator and ScoutHalo.
 
-[facundofranco.com](https://www.facundofranco.com/)
+[facundofranco.com](https://facundofranco.com/)
 
 ## Official channels
 

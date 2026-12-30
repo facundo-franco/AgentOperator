@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Agent Operator in Practice | Agent Operator</title>
-<meta name="description" content="A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, architecture, verification, coordination failures and case studies.">
+<meta name="description" content="A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, verification, failures and case studies.">
 <meta name="author" content="Facundo Franco">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.agentoperator.io/practice">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Agent Operator">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="The Agent Operator in practice.">
-<meta property="og:description" content="A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, architecture, verification, coordination failures and case studies.">
+<meta property="og:description" content="A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, verification, failures and case studies.">
 <meta property="og:url" content="https://www.agentoperator.io/practice">
 <meta property="og:image" content="https://www.agentoperator.io/og-agent-operator-practice.png">
 <meta property="og:image:width" content="1200">
@@ -121,7 +121,7 @@
       "@type": "Article",
       "@id": "https://www.agentoperator.io/practice#article",
       "headline": "The Agent Operator in practice.",
-      "description": "A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, architecture, verification, coordination failures and case studies.",
+      "description": "A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, verification, failures and case studies.",
       "url": "https://www.agentoperator.io/practice",
       "mainEntityOfPage": "https://www.agentoperator.io/practice",
       "isPartOf": {
@@ -274,7 +274,7 @@
             <div>
               <h3>ScoutHalo, primary venture</h3>
               <ul>
-                <li>Search and ranking: query understanding, multi-source retrieval, rules that set the order</li>
+                <li>Search and ranking: query understanding, multi-source retrieval, fixed checks on results</li>
                 <li>Location intelligence: fit for the need, visual evidence</li>
                 <li>Geographic reasoning: verified coordinates, search area, maps</li>
                 <li>Evidence and verification: confirmed, not confirmed, unsupported claims removed</li>
@@ -307,7 +307,7 @@
         <ul class="qualities">
           <li><h3>Vision</h3><p>The first version was a library of places I entered by hand. I gave that up in May 2026 and rebuilt it so AI would find and evaluate places.</p></li>
           <li><h3>Taste</h3><p>Three honest results are better than eight flattering ones. That is a judgment about the product, not a technical one.</p></li>
-          <li><h3>Architecture</h3><p>Models interpret requests and judge photos. Fixed rules set the order of results, so a ranking can be explained.</p></li>
+          <li><h3>Architecture</h3><p>Models search, interpret and judge photos. Fixed checks decide what may be shown as confirmed.</p></li>
           <li><h3>Accountability</h3><p>In the newest layer, not yet switched on, a search can add a place to the record. Only a person can mark it as verified.</p></li>
         </ul>
       </div>
@@ -320,9 +320,8 @@
       <div class="main">
         <h2 id="h-reasoning">ChatGPT is where I <em>think</em> out loud.</h2>
         <div class="prose">
-          <p>I use ChatGPT before there is anything to build: to research a subject, explore what a product could be, and work through strategy and decisions. It is a reasoning partner. It helps me think a choice through, and it does not make the choice.</p>
+          <p>I use ChatGPT, OpenAI’s assistant, before there is anything to build: to research a subject, explore what a product could be, and work through strategy and decisions. It is a reasoning partner. It helps me think a choice through, and it does not make the choice.</p>
           <p>Keeping it apart from the tool that writes code is useful in itself. A question about whether to build something deserves an answer before an agent is already building it.</p>
-          <p>There is a gap in this part of the record. Code leaves a dated history and conversations do not, so this page describes how I use ChatGPT without crediting it with particular decisions.</p>
         </div>
       </div>
     </div>
@@ -334,7 +333,7 @@
       <div class="main">
         <h2 id="h-execution">Claude Code is where the work gets <em>built</em>.</h2>
         <div class="prose">
-          <p>Each Claude Code session is an agent with a piece of work, usually on its own branch of the repository. During ScoutHalo’s intensive development I ran up to five at once, occasionally seven.</p>
+          <p>Claude Code is Anthropic’s coding agent. It reads a codebase, changes it, runs the tests and reports back. Each session is one agent with one piece of work, usually on its own branch, a separate copy of the code. During ScoutHalo’s intensive development I ran up to five at once, occasionally seven.</p>
           <p>In August 2026 I <a href="/thesis#origin-2026-08-26">described four of them publicly</a>. One was fixing bugs, one was on search, one was improving the product and one was testing.</p>
         </div>
         <blockquote class="pull"><p>Still a lot of chaos. Still had to review everything.</p></blockquote>
@@ -482,7 +481,7 @@
       <div class="main">
         <h2 id="h-scouthalo">ScoutHalo: holding a <em>complex</em> system together.</h2>
         <div class="prose">
-          <p><a href="https://www.scouthalo.com/">ScoutHalo</a> is AI search for real-world places. You describe the place you need. It finds real ones, checks each requirement against evidence, and says what it could not confirm.</p>
+          <p><a href="https://www.scouthalo.com/">ScoutHalo</a> is AI search for real-world places. You describe the place you need, or start from a photo. It finds real ones, checks each requirement against evidence, and says what it could not confirm.</p>
           <p>That takes search, ranking, evidence checks, maps, accounts, payments and media storage, built by one person with several agents working on the same codebase. The hard part was keeping those systems consistent while all of them were changing.</p>
         </div>
         <dl class="facts" aria-label="ScoutHalo timeline">
@@ -495,7 +494,7 @@
         <ul class="readings">
           <li><strong>From a list to a search.</strong> ScoutNYC held New York locations researched by hand. It proved the idea and showed its limit: every new place depended on me.</li>
           <li><strong>From building to diagnosing.</strong> By July the core existed, and adding to it had stopped being the hard part. The written rules changed the default from “implement the idea” to “find the cause first”.</li>
-          <li><strong>From pipeline to researcher.</strong> In December a second version of search was added behind a switch, off by default. In it, a model does the discovery, and fixed checks decide what may be shown.</li>
+          <li><strong>From pipeline to researcher.</strong> In December I added a second version of search. In it, a model does the discovery, and fixed checks on place, area and photos decide what may be shown.</li>
           <li><strong>From answers to memory.</strong> The newest layer gives each place one permanent record, so that what a search learns is not lost when it ends. Its first phase is written and still switched off.</li>
         </ul>
         <h3>The scope</h3>
@@ -506,14 +505,8 @@
           <div><dt>Data</dt><dd>~40<small>Database tables</small></dd></div>
         </dl>
         <p class="source">Counted in the ScoutHalo repository in December 2026 and published at <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>. The figures describe scope, not quality. Timeline and agent usage are self-reported. The <a href="/thesis#evidence">thesis</a> keeps the figures it cited on 12 December.</p>
-        <h3>What it taught</h3>
-        <ul class="readings">
-          <li><strong>Parallel work exposes ambiguity.</strong> Vagueness in a task comes back as conflicting changes. Precise scope matters more than clever prompts.</li>
-          <li><strong>Architecture does not emerge by itself.</strong> Someone has to decide the structure and defend it.</li>
-          <li><strong>Unknown stays unknown.</strong> The product marks what it could not confirm. I have to treat agent output the same way.</li>
-        </ul>
         <div class="ledger">
-          <section aria-labelledby="sh-done">
+          <div>
             <h3 id="sh-done">Verified</h3>
             <ul>
               <li>Live at scouthalo.com, with a small number of users</li>
@@ -521,16 +514,16 @@
               <li>Accounts, sync across devices, saved places, collections and plans</li>
               <li>ScoutHalo, Inc. incorporated on 9 September 2026</li>
             </ul>
-          </section>
-          <section class="open" aria-labelledby="sh-open">
+          </div>
+          <div class="open">
             <h3 id="sh-open">Ongoing</h3>
             <ul>
               <li>No paying customers yet</li>
               <li>Place database: first phase written on 30 December 2026. Nothing in the product reads from it yet</li>
               <li>Scheduled data jobs exist, behind switches</li>
-              <li>The photorealistic 3D map is still being refined</li>
+              <li>The photorealistic 3D map is a prototype</li>
             </ul>
-          </section>
+          </div>
         </div>
         <p class="more"><a href="/thesis#evidence">The evidence from this build, in the thesis</a></p>
       </div>
@@ -551,7 +544,7 @@
           <div><dt><time datetime="2026-12-23">23 Dec 2026</time></dt><dd>Core<small>Experimental forecasting engine, first backtests and private document library</small></dd></div>
           <div><dt><time datetime="2026-12-24">24 Dec 2026</time></dt><dd>Findings<small>Astrology tested apart, and the null result published. Development continues</small></dd></div>
         </dl>
-        <p class="source">Dates were checked against the commit history of the project’s private repository. “Two days” covers the core build, not a finished product. It is elapsed time; hours worked were not recorded.</p>
+        <p class="source">Dates come from the project’s commit history. “Two days” is elapsed time for the core build, not for a finished product.</p>
         <h3>Decisions that shaped it</h3>
         <ul class="readings">
           <li><strong>No AI in the forecast.</strong> The engine follows fixed, versioned rules, so the same evidence always gives the same answer. A place for AI reasoning is designed, and it is not connected.</li>
@@ -559,7 +552,7 @@
           <li><strong>Publish the null result.</strong> The product also asked whether numerology or astrology adds anything to a forecast. Backtests across 9,500 past economic questions, with random controls, found no improvement. Its homepage says so.</li>
         </ul>
         <div class="ledger">
-          <section aria-labelledby="ky-done">
+          <div>
             <h3 id="ky-done">Verified</h3>
             <ul>
               <li>Public site and private workspace, by invitation</li>
@@ -567,15 +560,15 @@
               <li>A private Library whose passages can be quoted in a forecast</li>
               <li>Backtests on 9,500 past economic questions</li>
             </ul>
-          </section>
-          <section class="open" aria-labelledby="ky-open">
+          </div>
+          <div class="open">
             <h3 id="ky-open">Ongoing</h3>
             <ul>
-              <li>Forecasts of open questions are being sealed. Too few are settled to say anything about skill</li>
+              <li>Forecasts of open questions are sealed every week. None had been settled by 30 December 2026, so nothing can be said yet about skill</li>
               <li>AI reasoning is planned</li>
               <li>No live sources yet for news, politics, sports or technology</li>
             </ul>
-          </section>
+          </div>
         </div>
       </div>
     </div>
@@ -599,7 +592,7 @@
         </ul>
         <aside class="note" aria-label="Limits of this account">
           <span class="label">Limits of this account</span>
-          This is a record of practice, not a study. Five months and two days are not two measurements of the same work: the products differ in scope, and better tools may explain part of the difference. It is evidence that the method can be reused, not proof that it makes anyone faster. Neither product is offered here as a commercial success.
+          This is a record of practice, not a study. The two products differ in scope, and better tools may have helped the second, so five months and two days cannot be compared as speeds. Neither product is offered here as a commercial success.
         </aside>
       </div>
     </div>
@@ -620,11 +613,11 @@
         </ol>
         <div class="cite">
           <span class="label">Disclosure</span>
-          I founded Agent Operator and both products, so this account is not independent. All the sources above are my own. Dated incidents were checked against the products’ repositories, which are private, so readers cannot check them. Corrections follow the <a href="/editorial-policy">editorial and research policy</a>.
+          I founded Agent Operator and both products, and the sources above are my own. Dated incidents were checked against the products’ private repositories. Corrections follow the <a href="/editorial-policy">editorial and research policy</a>.
         </div>
         <div class="cite">
           <span class="label">Publication record</span>
-          First published 30 December 2026 as two pages, Practice and Case studies. Combined and expanded here, with the reasoning, architecture and verification sections added.
+          First published 30 December 2026 as two pages, Practice and Case studies. Combined and expanded here, with the reasoning, architecture and verification sections added. In a review later that day, the status of ScoutHalo’s search and 3D map and of KYRON ONE’s forecasts was corrected, and repeated passages were removed.
         </div>
         <ul class="links" aria-label="Read next">
           <li><a href="/methodology"><span>The method behind this work</span><span class="label">Methodology</span></a></li>
@@ -664,22 +657,36 @@
         <li><a href="https://www.youtube.com/@agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dot" d="M10 9.2v5.6l4.8-2.8Z"/></svg></a></li>
       </ul>
     </div>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="/research">Research</a></li>
-        <li><a href="/thesis">Thesis</a></li>
-        <li><a href="/methodology">Methodology</a></li>
-        <li><a href="/practice" aria-current="page">Practice</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/about#contact">Contact</a></li>
-        <li><a href="/editorial-policy">Editorial policy</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
-      </ul>
+    <nav class="columns" aria-label="Footer">
+      <div>
+        <p class="label">Explore</p>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/thesis">Thesis</a></li>
+          <li><a href="/methodology">Methodology</a></li>
+          <li><a href="/practice" aria-current="page">Practice</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Policies</p>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/editorial-policy">Editorial and Research Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Contact</p>
+        <ul>
+          <li><a href="mailto:agentoperatorio@gmail.com">agentoperatorio@gmail.com</a></li>
+          <li><a href="/about#contact">All contact options</a></li>
+        </ul>
+      </div>
     </nav>
     <div class="small">
-      <p>© 2026 Facundo Franco. An independent initiative, since May 2026.</p>
-      <p>No cookies, no analytics. Set in Fraunces and Newsreader.</p>
+      <p>© 2026 Agent Operator. All rights reserved.</p>
+      <p>An independent initiative operated by Facundo Franco.</p>
     </div>
   </div>
 </footer>

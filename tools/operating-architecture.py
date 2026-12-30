@@ -251,7 +251,7 @@ def fan(a, b, bend, m=60):
 
 # ScoutHalo: solid, leaves (first item is the limb's name)
 SCOUT = [
- ('search', 'dodeca', ['Search and ranking', 'Query understanding', 'Multi-source retrieval', 'Rules set the order']),
+ ('search', 'dodeca', ['Search and ranking', 'Query understanding', 'Multi-source retrieval', 'Fixed checks on results']),
  ('location', 'octa', ['Location intelligence', 'Fit for the need', 'Visual evidence']),
  ('geo', 'icosa', ['Geographic reasoning', 'Verified coordinates', 'Search area', 'Maps']),
  ('evidence', 'cube', ['Evidence', 'and verification', 'Confirmed', 'Not confirmed', 'Unsupported: removed']),
