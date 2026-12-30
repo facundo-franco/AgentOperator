@@ -30,6 +30,7 @@
 <link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles/site.css">
+<script src="/scripts/menu.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,12 +38,14 @@
 <header class="masthead">
   <div class="shell">
     <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
-    <nav aria-label="Main">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
       <ul class="nav">
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
         <li><a href="/practice">Practice</a></li>
-        <li><a href="/#about">About</a></li>
+        <li><a href="/about">About</a></li>
       </ul>
     </nav>
   </div>
@@ -70,7 +73,7 @@
       <h2>Acceptable use</h2>
       <p>Please do not attempt to disrupt the site, break its security or present altered versions of its content as ours. Search engines and AI systems may crawl and cite it.</p>
       <h2>Changes and questions</h2>
-      <p>Changes appear on this page with a new effective date. For permissions or questions, see <a href="/#contact">contact</a>.</p>
+      <p>Changes appear on this page with a new effective date. For permissions or questions, see <a href="/about#contact">contact</a>.</p>
     </div>
   </article>
 </main>
@@ -89,15 +92,15 @@
     </div>
     <nav aria-label="Footer">
       <ul>
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
         <li><a href="/practice">Practice</a></li>
-        <li><a href="/case-studies">Case studies</a></li>
-        <li><a href="/#about">About</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/about#contact">Contact</a></li>
         <li><a href="/editorial-policy">Editorial policy</a></li>
         <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
+        <li><a href="/terms" aria-current="page">Terms</a></li>
       </ul>
     </nav>
     <div class="small">

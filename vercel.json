@@ -60,6 +60,11 @@
       "source": "/og-agent-operator-illustrated.png",
       "destination": "/og-agent-operator-thesis-v2.png",
       "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/practice",
+      "permanent": true
     }
   ]
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Agent Operator in Practice | Agent Operator</title>
-<meta name="description" content="How Facundo Franco directs AI agents to build and run software: the operating architecture, multi-agent orchestration, verification, ScoutHalo and KYRON ONE.">
+<meta name="description" content="A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, architecture, verification, coordination failures and case studies.">
 <meta name="author" content="Facundo Franco">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.agentoperator.io/practice">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Agent Operator">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="The Agent Operator in practice.">
-<meta property="og:description" content="How Facundo Franco directs AI agents to build and run software: the operating architecture, multi-agent orchestration, verification, ScoutHalo and KYRON ONE.">
+<meta property="og:description" content="A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, architecture, verification, coordination failures and case studies.">
 <meta property="og:url" content="https://www.agentoperator.io/practice">
 <meta property="og:image" content="https://www.agentoperator.io/og-agent-operator-practice.png">
 <meta property="og:image:width" content="1200">
@@ -33,6 +33,7 @@
 <link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles/site.css">
+<script src="/scripts/menu.js"></script>
 
 <script type="application/ld+json">
 {
@@ -120,7 +121,7 @@
       "@type": "Article",
       "@id": "https://www.agentoperator.io/practice#article",
       "headline": "The Agent Operator in practice.",
-      "description": "How Facundo Franco directs AI agents to build and run software: the operating architecture, multi-agent orchestration, verification, ScoutHalo and KYRON ONE.",
+      "description": "A firsthand account of building ScoutHalo and KYRON ONE by directing AI agents: decisions, parallel engineering, architecture, verification, coordination failures and case studies.",
       "url": "https://www.agentoperator.io/practice",
       "mainEntityOfPage": "https://www.agentoperator.io/practice",
       "isPartOf": {
@@ -146,7 +147,6 @@
       ],
       "citation": [
         "https://www.agentoperator.io/thesis",
-        "https://www.agentoperator.io/case-studies",
         "https://facundofranco.com/engineering",
         "https://www.kyron.one/"
       ]
@@ -191,12 +191,14 @@
 <header class="masthead">
   <div class="shell">
     <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
-    <nav aria-label="Main">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
       <ul class="nav">
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
         <li><a href="/practice" aria-current="page">Practice</a></li>
-        <li><a href="/#about">About</a></li>
+        <li><a href="/about">About</a></li>
       </ul>
     </nav>
   </div>
@@ -205,12 +207,13 @@
 <div class="sections">
   <nav class="shell" aria-label="Sections of this page">
     <ul class="nav">
-      <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#operator">Operator</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="#orchestration">Orchestration</a></li>
-      <li><a href="#parallel">Parallel work</a></li>
+      <li><a href="#operator">Decisions</a></li>
+      <li><a href="#reasoning">Reasoning</a></li>
+      <li><a href="#execution">Execution</a></li>
+      <li><a href="#structure">Structure</a></li>
       <li><a href="#verification">Verification</a></li>
+      <li><a href="#orchestration">Coordination</a></li>
+      <li><a href="#parallel">Two ventures</a></li>
       <li><a href="#scouthalo">ScoutHalo</a></li>
       <li><a href="#kyron-one">KYRON ONE</a></li>
       <li><a href="#limits">Limits</a></li>
@@ -225,11 +228,11 @@
     <div class="shell">
       <p class="label">Practice</p>
       <h1>The Agent Operator in <em>practice</em>.</h1>
-      <p class="dek">How I direct AI agents to build and run software: who decides, what each tool is for, where the agents get in each other’s way, and what has to be true before anything ships.</p>
+      <p class="dek">A firsthand account of building two software products as one independent founder, by directing AI agents: what I decide, what they do, where it goes wrong, and what has to be true before anything ships.</p>
       <div class="byline">
         <span class="who">
           <img src="/images/facundo-franco-96.webp" width="48" height="48" alt="" decoding="async">
-          <span class="label">By <a href="/thesis#author" rel="author">Facundo Franco</a></span>
+          <span class="label">By <a href="/about#founder" rel="author">Facundo Franco</a></span>
         </span>
         <span class="label">Published <time datetime="2026-12-30">30 December 2026</time></span>
       </div>
@@ -294,55 +297,138 @@
 
   <section class="chapter" id="operator" aria-labelledby="h-operator">
     <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">I</span><span class="label">The human operator</span></div>
+      <div class="side"><span class="num" aria-hidden="true">I</span><span class="label">Human decisions</span></div>
       <div class="main">
-        <h2 id="h-operator">One person <em>answers</em> for all of it.</h2>
+        <h2 id="h-operator">The decisions that <em>stay</em> with me.</h2>
         <div class="prose">
-          <p>The drawing puts a person at the top because every line ends there. The agents investigate, write code and test it. I decide what the work is for, what shape it takes and whether it is good enough to reach anyone.</p>
+          <p>I am an independent founder. There is no engineering team behind these products: there are agents, and there is me. The agents investigate, write code and test it. I decide what the work is for, what shape it takes and whether it is good enough to reach anyone.</p>
+          <p>The decisions that mattered most were rarely about code. These are four from ScoutHalo.</p>
         </div>
         <ul class="qualities">
-          <li><h3>Vision and strategy</h3><p>What to build, for whom, and in what order.</p></li>
-          <li><h3>Direction and taste</h3><p>What good looks like. An agent will accept “correct” long before I do.</p></li>
-          <li><h3>Architecture</h3><p>The structure every agent has to work inside.</p></li>
-          <li><h3>Orchestration</h3><p>Which work runs now, which waits, and which session gets it.</p></li>
-          <li><h3>Verification</h3><p>The standard, and the last check against it.</p></li>
-          <li><h3>Accountability</h3><p>If it fails in production, it is my failure.</p></li>
+          <li><h3>Vision</h3><p>The first version was a library of places I entered by hand. I gave that up in May 2026 and rebuilt it so AI would find and evaluate places.</p></li>
+          <li><h3>Taste</h3><p>Three honest results are better than eight flattering ones. That is a judgment about the product, not a technical one.</p></li>
+          <li><h3>Architecture</h3><p>Models interpret requests and judge photos. Fixed rules set the order of results, so a ranking can be explained.</p></li>
+          <li><h3>Accountability</h3><p>In the newest layer, not yet switched on, a search can add a place to the record. Only a person can mark it as verified.</p></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="chapter" id="stack" aria-labelledby="h-stack">
+  <section class="chapter" id="reasoning" aria-labelledby="h-reasoning">
     <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">II</span><span class="label">The technology stack</span></div>
+      <div class="side"><span class="num" aria-hidden="true">II</span><span class="label">Strategic reasoning</span></div>
       <div class="main">
-        <h2 id="h-stack">One tool to think with, one to <em>build</em> with.</h2>
-        <dl class="contrast">
-          <div><dt>ChatGPT</dt><dd>A strategic reasoning partner. I use it for research, product exploration, strategy and decisions. It helps me think a choice through. It does not make the choice.</dd></div>
-          <div><dt>Claude Code</dt><dd>The execution layer. Separate sessions investigate, write code, run tests and report back, usually on separate branches. During ScoutHalo’s intensive development that meant up to five at once, occasionally seven.</dd></div>
-          <div><dt>GitHub</dt><dd>The shared record. Branches keep sessions apart, and merging is where their work has to agree.</dd></div>
-          <div><dt>Vercel and Supabase</dt><dd>Where both products run: hosting and deployment on one, database and accounts on the other.</dd></div>
-        </dl>
-        <div class="prose after">
-          <p>These are the tools behind the work, not the products’ own ingredients. ScoutHalo uses OpenAI models inside its search. KYRON ONE’s forecasts use no AI model today; they follow fixed rules.</p>
+        <h2 id="h-reasoning">ChatGPT is where I <em>think</em> out loud.</h2>
+        <div class="prose">
+          <p>I use ChatGPT before there is anything to build: to research a subject, explore what a product could be, and work through strategy and decisions. It is a reasoning partner. It helps me think a choice through, and it does not make the choice.</p>
+          <p>Keeping it apart from the tool that writes code is useful in itself. A question about whether to build something deserves an answer before an agent is already building it.</p>
+          <p>There is a gap in this part of the record. Code leaves a dated history and conversations do not, so this page describes how I use ChatGPT without crediting it with particular decisions.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="execution" aria-labelledby="h-execution">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">III</span><span class="label">Parallel engineering</span></div>
+      <div class="main">
+        <h2 id="h-execution">Claude Code is where the work gets <em>built</em>.</h2>
+        <div class="prose">
+          <p>Each Claude Code session is an agent with a piece of work, usually on its own branch of the repository. During ScoutHalo’s intensive development I ran up to five at once, occasionally seven.</p>
+          <p>In August 2026 I <a href="/thesis#origin-2026-08-26">described four of them publicly</a>. One was fixing bugs, one was on search, one was improving the product and one was testing.</p>
+        </div>
+        <blockquote class="pull"><p>Still a lot of chaos. Still had to review everything.</p></blockquote>
+        <h3>How work is handed over</h3>
+        <ul class="readings">
+          <li><strong>It starts from written standards.</strong> A session reads the product’s rules before it reads my request, so the request can be short.</li>
+          <li><strong>It has one cause.</strong> If the agent finds a second problem, it notes it and leaves it. That becomes separate work.</li>
+          <li><strong>It can end without code.</strong> By rule, a diagnosis or an audit counts as a finished result.</li>
+          <li><strong>It ends in a report.</strong> What was wrong, what changed, what was measured, and what still does not work.</li>
+        </ul>
+        <h3>The rest of the stack</h3>
+        <dl class="contrast">
+          <div><dt>GitHub</dt><dd>The shared record. Branches keep sessions apart, and merging is where their work has to agree.</dd></div>
+          <div><dt>Vercel</dt><dd>Builds and serves both products. A branch gets its own preview before anything reaches production.</dd></div>
+          <div><dt>Supabase</dt><dd>Database and accounts for both products.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="structure" aria-labelledby="h-structure">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">IV</span><span class="label">Architecture</span></div>
+      <div class="main">
+        <h2 id="h-structure">Agents forget. The <em>repository</em> does not.</h2>
+        <div class="prose">
+          <p>A new session knows nothing of the last one. Whatever has to survive between them must be written where the next agent will find it. ScoutHalo had an architecture map by 23 June 2026. On 11 July I added the four documents that now govern the work.</p>
+        </div>
+        <dl class="contrast">
+          <div><dt>Constitution</dt><dd>What the product is, and what a recommendation has to meet to be trusted. It settles product arguments.</dd></div>
+          <div><dt>Engineering principles</dt><dd>How the system is built: preserve what works, prefer small additions, never rewrite on speculation.</dd></div>
+          <div><dt>Quality bar</dt><dd>What “excellent” means in terms that can be observed, from search results to loading states.</dd></div>
+          <div><dt>Working cycle</dt><dd>How any change is made. The <a href="/methodology#cycle">methodology</a> sets it out.</dd></div>
+        </dl>
+        <h3>Where writing it down is not enough</h3>
+        <div class="prose">
+          <p>A document can be ignored, so the boundaries that matter most are checked by machine. In KYRON ONE, code in the forecasting engine that tries to reach the interface, the database or an outside service fails the check, whichever agent wrote it.</p>
+          <p>Maps also go out of date. ScoutHalo’s says so itself: when it disagrees with the code, the code wins, and the difference has to be noted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="verification" aria-labelledby="h-verification">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">V</span><span class="label">Verification</span></div>
+      <div class="main">
+        <h2 id="h-verification">Most of the discipline is in what gets <em>thrown away</em>.</h2>
+        <div class="prose">
+          <p>An agent can make a convincing case for almost any change. These four, all from ScoutHalo, were decided by measurement instead.</p>
+        </div>
+        <ol class="chronicle cases-log">
+          <li>
+            <span class="plex when">27 July 2026</span>
+            <h3>Seven wrong answers, then the cause</h3>
+            <p>The opening screen drifted while scrolling on phones. Seven suspects were removed one at a time, and none was the cause. The eighth attempt began from device screenshots and found it: the content was centered in a box that changed height whenever the browser’s address bar collapsed.</p>
+            <p><strong>Outcome.</strong> All seven experiments were undone. Each had been a single change, so none left anything behind.</p>
+          </li>
+          <li>
+            <span class="plex when">6 August 2026</span>
+            <h3>A new layer that led no answers</h3>
+            <p>After building a store of visual knowledge about places, I had it tested on eight fixed searches. It was not complete enough to lead the answer to any of them.</p>
+            <p><strong>Outcome.</strong> The finding was written down as it was, and used to choose what to work on next.</p>
+          </li>
+          <li>
+            <span class="plex when">21 October 2026</span>
+            <h3>Better in one city, worse in another</h3>
+            <p>Three versions of a change to how prices are judged were tried on fourteen searches. Each improved results in one city and made them worse in another. Overall, none beat what was already there.</p>
+            <p><strong>Outcome.</strong> The change was reverted, and the result was recorded beside the attempt.</p>
+          </li>
+          <li>
+            <span class="plex when">10 December 2026</span>
+            <h3>Two improvements that made search worse</h3>
+            <p>Two recent changes, meant to refine how results were described, had also altered what was searched for and how it was ranked.</p>
+            <p><strong>Outcome.</strong> The earlier behavior was restored and checked to match the good version exactly. The useful part was kept, moved to where it could not affect the order.</p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 
   <section class="chapter" id="orchestration" aria-labelledby="h-orchestration">
     <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">III</span><span class="label">Multi-agent orchestration</span></div>
+      <div class="side"><span class="num" aria-hidden="true">VI</span><span class="label">Coordination</span></div>
       <div class="main">
         <h2 id="h-orchestration">Agents do not collide in theory. They collide in the <em>same file</em>.</h2>
         <div class="prose">
-          <p>The <a href="/thesis#method">method</a> says to give each agent a responsibility, not just a task. Here is what happens when that is not enough. All of these cases come from ScoutHalo’s repository.</p>
+          <p>Dividing work clearly prevents most conflicts. These got through.</p>
         </div>
         <ol class="chronicle cases-log">
           <li>
             <span class="plex when">Overlap · 14 October 2026</span>
             <h3>Two sessions built the same thing</h3>
-            <p>One branch had redesigned the header of the search results and made place photos stable. Another had already shipped its own version of both. Nobody was wrong; the boundary between them was mine to draw.</p>
+            <p>One branch had redesigned the header of the search results and made place photos stable. Another had already shipped its own version of both. Neither was wrong. The boundary between them was mine to draw.</p>
             <p><strong>Decision.</strong> Keep the version already in production. Carry over only what it did not cover. Drop the duplicate module.</p>
           </li>
           <li>
@@ -355,72 +441,76 @@
             <span class="plex when">Coherence · 9 November 2026</span>
             <h3>Two answers to one interaction</h3>
             <p>While one branch improved reliability, the main one gained a single place card shared by the 2D and 3D maps. Both now handled what happens when a place is picked from the list.</p>
-            <p><strong>Decision.</strong> One owner for the behavior. The branch’s handler was dropped, its camera work kept, and the merged result tested again as a whole, not as two halves that had each passed.</p>
+            <p><strong>Decision.</strong> One owner for the behavior. The branch’s handler was dropped, its camera work was kept, and the merged result was tested again as a whole.</p>
           </li>
         </ol>
-        <h3>What keeps the system coherent</h3>
-        <ul class="readings">
-          <li><strong>Standards the agents read first.</strong> ScoutHalo’s repository holds written documents on what the product is, how it is built and what counts as excellent. Every session starts from them, so I do not have to repeat them.</li>
-          <li><strong>One cause, one change.</strong> No rewriting nearby code along the way. Small changes collide less, and when something breaks it is clear which one did it.</li>
-          <li><strong>New behavior behind a switch.</strong> Risky capability arrives turned off, so merging it and releasing it are two decisions.</li>
-        </ul>
       </div>
     </div>
   </section>
 
   <section class="chapter" id="parallel" aria-labelledby="h-parallel">
     <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">IV</span><span class="label">Parallel execution</span></div>
+      <div class="side"><span class="num" aria-hidden="true">VII</span><span class="label">Two ventures</span></div>
       <div class="main">
         <h2 id="h-parallel">Agents run in parallel. <em>Attention</em> does not.</h2>
         <div class="prose">
-          <p>Several sessions can work on one product, and several products can move in the same week. On 24 December 2026, new work was recorded in ScoutHalo, in KYRON ONE and on my personal site.</p>
+          <p>Several products can move in the same week. On 24 December 2026, new work was recorded in ScoutHalo, in KYRON ONE and on my personal site.</p>
           <p>The record also shows the limit. On 22 and 23 December, while the core of KYRON ONE was being built, ScoutHalo’s repository recorded no new work at all. More agents would not have changed that. Both products wait on the same reviewer.</p>
-          <p>So the projects are not equals. ScoutHalo is the primary venture and takes most of the work, as the drawing shows. KYRON ONE is smaller by design. What moves between them is judgment: how to scope a piece of work, what to check, when to stop.</p>
+          <p>So the two are not equals. ScoutHalo is the primary venture and takes most of the work. KYRON ONE is smaller by design, and it draws on what the first product taught.</p>
         </div>
-        <blockquote class="pull"><p>The number of agents is easy to raise. The number of results I can honestly review is not.</p></blockquote>
+        <h3 id="compared">Side by side</h3>
+        <table class="compare">
+        <thead>
+          <tr><td></td><th scope="col"><a href="#scouthalo">ScoutHalo</a></th><th scope="col"><a href="#kyron-one">KYRON ONE</a></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Product</th><td data-name="ScoutHalo">AI search for real-world places</td><td data-name="KYRON ONE">Private predictive intelligence, experimental</td></tr>
+          <tr><th scope="row">Challenge</th><td data-name="ScoutHalo">Breadth: many connected systems that have to agree</td><td data-name="KYRON ONE">Rigor: a claim about the future that is easy to make and hard to test</td></tr>
+          <tr><th scope="row">Starting point</th><td data-name="ScoutHalo">No method yet. It was worked out during the build</td><td data-name="KYRON ONE">A published method and the experience of earlier builds</td></tr>
+          <tr><th scope="row">Timeline</th><td data-name="ScoutHalo">About five months of focused development, April to September 2026</td><td data-name="KYRON ONE">About two days for the core build, 22 to 23 December 2026</td></tr>
+          <tr><th scope="row">Verification</th><td data-name="ScoutHalo">Code review, automated tests and search evaluations</td><td data-name="KYRON ONE">Backtests, randomized controls and forecasts sealed in advance</td></tr>
+          <tr><th scope="row">Stage, December 2026</th><td data-name="ScoutHalo">Live and early. A small number of users, none paying</td><td data-name="KYRON ONE">Private access by invitation, in active development</td></tr>
+        </tbody>
+      </table>
       </div>
     </div>
   </section>
 
-  <section class="chapter" id="verification" aria-labelledby="h-verification">
+  <section class="chapter case-study" id="scouthalo" aria-labelledby="h-scouthalo">
     <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">V</span><span class="label">Verification</span></div>
+      <div class="side"><span class="num" aria-hidden="true">VIII</span><span class="label">Case study: primary venture</span></div>
       <div class="main">
-        <h2 id="h-verification">Diagnosis first, then the <em>smallest</em> change.</h2>
+        <h2 id="h-scouthalo">ScoutHalo: holding a <em>complex</em> system together.</h2>
         <div class="prose">
-          <p>Work on ScoutHalo follows a written cycle. An idea is not a reason to start building.</p>
+          <p><a href="https://www.scouthalo.com/">ScoutHalo</a> is AI search for real-world places. You describe the place you need. It finds real ones, checks each requirement against evidence, and says what it could not confirm.</p>
+          <p>That takes search, ranking, evidence checks, maps, accounts, payments and media storage, built by one person with several agents working on the same codebase. The hard part was keeping those systems consistent while all of them were changing.</p>
         </div>
-        <ol class="steps">
-          <li><div><h3>Diagnose</h3><p>Observe the real product on real queries, and describe the failure as a user would see it.</p></div></li>
-          <li><div><h3>Find the cause</h3><p>Trace it to the layer that produced it. If that is unclear, the diagnosis is not finished.</p></div></li>
-          <li><div><h3>Measure, then change one thing</h3><p>Record how it performs now. Make the smallest change that addresses the cause.</p></div></li>
-          <li><div><h3>Evaluate</h3><p>Measure the same cases again, and check that nothing else broke.</p></div></li>
-          <li><div><h3>Report, then decide</h3><p>State what changed, what was measured and what remains uncertain. The decision to ship is mine.</p></div></li>
-        </ol>
-        <h3>One loop, in full</h3>
-        <div class="prose">
-          <p>In July 2026 ScoutHalo’s opening screen drifted while scrolling on phones. Seven suspects were removed one at a time, each as its own numbered experiment. None was the cause, and all seven were undone. The eighth attempt began from device screenshots and found it: the content was centered in a box that changed height whenever the browser’s address bar collapsed.</p>
-          <p>Seven wrong answers left nothing behind in the product, because each had been a single change that could be reversed. The drawing shows the same loop: what falls short goes round again.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="scouthalo" aria-labelledby="h-scouthalo">
-    <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">VI</span><span class="label">Case study: primary venture</span></div>
-      <div class="main">
-        <h2 id="h-scouthalo"><em>ScoutHalo</em></h2>
-        <div class="prose">
-          <p><a href="https://www.scouthalo.com/">ScoutHalo</a> is AI search for real-world places. About five months of focused development, from April to September 2026, took it to a first functioning version, and work has continued since.</p>
-        </div>
-        <h3>Decisions that shaped it</h3>
+        <dl class="facts" aria-label="ScoutHalo timeline">
+          <div><dt><time datetime="2025-10-09">9 Oct 2025</time></dt><dd>The note<small>The idea is written down</small></dd></div>
+          <div><dt><time datetime="2026-03">Mar 2026</time></dt><dd>ScoutNYC<small>A first version, built by hand</small></dd></div>
+          <div><dt>Apr to Sep 2026</dt><dd>Focused build<small>About five months, to a first functioning version</small></dd></div>
+          <div><dt><time datetime="2026-09-09">9 Sep 2026</time></dt><dd>ScoutHalo, Inc.<small>Incorporated in Delaware</small></dd></div>
+        </dl>
+        <h3>How it changed shape</h3>
         <ul class="readings">
-          <li><strong>Stop being the database.</strong> The first version was a library of places I entered by hand. In May it was rebuilt so that AI would find and evaluate places instead.</li>
-          <li><strong>Let rules set the order.</strong> Models read requests and judge photos. Deterministic rules decide the ranking, so a result can be explained.</li>
-          <li><strong>Return fewer results.</strong> Three honest results are better than eight flattering ones. What cannot be confirmed is marked, and unsupported claims are removed.</li>
-          <li><strong>Keep what a search learns.</strong> The newest layer gives each place one permanent record. Searches can add to it, but only a person can mark a place as verified.</li>
+          <li><strong>From a list to a search.</strong> ScoutNYC held New York locations researched by hand. It proved the idea and showed its limit: every new place depended on me.</li>
+          <li><strong>From building to diagnosing.</strong> By July the core existed, and adding to it had stopped being the hard part. The written rules changed the default from “implement the idea” to “find the cause first”.</li>
+          <li><strong>From pipeline to researcher.</strong> In December a second version of search was added behind a switch, off by default. In it, a model does the discovery, and fixed checks decide what may be shown.</li>
+          <li><strong>From answers to memory.</strong> The newest layer gives each place one permanent record, so that what a search learns is not lost when it ends. Its first phase is written and still switched off.</li>
+        </ul>
+        <h3>The scope</h3>
+        <dl class="facts stats">
+          <div><dt>Codebase</dt><dd>275K+<small>Lines of TypeScript, tests included</small></dd></div>
+          <div><dt>Pages</dt><dd>116<small>In the application</small></dd></div>
+          <div><dt>API</dt><dd>71<small>API routes</small></dd></div>
+          <div><dt>Data</dt><dd>~40<small>Database tables</small></dd></div>
+        </dl>
+        <p class="source">Counted in the ScoutHalo repository in December 2026 and published at <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>. The figures describe scope, not quality. Timeline and agent usage are self-reported. The <a href="/thesis#evidence">thesis</a> keeps the figures it cited on 12 December.</p>
+        <h3>What it taught</h3>
+        <ul class="readings">
+          <li><strong>Parallel work exposes ambiguity.</strong> Vagueness in a task comes back as conflicting changes. Precise scope matters more than clever prompts.</li>
+          <li><strong>Architecture does not emerge by itself.</strong> Someone has to decide the structure and defend it.</li>
+          <li><strong>Unknown stays unknown.</strong> The product marks what it could not confirm. I have to treat agent output the same way.</li>
         </ul>
         <div class="ledger">
           <section aria-labelledby="sh-done">
@@ -442,25 +532,31 @@
             </ul>
           </section>
         </div>
-        <p class="more"><a href="/case-studies#scouthalo">Timeline, scope and lessons</a></p>
+        <p class="more"><a href="/thesis#evidence">The evidence from this build, in the thesis</a></p>
       </div>
     </div>
   </section>
 
-  <section class="chapter" id="kyron-one" aria-labelledby="h-kyron">
+  <section class="chapter case-study" id="kyron-one" aria-labelledby="h-kyron">
     <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">VII</span><span class="label">Case study: secondary venture</span></div>
+      <div class="side"><span class="num" aria-hidden="true">IX</span><span class="label">Case study: secondary venture</span></div>
       <div class="main">
-        <h2 id="h-kyron"><em>KYRON ONE</em></h2>
+        <h2 id="h-kyron">KYRON ONE: a product that can say <em>no</em>.</h2>
         <div class="prose">
-          <p><a href="https://www.kyron.one/">KYRON ONE</a> is a private forecasting platform, in development. Its core was built in about two days, on 22 and 23 December 2026.</p>
+          <p><a href="https://www.kyron.one/">KYRON ONE</a>, a name inspired by Chiron of Greek mythology, is a private forecasting platform in development. It sets a question about the future beside its evidence and answers with a probability, its range and its sources.</p>
+          <p>A forecast sounds convincing long before anyone knows whether it is right. So the design problem was less how to make forecasts than how to find out whether they are any good.</p>
         </div>
+        <dl class="facts three" aria-label="KYRON ONE timeline">
+          <div><dt><time datetime="2026-12-22">22 Dec 2026</time></dt><dd>Foundation<small>First application code, public site, private accounts and workspace</small></dd></div>
+          <div><dt><time datetime="2026-12-23">23 Dec 2026</time></dt><dd>Core<small>Experimental forecasting engine, first backtests and private document library</small></dd></div>
+          <div><dt><time datetime="2026-12-24">24 Dec 2026</time></dt><dd>Findings<small>Astrology tested apart, and the null result published. Development continues</small></dd></div>
+        </dl>
+        <p class="source">Dates were checked against the commit history of the project’s private repository. “Two days” covers the core build, not a finished product. It is elapsed time; hours worked were not recorded.</p>
         <h3>Decisions that shaped it</h3>
         <ul class="readings">
           <li><strong>No AI in the forecast.</strong> The engine follows fixed, versioned rules, so the same evidence always gives the same answer. A place for AI reasoning is designed, and it is not connected.</li>
-          <li><strong>Keep the engine apart.</strong> It cannot reach the interface, the database or an outside provider. Automated checks enforce the boundary, whichever agent is working on it.</li>
           <li><strong>Set the terms before the answers.</strong> How forecasts will be judged, and when, was written down on 23 December, before any outcome was known.</li>
-          <li><strong>Publish the null result.</strong> Numerology and astrology were tested apart, against random controls. Neither improved a forecast, and the homepage says so.</li>
+          <li><strong>Publish the null result.</strong> The product also asked whether numerology or astrology adds anything to a forecast. Backtests across 9,500 past economic questions, with random controls, found no improvement. Its homepage says so.</li>
         </ul>
         <div class="ledger">
           <section aria-labelledby="ky-done">
@@ -481,40 +577,58 @@
             </ul>
           </section>
         </div>
-        <p class="more"><a href="/case-studies#kyron-one">Timeline, findings and lessons</a></p>
       </div>
     </div>
   </section>
 
   <section class="chapter" id="limits" aria-labelledby="h-limits">
     <div class="shell grid">
-      <div class="side"><span class="num" aria-hidden="true">VIII</span><span class="label">Lessons and limits</span></div>
+      <div class="side"><span class="num" aria-hidden="true">X</span><span class="label">Lessons and limits</span></div>
       <div class="main">
         <h2 id="h-limits">What holds up, and what is still <em>open</em>.</h2>
-        <h3>Lessons</h3>
+        <h3 id="lessons">Lessons</h3>
         <ul class="readings">
           <li><strong>A collision is a planning error.</strong> When two agents build the same thing, the fault is in how the work was divided.</li>
           <li><strong>Write standards down.</strong> A document every session reads is worth more than a better prompt in one of them.</li>
-          <li><strong>Review is the bottleneck.</strong> Adding agents helps only while someone can still judge what they return.</li>
-        </ul>
-        <h3>Limitations</h3>
-        <ul class="readings">
-          <li><strong>One operator, two products.</strong> This is a record of practice, not a study. It may not transfer to a team, or to another person.</li>
-          <li><strong>The record is my own.</strong> Dates and incidents were checked against the products’ repositories, which are private. Readers cannot check them independently.</li>
-          <li><strong>The drawing is a map.</strong> It shows areas of work and how they relate. It does not measure effort, and the real work is less tidy.</li>
+          <li><strong>Building got faster. Proof did not.</strong> An engine can be written in a day. Whether its forecasts are any good depends on outcomes that have not happened yet.</li>
         </ul>
         <h3>Still improving</h3>
         <ul class="readings">
           <li><strong>Catching overlap earlier.</strong> Today it is mostly found at the merge. It should be found when the work is assigned.</li>
           <li><strong>Knowing what is live.</strong> Checking production still depends on remembering to do it.</li>
         </ul>
+        <aside class="note" aria-label="Limits of this account">
+          <span class="label">Limits of this account</span>
+          This is a record of practice, not a study. Five months and two days are not two measurements of the same work: the products differ in scope, and better tools may explain part of the difference. It is evidence that the method can be reused, not proof that it makes anyone faster. Neither product is offered here as a commercial success.
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="sources" aria-labelledby="h-sources">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">XI</span><span class="label">Sources</span></div>
+      <div class="main">
+        <h2 id="h-sources">Sources and record</h2>
+        <ol class="refs">
+          <li>Franco, Facundo. “Engineering &amp; Product.” <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>. Consulted 30 December 2026.</li>
+          <li>Franco, Facundo. “Building ScoutHalo.” <a href="https://facundofranco.com/building-scouthalo">facundofranco.com/building-scouthalo</a>. Founder story, timeline and current stage.</li>
+          <li>ScoutHalo. “About.” <a href="https://www.scouthalo.com/about">scouthalo.com/about</a>.</li>
+          <li>KYRON ONE. <a href="https://www.kyron.one/">kyron.one</a>. Product, method, status and backtest result. Consulted 30 December 2026.</li>
+          <li>Franco, Facundo. KYRON ONE project overview. <a href="https://github.com/facundo-franco/kyron-one-showcase">github.com/facundo-franco/kyron-one-showcase</a>. Workflow, backtest size and status.</li>
+          <li>Franco, Facundo. “The model is a commodity. The operator is not.” <a href="/thesis">agentoperator.io/thesis</a>, 12 December 2026.</li>
+        </ol>
         <div class="cite">
-          <span class="label">Record and disclosure</span>
-          First published 30 December 2026. I founded Agent Operator and both products, so this account is not independent. It will be revised as the practice changes, under the <a href="/editorial-policy">editorial and research policy</a>. Agent Operator offers no courses or programs today; records like this one are what any future teaching would have to rest on.
+          <span class="label">Disclosure</span>
+          I founded Agent Operator and both products, so this account is not independent. All the sources above are my own. Dated incidents were checked against the products’ repositories, which are private, so readers cannot check them. Corrections follow the <a href="/editorial-policy">editorial and research policy</a>.
+        </div>
+        <div class="cite">
+          <span class="label">Publication record</span>
+          First published 30 December 2026 as two pages, Practice and Case studies. Combined and expanded here, with the reasoning, architecture and verification sections added.
         </div>
         <ul class="links" aria-label="Read next">
-          <li><a href="/thesis"><span>The model is a commodity. The operator is not.</span><span class="label">Thesis</span></a></li>
-          <li><a href="/case-studies"><span>Two builds, one discipline</span><span class="label">Case studies</span></a></li>
+          <li><a href="/methodology"><span>The method behind this work</span><span class="label">Methodology</span></a></li>
+          <li><a href="/research#questions"><span>What this record cannot settle</span><span class="label">Open questions</span></a></li>
         </ul>
       </div>
     </div>
@@ -552,12 +666,12 @@
     </div>
     <nav aria-label="Footer">
       <ul>
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
-        <li><a href="/practice">Practice</a></li>
-        <li><a href="/case-studies">Case studies</a></li>
-        <li><a href="/#about">About</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
+        <li><a href="/practice" aria-current="page">Practice</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/about#contact">Contact</a></li>
         <li><a href="/editorial-policy">Editorial policy</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>

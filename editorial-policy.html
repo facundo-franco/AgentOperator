@@ -30,6 +30,7 @@
 <link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles/site.css">
+<script src="/scripts/menu.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,12 +38,14 @@
 <header class="masthead">
   <div class="shell">
     <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
-    <nav aria-label="Main">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
       <ul class="nav">
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
         <li><a href="/practice">Practice</a></li>
-        <li><a href="/#about">About</a></li>
+        <li><a href="/about">About</a></li>
       </ul>
     </nav>
   </div>
@@ -66,14 +69,14 @@
       <h2>Limits</h2>
       <p>Current work draws mainly on one practitioner. The method comes from one production system, ScoutHalo, and has since been applied by the same person to a second product, KYRON ONE. It is evidence, not proof, and it has not been peer reviewed. Publications should state limits like these in the text.</p>
       <h2>Interests</h2>
-      <p>Facundo Franco, who founded Agent Operator and writes its publications, is also founder and CEO of ScoutHalo, Inc. ScoutHalo is the main case study in the <a href="/thesis">thesis</a>, and it appears with KYRON ONE, another product he founded, in the <a href="/case-studies">case studies</a>. Those accounts are not independent. If any future publication is sponsored or paid for, it will say so.</p>
+      <p>Facundo Franco, who founded Agent Operator and writes its publications, is also founder and CEO of ScoutHalo, Inc. ScoutHalo is the main case study in the <a href="/thesis">thesis</a>, and it appears with KYRON ONE, another product he founded, in the <a href="/practice">practice record</a>. Those accounts are not independent. If any future publication is sponsored or paid for, it will say so.</p>
       <h2>Use of AI</h2>
       <p>Agent Operator studies work done with AI agents, and this website is built with them. AI tools may also assist with research, drafting and editing. Whatever tools are used, the named author reviews the work and answers for every claim in it.</p>
       <p>The engraving-style illustrations on this site were generated with AI tools under the direction of Facundo Franco.</p>
       <h2>Authorship and dates</h2>
       <p>Each publication names its author and keeps its original publication date. Later changes of substance are listed in its publication record, and every revision stays in the <a href="https://github.com/facundo-franco/AgentOperator">public repository</a>.</p>
       <h2>Corrections</h2>
-      <p>If you find an error, please <a href="/#contact">tell us</a>, with a source if you have one. Errors of fact are corrected in the text and noted in the publication record. Spelling and layout fixes are made without a note.</p>
+      <p>If you find an error, please <a href="/about#contact">tell us</a>, with a source if you have one. Errors of fact are corrected in the text and noted in the publication record. Spelling and layout fixes are made without a note.</p>
     </div>
   </article>
 </main>
@@ -92,13 +95,13 @@
     </div>
     <nav aria-label="Footer">
       <ul>
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
         <li><a href="/practice">Practice</a></li>
-        <li><a href="/case-studies">Case studies</a></li>
-        <li><a href="/#about">About</a></li>
-        <li><a href="/#contact">Contact</a></li>
-        <li><a href="/editorial-policy">Editorial policy</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/about#contact">Contact</a></li>
+        <li><a href="/editorial-policy" aria-current="page">Editorial policy</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
       </ul>

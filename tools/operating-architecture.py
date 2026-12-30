@@ -1,4 +1,4 @@
-"""Draws the operating architecture as two vector files (wide and tall).
+"""Draws the operating architecture (wide, tall and a preview without annotations) and the method.
 
     pip install numpy pillow scipy fonttools brotli
     python3 tools/operating-architecture.py PORTRAIT.jpg PLEX_MONO.woff2
@@ -24,7 +24,7 @@ def n(v):
     return s[:-2] if s.endswith('.0') else s
 
 # ---------- lettering ----------
-EDGE = [2400]
+EDGE, QUIET = [2400], [False]
 BOXES, SEEN = [], []      # where lettering falls: a first pass records it, a second keeps lines out
 def clear(pts, pad=9):
     p = np.asarray(pts)
@@ -233,10 +233,12 @@ def label(x, y, lines, anchor, size, lead=1.34, first=INK, rest=GRAY, sub=.76, t
         o += PLEX.draw(s, x, yy, z, first if i == 0 else rest, anchor, track); yy += size*sub*lead+(size*(1-sub)*.9 if i == 0 else 0)
     return o
 
-def write(name, W, H, body, title, desc):
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">'
+def write(name, W, H, body, title, desc, box=None):
+    x, y, w, h = box or (0, 0, W, H)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d">'
            f'<title id="t">{title}</title><desc id="d">{desc}</desc><defs>{PLEX.defs()}{FR.defs()}</defs>'
            f'<rect width="{W}" height="{H}" fill="{IVORY}"/>{body}</svg>\n')
+    if QUIET[0]: return
     open(os.path.join(ROOT, 'images', name), 'w', encoding='utf-8').write(svg); print(name, len(svg)//1024, 'KB')
 
 TITLE = 'The operating architecture of Agent Operator'
@@ -325,6 +327,7 @@ def scene(o, cfg):
             ls = [txt[0]]+([txt[1]] if two else []); rest = txt[2 if two else 1:]
             if cfg.get('split') and not two and seed == 0 and len(txt[0]) > 13: ls = txt[0].split(' ', 1)
             yy = ly
+            if cfg.get('bare'): continue
             for s in ls: top.append(PLEX.draw(s, lx, yy, S, INK, anchor, .01)); yy += S*1.2
             if cfg['leaves']:
                 yy += S*.06
@@ -345,7 +348,7 @@ def scene(o, cfg):
     top += [f'<circle cx="{OP[0]}" cy="{OP[1]}" r="{R+30}" fill="{IVORY}"/>', portrait(sys.argv[1], OP[0], OP[1], R, cfg['rows']), f'<circle cx="{OP[0]}" cy="{OP[1]}" r="{R+4}" fill="none" stroke="{INK}" stroke-width="2"/>', ring(OP[0], OP[1], R+16, 180, TEAL)]
     o += back+mid+top
 
-def wide():
+def wide(preview=False):
     W, H, S = 2400, 2600, 27; o = []; EDGE[0] = W
     OP, R = (1200, 330), 200
     send = {  # x, y, bend, anchor, label x, label y, angle at the hub
@@ -357,12 +360,16 @@ def wide():
      'sealed': (2275, 1800, .12, 'end', 2345, 1890, 50), 'access': (2300, 1490, -.14, 'end', 2385, 1584, 352), 'controls': (2240, 1255, .12, 'end', 2285, 1160, 318)}
     cfg = dict(type=S, operator=OP, R=R, rows=112, scout=(960, 1580), hr=118, kyron=(2045, 1530), khr=70, gpt=(430, 720), gr=78, gdots=[200, 160, 122, 58], ask=.72, askdrop=1.05, answer=.92,
       agents=[(850, 900, 'tetra'), (1040, 960, 'cube'), (1240, 975, 'octa'), (1440, 960, 'icosa'), (1630, 900, 'dodeca')], ar=48, fanout=[113, 102, 90, 78, 66],
-      toScout=[4, 4, 4, 2, 1], toKyron=[0, 0, 1, 2, 3], ghosts=[(1765, 775, 'octa'), (1850, 655, 'cube')], send=send, kend=kend, wide=30, kwide=15, er=44, ker=30, curl=105, tn=6, leaves=True,
+      toScout=[4, 4, 4, 2, 1], toKyron=[0, 0, 1, 2, 3], ghosts=[(1765, 775, 'octa'), (1850, 655, 'cube')], send=send, kend=kend, wide=30, kwide=15, er=44, ker=30, curl=105, tn=6, leaves=True, bare=preview,
       ground=[300, 470, 660], kground=[170, 290],
       cross=[('search', 'location', .25), ('geo', 'evidence', .25), ('evidence', 'places', .25), ('data', 'places', .3), ('saved', 'product', -.4), ('testing', 'marketing', .22),
              ('library', 'engine', -.25), ('engine', 'sealed', -.3), ('controls', 'access', -.2)],
       returns=[(((880, 1475), (650, 1160), (690, 760), (1097, 543)), None), (((2128, 1482), (2460, 1130), (2470, 420), (1444, 352)), None), (((1083, 535), (640, 700), (560, 1150), (850, 1500)), '2 9')])
     scene(o, cfg)
+    if preview:       # for small sizes: every line of the drawing, and only the four names, set larger
+        for t, x, y, z, an in (('ChatGPT', 90, 545, 92, 'start'), ('Claude Code', 1850, 850, 92, 'start'), ('ScoutHalo', 960, 1868, 128, 'middle'), ('KYRON ONE', 2045, 1712, 84, 'middle')):
+            o.append(FR.draw(t, x, y, z, INK, an, -.02, halo=20))
+        return write('operating-architecture-preview.svg', W, H, ''.join(o), TITLE, DESC, (60, 88, 2330, 2404))
     A = lambda *a, **k: o.append(PLEX.draw(*a, **k))
     left = [(205, 'Product vision', 'and strategy'), (318, 'Creative direction', 'and taste'), (431, 'Architectural', 'decisions')]
     right = [(205, 'Delegation', 'and orchestration'), (318, 'Quality standards', 'and final verification'), (431, 'Execution', 'and accountability')]
@@ -413,13 +420,63 @@ def tall():
     A('In development', 482, 2566, 24, TEAL, 'middle', 0)
     write('operating-architecture-tall.svg', W, H, ''.join(o), TITLE, DESC)
 
+METHOD = ('One line leaves an intended form, drawn in dashes, and divides among five geometric solids held inside one measured ring. The five lines meet again at two gauges, review and test, '
+          'and end in a finished solid of the intended form. A dotted teal line returns from the gauges to the solids. A solid teal line returns from the finished form to the start.')
+def method(tall=False):
+    """The seven steps as one passage: a form is intended, divided, held together, checked and made."""
+    o, back, mid, top = [], [], [], []
+    W, H = (900, 2130) if tall else (2200, 960)
+    m = (lambda a, b: (450+(b-450)*.86, 90+a*.89)) if tall else (lambda a, b: (a, b))
+    rot90 = lambda *ps: [m(*p) for p in ps]
+    first, ringc, rr, rev, tst, last = m(190, 450), m(880, 450), 350, m(1395, 450), m(1600, 450), m(1975, 450)
+    if tall: rr = 300
+    kinds = ['tetra', 'cube', 'octa', 'dodeca', 'icosa']; ys = [246, 348, 450, 552, 654]; xs = [905, 850, 905, 850, 905]
+    pts = [m(x, y) for x, y in zip(xs, ys)]
+    for r0 in (rr-26, rr*.62): back.append(f'<circle cx="{n(ringc[0])}" cy="{n(ringc[1])}" r="{n(r0)}" fill="none" stroke="{RULE}" stroke-width="1.2"/>')
+    back.append(ring(ringc[0], ringc[1], rr, 180, GRAY))
+    for i, (p, k) in enumerate(zip(pts, kinds)):
+        a, y = xs[i], ys[i]; d = i-2
+        for j in (-1, 0, 1):
+            q = bez(*rot90((282, 450+d*5+j*1.5), (500, 450+d*8), (610, y+j*9), (a-46, y+j*7))); mid.append(line(smooth(q), INK, 1.6 if j == 0 else .8))
+            q = bez(*rot90((a+46, y+j*7), (1140, y+j*9), (1160, 450+d*8), (1338, 450+d*6+j*1.5))); mid.append(line(smooth(q), INK, 1.6 if j == 0 else .8))
+            if j == 0: mid += [arrow(q, .3, INK, 13)]
+        mid.append(arrow(bez(*rot90((282, 450+d*5), (500, 450+d*8), (610, y), (a-46, y))), 1, INK, 15))
+        top.append(solid(k, p[0], p[1], 46, i, w=1.8))
+    # the intended form, and the finished one
+    top += [solid('icosa', *first, 84, 3, INK, True, 2.2), solid('icosa', *last, 112, 3, w=2.3)]
+    for r0, ds in ((112, '2 8'),): back.append(f'<circle cx="{n(first[0])}" cy="{n(first[1])}" r="{r0}" fill="none" stroke="{GRAY}" stroke-width="1.2" stroke-dasharray="{ds}"/>')
+    back.append(ring(last[0], last[1], 146, 120, TEAL))
+    for c, r0, t in ((rev, 50, 60), (tst, 50, 60)): top += [f'<circle cx="{n(c[0])}" cy="{n(c[1])}" r="{r0+14}" fill="{IVORY}"/>', ring(c[0], c[1], r0, t, TEAL)]
+    # review: a hand-ruled reading of lines; test: a true angle
+    top.append(line(''.join('M%s %sL%s %s' % (n(rev[0]-w0), n(rev[1]+dy), n(rev[0]+w0), n(rev[1]+dy)) for dy, w0 in ((-20, 24), (-10, 30), (0, 32), (10, 30), (20, 24))), INK, 1.2))
+    top.append(solid('icosa', tst[0], tst[1], 30, 3, w=1.3))
+    for a, b in ((1462, 1534), (1668, 1824)):
+        for j in (-6, 0, 6): mid.append(line(smooth(bez(*rot90((a, 450+j), (a+20, 450+j), (b-20, 450+j), (b, 450+j)))), INK, 1.6 if j == 0 else .8))
+        mid.append(arrow(bez(*rot90((a, 450), (a+20, 450), (b-20, 450), (b, 450))), 1, INK, 16))
+    q = bez(*rot90((1575, 520), (1500, 860), (1050, 960), (968, 748)), 100); back += [line(smooth(q), TEAL, 2, '2 9'), arrow(q, 1, TEAL, 17)]
+    q = bez(*rot90((1960, 292), (1840, -40), (330, -60), (196, 326)), 120)
+    if tall: q = bez((last[0]-150, last[1]-20), (-70, 1500), (-70, 420), (first[0]-120, first[1]+14), 120)
+    back += [line(smooth(q), TEAL, 2.3), line(smooth(q+normals(q)*7), TEAL, .8), arrow(q, 1, TEAL, 19), arrow(q, .5, TEAL, 16)]
+    o += back+mid+top
+    def L(num, name, x, y, an='middle'):
+        z = 40 if tall else 36
+        o.append(PLEX.draw(num, x, y, 26 if tall else 22, TEAL, an, .06)); o.append(FR.draw(name, x, y+z*1.12, z, INK, an, -.005, halo=10))
+    if tall:
+        L('1', 'Define', 640, first[1]-12, 'start'); L('2', 'Assign', 640, 455, 'start'); L('3', 'Hold the structure', 400, 1200, 'end')
+        L('4', 'Run in', 270, 510, 'end'); o.append(FR.draw('parallel', 270, 598, 40, INK, 'end', -.005, halo=10))
+        L('5', 'Review', 560, rev[1]-14, 'start'); L('6', 'Test', 560, tst[1]-14, 'start'); L('7', 'Ship and answer for it', 450, last[1]+195)
+    else:
+        L('1', 'Define', 190, 600); L('2', 'Assign', 400, 296); L('3', 'Hold the structure', 880, 848); L('4', 'Run in parallel', 880, 142)
+        L('5', 'Review', 1395, 340); L('6', 'Test', 1600, 340); L('7', 'Ship and answer for it', 1975, 640)
+    write('operating-method-tall.svg' if tall else 'operating-method.svg', W, H, ''.join(o), 'The method in seven steps', METHOD)
+
 def faces():
     global PLEX, FR
     PLEX = Face(TTFont(sys.argv[2]), 'p')
     f = TTFont(os.path.join(ROOT, 'fonts', 'fraunces-normal.woff2')); ax = {a.axisTag: (300 if a.axisTag == 'wght' else a.maxValue if a.axisTag == 'opsz' else a.defaultValue) for a in f['fvar'].axes}
     FR = Face(instancer.instantiateVariableFont(f, ax), 'f')
 if __name__ == '__main__':
-    for draw in (wide, tall):
+    for draw in (wide, tall, lambda: wide(True), method, lambda: method(True)):
         BOXES.clear()
-        faces(); SEEN.clear(); draw(); BOXES[:] = SEEN
+        faces(); SEEN.clear(); QUIET[0] = True; draw(); QUIET[0] = False; BOXES[:] = SEEN
         faces(); draw()

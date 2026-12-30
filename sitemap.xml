@@ -22,9 +22,17 @@
     <image:image><image:loc>https://www.agentoperator.io/images/operating-architecture.svg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.agentoperator.io/case-studies</loc>
+    <loc>https://www.agentoperator.io/research</loc>
     <lastmod>2026-12-30</lastmod>
-    <image:image><image:loc>https://www.agentoperator.io/images/evolution-of-software-engineering-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/methodology</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/images/operating-method.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/about</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/editorial-policy</loc>

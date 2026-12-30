@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Agent Operator</title>
+<meta name="description" content="Research from Agent Operator on directing AI agents: the flagship thesis, its evidence and sources, working records, and the questions still open.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.agentoperator.io/research">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Operator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What does directing agents ask of a person?">
+<meta property="og:description" content="Research from Agent Operator on directing AI agents: the flagship thesis, its evidence and sources, working records, and the questions still open.">
+<meta property="og:url" content="https://www.agentoperator.io/research">
+<meta property="og:image" content="https://www.agentoperator.io/og-agent-operator-research.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent Operator research. What does directing agents ask of a person?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@agentoperatorio">
+
+<link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/site.css">
+<script src="/scripts/menu.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.agentoperator.io/#website",
+      "url": "https://www.agentoperator.io/",
+      "name": "Agent Operator",
+      "description": "Independent research on directing, orchestrating and verifying the work of AI agents.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.agentoperator.io/#organization",
+      "name": "Agent Operator",
+      "url": "https://www.agentoperator.io/",
+      "email": "agentoperatorio@gmail.com",
+      "slogan": "The discipline of building with AI.",
+      "description": "An independent research and educational initiative exploring the emerging discipline of building software through AI agents.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.agentoperator.io/images/agent-operator-logo.png",
+        "width": 1080,
+        "height": 1080
+      },
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      },
+      "sameAs": [
+        "https://x.com/agentoperatorio",
+        "https://www.linkedin.com/company/agentoperator/",
+        "https://www.instagram.com/agentoperatorio/",
+        "https://www.youtube.com/@agentoperatorio"
+      ],
+      "publishingPrinciples": "https://www.agentoperator.io/editorial-policy"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://facundofranco.com/#facundo-franco",
+      "name": "Facundo Franco",
+      "givenName": "Facundo",
+      "familyName": "Franco",
+      "url": "https://facundofranco.com/",
+      "image": "https://facundofranco.com/images/facundo-franco-800.jpg",
+      "jobTitle": "Founder & CEO",
+      "description": "Founder & CEO of ScoutHalo, AI search for real-world places.",
+      "worksFor": {
+        "@id": "https://scouthalo.com/#organization"
+      },
+      "homeLocation": {
+        "@type": "Country",
+        "name": "Uruguay"
+      },
+      "knowsAbout": [
+        "Agent Operator",
+        "Multi-agent software development",
+        "AI-assisted software development",
+        "AI search",
+        "Product development"
+      ],
+      "sameAs": [
+        "https://x.com/facundofranco_",
+        "https://www.linkedin.com/in/facundo-franco",
+        "https://www.instagram.com/facundofranco_1",
+        "https://www.youtube.com/@facundofrancon"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://scouthalo.com/#organization",
+      "name": "ScoutHalo",
+      "legalName": "ScoutHalo, Inc.",
+      "url": "https://www.scouthalo.com/",
+      "foundingDate": "2026-09-09",
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.agentoperator.io/research#page",
+      "url": "https://www.agentoperator.io/research",
+      "isPartOf": {
+        "@id": "https://www.agentoperator.io/#website"
+      },
+      "inLanguage": "en",
+      "description": "Research from Agent Operator on directing AI agents: the flagship thesis, its evidence and sources, working records, and the questions still open.",
+      "image": "https://www.agentoperator.io/og-agent-operator-research.png",
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      },
+      "hasPart": [
+        {
+          "@id": "https://www.agentoperator.io/thesis#article"
+        },
+        {
+          "@id": "https://www.agentoperator.io/methodology#page"
+        },
+        {
+          "@id": "https://www.agentoperator.io/practice#article"
+        }
+      ],
+      "name": "What does directing agents ask of a person?"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.agentoperator.io/research#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Agent Operator",
+          "item": "https://www.agentoperator.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research",
+          "item": "https://www.agentoperator.io/research"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul class="nav">
+        <li><a href="/research" aria-current="page">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
+        <li><a href="/practice">Practice</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="hero lead">
+    <div class="shell">
+      <p class="label">Research</p>
+      <h1>What does directing agents ask of a <em>person</em>?</h1>
+      <p class="dek">Agent Operator publishes research on the human side of building with AI: the judgment, structure and verification that the tools do not supply.</p>
+    </div>
+  </header>
+
+  <section class="chapter" id="publications" aria-labelledby="h-publications">
+    <article class="shell publication">
+      <h2 class="label" id="h-publications">Flagship publication</h2>
+      <a class="cover" href="/thesis" tabindex="-1" aria-hidden="true"><img src="/images/agent-operator-illustration-1600.webp" srcset="/images/agent-operator-illustration-800.webp 800w, /images/agent-operator-illustration-1200.webp 1200w, /images/agent-operator-illustration-1600.webp 1600w" sizes="(min-width: 1152px) 1056px, (min-width: 561px) 92vw, 132vw" width="1600" height="900" alt="" decoding="async"></a>
+      <div class="record">
+        <h3><a href="/thesis">The model is a commodity. The <em>operator</em> is not.</a></h3>
+        <div>
+          <p class="about">When implementation becomes abundant, what stays scarce? The thesis defines the Agent Operator, sets the argument beside outside evidence for and against it, and examines one production build.</p>
+          <dl>
+            <div><dt>Type</dt><dd>Working thesis</dd></div>
+            <div><dt>Author</dt><dd>Facundo Franco</dd></div>
+            <div><dt>Published</dt><dd><time datetime="2026-12-12">12 December 2026</time></dd></div>
+            <div><dt>Reading time</dt><dd>16 minutes</dd></div>
+          </dl>
+          <a class="button" href="/thesis">Read the thesis</a>
+        </div>
+      </div>
+      <ul class="links index" aria-label="Parts of the thesis">
+        <li><a href="/thesis#definition"><span>What is an Agent Operator?</span><span class="label">Definition</span></a></li>
+        <li><a href="/thesis#evidence"><span>ScoutHalo, by the numbers</span><span class="label">Evidence</span></a></li>
+        <li><a href="/thesis#origins"><span>How the idea formed in public, from April 2026</span><span class="label">Origins</span></a></li>
+        <li><a href="/thesis#references"><span>Primary and outside sources</span><span class="label">References</span></a></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="chapter" id="records" aria-labelledby="h-records">
+    <div class="shell grid">
+      <div class="side"><h2 class="label" id="h-records">Working records</h2></div>
+      <div class="main">
+        <p class="statement">The thesis makes the argument. Two records show how it is applied, and are revised as the work goes on.</p>
+        <ul class="links">
+          <li><a href="/methodology"><span>The Agent Operator methodology</span><span class="label">Method</span></a></li>
+          <li><a href="/practice"><span>The Agent Operator in practice</span><span class="label">Field record</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="questions" aria-labelledby="h-questions">
+    <div class="shell grid">
+      <div class="side"><p class="label">Open questions</p></div>
+      <div class="main">
+        <h2 id="h-questions">What we do not <em>know</em> yet.</h2>
+        <div class="prose"><p>One practitioner’s record can raise these questions. It cannot settle them. Each is listed with what we have today and what it would take to answer it.</p></div>
+        <ol class="steps questions">
+          <li><div>
+            <h3>Does the method work for anyone else?</h3>
+            <p>One person has used it, on two products. An answer needs other operators, other kinds of software, and results they report themselves.</p>
+          </div></li>
+          <li><div>
+            <h3>How many agents can one person review?</h3>
+            <p>On ScoutHalo it was up to five at once, occasionally seven. That is what happened, not a limit we measured. An answer needs review time and missed errors recorded against the number of agents.</p>
+          </div></li>
+          <li><div>
+            <h3>Should more than one agent write?</h3>
+            <p>The evidence is disputed. Cognition reported in 2026 that multi-agent setups work best with a single writer, and our practice takes the other side. <a href="/thesis#thesis">The thesis sets out both.</a> An answer needs the same work done both ways.</p>
+          </div></li>
+          <li><div>
+            <h3>Does it make the operator faster?</h3>
+            <p>The second product took shape far more quickly than the first, but the two were not the same work. In an early randomized trial by METR, experienced developers were slower with AI while believing they were faster. Impressions are not enough here.</p>
+          </div></li>
+          <li><div>
+            <h3>Can these skills be taught?</h3>
+            <p>We think so, and have not shown it. This is the question any educational work here would have to answer first.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="standards" aria-labelledby="h-standards">
+    <div class="shell grid">
+      <div class="side"><h2 class="label" id="h-standards">Standards</h2></div>
+      <div class="main">
+        <p class="statement">Argument, experience and independent evidence are kept apart, so each can be weighed for what it is.</p>
+        <div class="prose"><p>None of this work has been peer reviewed, and most of it draws on products its author founded. The policy explains how claims are sourced, how errors are corrected and what interests are disclosed. If you have evidence that contradicts something here, <a href="/about#contact">send it</a>.</p></div>
+        <p class="more"><a href="/editorial-policy">Editorial and research policy</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <div class="identity">
+      <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+      <p class="tagline">The discipline of building with AI.</p>
+      <ul class="social" aria-label="Agent Operator on social media">
+        <li><a href="https://www.linkedin.com/company/agentoperator/" target="_blank" rel="me noopener" aria-label="Agent Operator on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 10v10M10.5 20V10M10.5 14.5c0-2.6 1.7-4.3 4.2-4.3S19 11.8 19 14.500V20"/><circle class="dot" cx="5" cy="5.2" r="1.3"/></svg></a></li>
+        <li><a href="https://x.com/agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h4.3L20 20h-4.3ZM19 4l-6.4 7.1M10.9 13L4.8 20"/></svg></a></li>
+        <li><a href="https://www.instagram.com/agentoperatorio/" target="_blank" rel="me noopener" aria-label="Agent Operator on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="16.9" cy="7.1" r="1"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dot" d="M10 9.2v5.6l4.8-2.8Z"/></svg></a></li>
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/research" aria-current="page">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
+        <li><a href="/practice">Practice</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/about#contact">Contact</a></li>
+        <li><a href="/editorial-policy">Editorial policy</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </nav>
+    <div class="small">
+      <p>© 2026 Facundo Franco. An independent initiative, since May 2026.</p>
+      <p>No cookies, no analytics. Set in Fraunces and Newsreader.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

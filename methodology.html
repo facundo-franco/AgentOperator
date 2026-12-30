@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology | Agent Operator</title>
+<meta name="description" content="A working method for directing several AI agents on one piece of software: seven steps with completion tests, the brief, the working cycle and who decides.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.agentoperator.io/methodology">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Operator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="From intent to a result you can answer for.">
+<meta property="og:description" content="A working method for directing several AI agents on one piece of software: seven steps with completion tests, the brief, the working cycle and who decides.">
+<meta property="og:url" content="https://www.agentoperator.io/methodology">
+<meta property="og:image" content="https://www.agentoperator.io/og-agent-operator-methodology.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent Operator methodology. A drawing of seven steps, from an intended form to a finished one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@agentoperatorio">
+
+<link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/site.css">
+<script src="/scripts/menu.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.agentoperator.io/#website",
+      "url": "https://www.agentoperator.io/",
+      "name": "Agent Operator",
+      "description": "Independent research on directing, orchestrating and verifying the work of AI agents.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.agentoperator.io/#organization",
+      "name": "Agent Operator",
+      "url": "https://www.agentoperator.io/",
+      "email": "agentoperatorio@gmail.com",
+      "slogan": "The discipline of building with AI.",
+      "description": "An independent research and educational initiative exploring the emerging discipline of building software through AI agents.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.agentoperator.io/images/agent-operator-logo.png",
+        "width": 1080,
+        "height": 1080
+      },
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      },
+      "sameAs": [
+        "https://x.com/agentoperatorio",
+        "https://www.linkedin.com/company/agentoperator/",
+        "https://www.instagram.com/agentoperatorio/",
+        "https://www.youtube.com/@agentoperatorio"
+      ],
+      "publishingPrinciples": "https://www.agentoperator.io/editorial-policy"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://facundofranco.com/#facundo-franco",
+      "name": "Facundo Franco",
+      "givenName": "Facundo",
+      "familyName": "Franco",
+      "url": "https://facundofranco.com/",
+      "image": "https://facundofranco.com/images/facundo-franco-800.jpg",
+      "jobTitle": "Founder & CEO",
+      "description": "Founder & CEO of ScoutHalo, AI search for real-world places.",
+      "worksFor": {
+        "@id": "https://scouthalo.com/#organization"
+      },
+      "homeLocation": {
+        "@type": "Country",
+        "name": "Uruguay"
+      },
+      "knowsAbout": [
+        "Agent Operator",
+        "Multi-agent software development",
+        "AI-assisted software development",
+        "AI search",
+        "Product development"
+      ],
+      "sameAs": [
+        "https://x.com/facundofranco_",
+        "https://www.linkedin.com/in/facundo-franco",
+        "https://www.instagram.com/facundofranco_1",
+        "https://www.youtube.com/@facundofrancon"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://scouthalo.com/#organization",
+      "name": "ScoutHalo",
+      "legalName": "ScoutHalo, Inc.",
+      "url": "https://www.scouthalo.com/",
+      "foundingDate": "2026-09-09",
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.agentoperator.io/methodology#page",
+      "url": "https://www.agentoperator.io/methodology",
+      "isPartOf": {
+        "@id": "https://www.agentoperator.io/#website"
+      },
+      "inLanguage": "en",
+      "description": "A working method for directing several AI agents on one piece of software: seven steps with completion tests, the brief, the working cycle and who decides.",
+      "image": "https://www.agentoperator.io/og-agent-operator-methodology.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      },
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      },
+      "mainEntityOfPage": "https://www.agentoperator.io/methodology",
+      "isBasedOn": "https://www.agentoperator.io/thesis",
+      "headline": "From intent to a result you can answer for."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.agentoperator.io/methodology#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Agent Operator",
+          "item": "https://www.agentoperator.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Methodology",
+          "item": "https://www.agentoperator.io/methodology"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/scripts/thesis.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul class="nav">
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology" aria-current="page">Methodology</a></li>
+        <li><a href="/practice">Practice</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="sections">
+  <nav class="shell" aria-label="Sections of this page">
+    <ul class="nav">
+      <li><a href="#figure">Overview</a></li>
+      <li><a href="#premises">Premises</a></li>
+      <li><a href="#steps">Seven steps</a></li>
+      <li><a href="#brief">The brief</a></li>
+      <li><a href="#cycle">Working cycle</a></li>
+      <li><a href="#division">Who decides</a></li>
+      <li><a href="#status">Status</a></li>
+    </ul>
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
+</div>
+
+<main id="main">
+<article>
+  <header class="hero lead">
+    <div class="shell">
+      <p class="label">Methodology</p>
+      <h1>From intent to a result you can <em>answer</em> for.</h1>
+      <p class="dek">A working method for directing several AI agents on one piece of software, written to be used: what to do at each step, and how to tell that it is done.</p>
+      <div class="byline">
+        <span class="who">
+          <img src="/images/facundo-franco-96.webp" width="48" height="48" alt="" decoding="async">
+          <span class="label">By <a href="/about#founder" rel="author">Facundo Franco</a></span>
+        </span>
+        <span class="label">This edition <time datetime="2026-12-30">30 December 2026</time></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="flagship" id="figure" aria-label="The method in one drawing">
+    <figure class="shell method">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/images/operating-method-tall.svg" width="900" height="2130">
+        <img src="/images/operating-method.svg" width="2200" height="960" alt="Technical drawing of the method. A form drawn in dashes marks step one, define. Lines divide from it, step two, assign, and pass through five solids, step four, run in parallel, all held inside one measured ring, step three, hold the structure. The lines meet at two gauges, five, review, and six, test, and end in a finished solid, seven, ship and answer for it. A dotted line returns from the gauges to the solids, and a teal line from the finished form to the start." decoding="async">
+      </picture>
+      <figcaption><p><span class="plex">Fig. 1</span> The method in seven steps. The dashed form on the way in and the finished one on the way out are the same solid: the work is done when the two match. What fails review or testing goes round again.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="premises" aria-labelledby="h-premises">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">I</span><span class="label">Premises</span></div>
+      <div class="main">
+        <h2 id="h-premises">Four things the method takes for <em>granted</em>.</h2>
+        <ul class="qualities">
+          <li><h3>Output is a claim</h3><p>An agent’s report describes what it believes it did. It becomes a result when someone has checked it.</p></li>
+          <li><h3>Structure has one owner</h3><p>Agents follow conventions well and invent them inconsistently. One person decides the shape of the system.</p></li>
+          <li><h3>Review sets the pace</h3><p>The useful number of agents is the number whose work can still be judged properly.</p></li>
+          <li><h3>Unknown stays unknown</h3><p>What was not confirmed is reported as not confirmed, by the agent and by the operator.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="steps" aria-labelledby="h-steps">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">II</span><span class="label">Seven steps</span></div>
+      <div class="main">
+        <h2 id="h-steps">The steps, and how to know each is <em>done</em>.</h2>
+        <div class="prose"><p>The <a href="/thesis#method">thesis</a> introduced these steps and the reasons for them. This is the working version.</p></div>
+        <ol class="steps worked">
+          <li><div>
+            <h3>Define the outcome</h3>
+            <p>Say what a user will be able to do that they cannot do now. Leave the implementation out. If the sentence needs technical terms to make sense, the outcome is not clear yet.</p>
+            <dl><div><dt>Done when</dt><dd>Someone who missed the conversation could tell success from failure.</dd></div><div><dt>Warning</dt><dd>“Improve”, “clean up” and “make it better”.</dd></div></dl>
+          </div></li>
+          <li><div>
+            <h3>Assign responsibilities</h3>
+            <p>Divide by area of the system, not by list of tasks. Before starting two agents, name the files or behaviors both might touch. If there are any, give them to one agent or do the work in sequence.</p>
+            <dl><div><dt>Done when</dt><dd>Every shared behavior has exactly one owner.</dd></div><div><dt>Warning</dt><dd>Two briefs that describe the same screen.</dd></div></dl>
+          </div></li>
+          <li><div>
+            <h3>Hold the structure</h3>
+            <p>Decide interfaces, names and boundaries yourself, and write them where every agent reads them first. Where a boundary matters, have an automated check enforce it.</p>
+            <dl><div><dt>Done when</dt><dd>A new session can learn the rules without asking you.</dd></div><div><dt>Warning</dt><dd>The same correction, given twice.</dd></div></dl>
+          </div></li>
+          <li><div>
+            <h3>Run in parallel, and coordinate</h3>
+            <p>Keep agents on separate branches and changes small. Decide the order in which work comes together before it arrives. After each merge, check the combined result: two halves that passed alone can still fail together.</p>
+            <dl><div><dt>Done when</dt><dd>The merged whole has been tested, not only its parts.</dd></div><div><dt>Warning</dt><dd>Finished work waiting for someone to read it.</dd></div></dl>
+          </div></li>
+          <li><div>
+            <h3>Review the work, not the report</h3>
+            <p>Read what changed. Ask what the agent did not do, what it assumed and what it left uncertain. Look for changes nobody asked for.</p>
+            <dl><div><dt>Done when</dt><dd>You could explain the change without the agent’s summary.</dd></div><div><dt>Warning</dt><dd>Approving because the explanation was good.</dd></div></dl>
+          </div></li>
+          <li><div>
+            <h3>Test against reality</h3>
+            <p>Use automated tests for what must never break, and a fixed set of real cases for what has to be judged. Measure before the change as well as after it. Be ready to throw away work that did not help.</p>
+            <dl><div><dt>Done when</dt><dd>The same cases were measured before and after.</dd></div><div><dt>Warning</dt><dd>“It looks better.”</dd></div></dl>
+          </div></li>
+          <li><div>
+            <h3>Ship, and answer for it</h3>
+            <p>Release risky work turned off, then turn it on as a separate decision. Check the live product yourself. What it shows becomes the next outcome to define.</p>
+            <dl><div><dt>Done when</dt><dd>You have seen it working where users will.</dd></div><div><dt>Warning</dt><dd>Treating “merged” as “live”.</dd></div></dl>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="brief" aria-labelledby="h-brief">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">III</span><span class="label">The brief</span></div>
+      <div class="main">
+        <h2 id="h-brief">What an agent should be <em>given</em>.</h2>
+        <div class="prose"><p>Vagueness in a brief comes back as conflicting changes. Six short answers prevent most of it.</p></div>
+        <dl class="contrast">
+          <div><dt>Outcome</dt><dd>What will be true for the user when this is finished?</dd></div>
+          <div><dt>Responsibility</dt><dd>Which part of the system does this agent own while it works?</dd></div>
+          <div><dt>Boundary</dt><dd>What must it leave alone, and who is working there?</dd></div>
+          <div><dt>Context</dt><dd>What should it read before touching anything?</dd></div>
+          <div><dt>Proof</dt><dd>Which checks have to pass, and which cases have to be looked at?</dd></div>
+          <div><dt>Report</dt><dd>What changed, what was measured, and what is still uncertain?</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="cycle" aria-labelledby="h-cycle">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">IV</span><span class="label">The working cycle</span></div>
+      <div class="main">
+        <h2 id="h-cycle">Diagnosis first, then the <em>smallest</em> change.</h2>
+        <div class="prose"><p>The seven steps govern a piece of work. Inside it, each change follows a shorter cycle. This one has been the written rule in ScoutHalo’s repository since 11 July 2026.</p></div>
+        <ul class="readings">
+          <li><strong>Diagnose.</strong> Describe the failure as a user would see it, and make it happen again on demand.</li>
+          <li><strong>Find the cause.</strong> Trace it to the layer that produced it. If that is unclear, the diagnosis is not finished.</li>
+          <li><strong>Measure, then change one thing.</strong> Record how it performs now. Make the smallest change that addresses the cause, and nothing else.</li>
+          <li><strong>Evaluate.</strong> Measure the same cases again, and check that nothing else broke.</li>
+          <li><strong>Report, then decide.</strong> State what changed, what was measured and what is uncertain. Keep the change only if it helped.</li>
+        </ul>
+        <div class="prose after"><p>A diagnosis can be the whole result. “Here is the cause, and here is what I would change” is worth more than a quick patch.</p></div>
+        <p class="more"><a href="/practice#verification">See the cycle at work, including what it rejected</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="division" aria-labelledby="h-division">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">V</span><span class="label">Who decides</span></div>
+      <div class="main">
+        <h2 id="h-division">What to hand over, and what to <em>keep</em>.</h2>
+        <div class="ledger">
+          <section aria-labelledby="d-agents"><h3 id="d-agents">Agents can take</h3><ul><li>Research and investigation</li><li>Tracing a fault to its cause</li><li>Implementation inside a clear boundary</li><li>Writing and running tests</li><li>A first review of other agents’ work</li></ul></section>
+          <section aria-labelledby="d-person"><h3 id="d-person">The operator keeps</h3><ul><li>What to build, and what to leave out</li><li>The structure everything else sits in</li><li>What counts as good enough</li><li>The decision to release</li><li>Responsibility when it fails</li></ul></section>
+        </div>
+        <h3>When not to add an agent</h3>
+        <div class="prose"><p>Do not start another one when the outcome is still being argued about, when it would work in the same place as an agent already running, or when nobody has time to review what comes back. In those cases one agent, or none, is the faster choice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="status" aria-labelledby="h-status">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">VI</span><span class="label">Status</span></div>
+      <div class="main">
+        <h2 id="h-status">A working method, not a <em>standard</em>.</h2>
+        <div class="prose">
+          <p>It was drawn from building ScoutHalo and has since been used by the same person on KYRON ONE. Nobody else has tested it. Running several agents that write at once is disputed, and <a href="/research#questions">the open questions</a> say what would settle that.</p>
+        </div>
+        <div class="cite">
+          <span class="label">Publication record</span>
+          The seven steps were first published in <a href="/thesis#method">the thesis</a> on 12 December 2026. This edition, of 30 December 2026, adds the completion tests, the brief and the working cycle. The thesis keeps its original wording. Changes follow the <a href="/editorial-policy">editorial and research policy</a>.
+        </div>
+        <ul class="links" aria-label="Read next">
+          <li><a href="/practice"><span>How this works on two real products</span><span class="label">Practice</span></a></li>
+          <li><a href="/thesis"><span>The argument behind it</span><span class="label">Thesis</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <div class="identity">
+      <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+      <p class="tagline">The discipline of building with AI.</p>
+      <ul class="social" aria-label="Agent Operator on social media">
+        <li><a href="https://www.linkedin.com/company/agentoperator/" target="_blank" rel="me noopener" aria-label="Agent Operator on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 10v10M10.5 20V10M10.5 14.5c0-2.6 1.7-4.3 4.2-4.3S19 11.8 19 14.500V20"/><circle class="dot" cx="5" cy="5.2" r="1.3"/></svg></a></li>
+        <li><a href="https://x.com/agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h4.3L20 20h-4.3ZM19 4l-6.4 7.1M10.9 13L4.8 20"/></svg></a></li>
+        <li><a href="https://www.instagram.com/agentoperatorio/" target="_blank" rel="me noopener" aria-label="Agent Operator on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="16.9" cy="7.1" r="1"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dot" d="M10 9.2v5.6l4.8-2.8Z"/></svg></a></li>
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology" aria-current="page">Methodology</a></li>
+        <li><a href="/practice">Practice</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/about#contact">Contact</a></li>
+        <li><a href="/editorial-policy">Editorial policy</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </nav>
+    <div class="small">
+      <p>© 2026 Facundo Franco. An independent initiative, since May 2026.</p>
+      <p>No cookies, no analytics. Set in Fraunces and Newsreader.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

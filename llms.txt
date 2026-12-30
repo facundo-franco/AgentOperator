@@ -15,10 +15,12 @@ This is the author's own definition. The phrase "AI agent operator" is used by o
 
 ## Pages
 
-- [Agent Operator](https://www.agentoperator.io/): the initiative, its areas of focus and its founder.
-- [The model is a commodity. The operator is not.](https://www.agentoperator.io/thesis): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
-- [The Agent Operator in practice](https://www.agentoperator.io/practice): the operating architecture, the technology stack (ChatGPT for reasoning, Claude Code for execution), documented coordination failures and decisions, the verification cycle, and what is verified and what is ongoing in ScoutHalo and KYRON ONE. Published 30 December 2026.
-- [Case studies](https://www.agentoperator.io/case-studies): ScoutHalo, built over about five months, and KYRON ONE, whose core was built in about two days (22 to 23 December 2026). Challenges, methods, timelines, lessons and the limits of the comparison. Published 30 December 2026.
+- [Agent Operator](https://www.agentoperator.io/): the initiative, introduced.
+- [Research](https://www.agentoperator.io/research): publications, working records and the questions still open.
+- [The model is a commodity. The operator is not.](https://www.agentoperator.io/thesis): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo evidence, the DataCamp webinar and references. Published 12 December 2026.
+- [Methodology](https://www.agentoperator.io/methodology): the seven steps with completion tests, the brief given to an agent, the working cycle and what the operator keeps. Used by one person on two products; not independently tested.
+- [The Agent Operator in practice](https://www.agentoperator.io/practice): a firsthand field record. Operating architecture, ChatGPT for reasoning, Claude Code for execution, dated verification and coordination failures, and case studies of ScoutHalo (about five months) and KYRON ONE (core built 22 to 23 December 2026).
+- [About](https://www.agentoperator.io/about): mission, founder, independence and contact.
 - [Editorial and Research Policy](https://www.agentoperator.io/editorial-policy): how claims are sourced, corrected and disclosed.
 - [Privacy Policy](https://www.agentoperator.io/privacy) and [Terms of Use](https://www.agentoperator.io/terms).
 

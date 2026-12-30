@@ -39,6 +39,7 @@
 <link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles/site.css">
+<script src="/scripts/menu.js"></script>
 
 <script type="application/ld+json">
 {
@@ -166,12 +167,14 @@
 <header class="masthead">
   <div class="shell">
     <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
-    <nav aria-label="Main">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
       <ul class="nav">
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
         <li><a href="/practice">Practice</a></li>
-        <li><a href="/#about">About</a></li>
+        <li><a href="/about">About</a></li>
       </ul>
     </nav>
   </div>
@@ -186,134 +189,60 @@
         <p class="dek">Exploring how humans direct, orchestrate and build with intelligent agents.</p>
         <div class="actions">
           <a class="button" href="/thesis">Read the thesis</a>
-          <a href="/thesis#method">Explore the methodology</a>
+          <a href="/methodology">Explore the methodology</a>
         </div>
       </div>
       <div class="art"><img src="/images/agent-operator-workflow-1600.webp" srcset="/images/agent-operator-workflow-800.webp 800w, /images/agent-operator-workflow-1200.webp 1200w, /images/agent-operator-workflow-1600.webp 1600w" sizes="(min-width: 1152px) 1240px, (min-width: 861px) 88vw, (min-width: 520px) 1138px, 215vw" width="1600" height="900" alt="Engraving-style illustration of a person seen from behind, arms outstretched, at the center of a loop. Five lines arc overhead through five geometric solids; below, the same solids return in teal outline, set against a measuring scale. One is sent back around along a dotted line." fetchpriority="high" decoding="async"></div>
     </div>
   </section>
 
-  <section class="chapter" id="about" aria-labelledby="h-about">
+  <section class="chapter" id="initiative" aria-labelledby="h-initiative">
     <div class="shell grid">
-      <div class="side"><h2 class="label" id="h-about">About</h2></div>
+      <div class="side"><h2 class="label" id="h-initiative">The initiative</h2></div>
       <div class="main">
         <p class="statement">Agent Operator is an independent research and educational initiative exploring the emerging discipline of building software through AI agents.</p>
-        <div class="prose">
-          <p>AI is taking on more of the technical work of making software. As it does, more depends on the people around it: the judgment to decide what is worth building, the direction to set agents to work on it, the orchestration that keeps their work coherent, and the verification that shows it can be trusted.</p>
-          <p>Those skills can be studied, practiced and taught. This is where that work is written down.</p>
-        </div>
+        <p class="more"><a href="/about">About the initiative</a></p>
       </div>
     </div>
   </section>
 
-  <section class="chapter" id="research" aria-labelledby="h-research">
+  <section class="chapter" id="featured" aria-labelledby="h-featured">
     <article class="shell publication">
-      <h2 class="label" id="h-research">Featured research</h2>
+      <h2 class="label" id="h-featured">Research</h2>
       <a class="cover" href="/thesis" tabindex="-1" aria-hidden="true"><img src="/images/agent-operator-illustration-1600.webp" srcset="/images/agent-operator-illustration-800.webp 800w, /images/agent-operator-illustration-1200.webp 1200w, /images/agent-operator-illustration-1600.webp 1600w" sizes="(min-width: 1152px) 1056px, (min-width: 561px) 92vw, 132vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></a>
       <div class="record">
         <h3><a href="/thesis">The model is a commodity. The <em>operator</em> is not.</a></h3>
         <div>
-          <p class="about">A working thesis on the person who directs AI agents to build and run real software, and who stays accountable for the result. It sets out a definition, a method and the evidence from one production build, with sources.</p>
-          <dl>
-            <div><dt>Author</dt><dd>Facundo Franco</dd></div>
-            <div><dt>Published</dt><dd><time datetime="2026-12-12">12 December 2026</time></dd></div>
-            <div><dt>Reading time</dt><dd>16 minutes</dd></div>
-          </dl>
-          <a class="button" href="/thesis">Read the thesis</a>
+          <p class="about">The founding thesis, on the person who directs AI agents to build and run real software, and who stays accountable for the result.</p>
+          <div class="actions">
+            <a class="button" href="/thesis">Read the thesis</a>
+            <a href="/research">All research</a>
+          </div>
         </div>
       </div>
     </article>
   </section>
 
-  <section class="chapter" id="methodology" aria-labelledby="h-methodology">
+  <section class="chapter" id="method-intro" aria-labelledby="h-method-intro">
     <div class="shell grid">
-      <div class="side"><h2 class="label" id="h-methodology">Methodology</h2></div>
+      <div class="side"><h2 class="label" id="h-method-intro">Methodology</h2></div>
       <div class="main">
-        <p class="statement">A working method for AI agent orchestration, drawn from <span class="nowrap">multi-agent</span> software development on one production system.</p>
-        <ol class="outline">
-          <li>Define the outcome before the work.</li>
-          <li>Give each agent a responsibility, not just a task.</li>
-          <li>Own the shared architecture yourself.</li>
-          <li>Run agents in parallel, and coordinate them.</li>
-          <li>Review every implementation.</li>
-          <li>Test and evaluate against reality.</li>
-          <li>Deploy, supervise and stay accountable.</li>
-        </ol>
-        <p class="more"><a href="/thesis#method">Read the method in full</a></p>
+        <p class="statement">Define. Assign. Hold the structure. Run in parallel. Review. Test. Ship, and answer for it.</p>
+        <div class="prose"><p>Seven steps for directing several agents on one piece of software, each with a way to tell that it is done.</p></div>
+        <p class="more"><a href="/methodology">Read the methodology</a></p>
       </div>
     </div>
   </section>
 
-  <section class="flagship home" id="practice" aria-labelledby="h-flagship">
-    <div class="shell intro">
-      <h2 id="h-flagship">The Agent Operator in <em>practice</em>.</h2>
-      <div>
-        <p>One person, two ventures, and a changing set of AI agents between them. This is how the work is directed, where it branches, and how it comes back to be checked.</p>
+  <section class="preview" id="practice" aria-labelledby="h-practice">
+    <div class="shell">
+      <div class="words">
+        <p class="label">Practice</p>
+        <h2 id="h-practice">The Agent Operator in <em>practice</em>.</h2>
+        <p>One person, two layers of AI and two ventures: ScoutHalo, the primary one, and KYRON ONE, in development. This is how the work is directed, where it branches, and how it comes back to be checked.</p>
         <p class="more"><a class="button" href="/practice">Explore the operating architecture</a></p>
       </div>
-    </div>
-    <a class="drawing" href="/practice" tabindex="-1" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 700px)" srcset="/images/operating-architecture-tall.svg" width="1080" height="3300">
-        <img src="/images/operating-architecture.svg" width="2400" height="2600" alt="" loading="lazy" decoding="async">
-      </picture>
-    </a>
-  </section>
-
-  <section class="chapter" id="case-studies" aria-labelledby="h-practice">
-    <div class="shell">
-      <h2 class="label" id="h-practice">Case studies</h2>
-      <div class="cases">
-        <article>
-          <p class="label">April to September 2026</p>
-          <h3><a href="/case-studies#scouthalo">ScoutHalo</a></h3>
-          <p class="about">A complex AI-powered location intelligence platform, built by an independent founder over about five months. The challenge was to keep many connected systems coherent while several agents changed them at once.</p>
-          <dl>
-            <div><dt>Timeline</dt><dd>About five months</dd></div>
-            <div><dt>Lesson</dt><dd>Architecture needs an owner</dd></div>
-            <div><dt>Stage</dt><dd>Live, and early</dd></div>
-          </dl>
-        </article>
-        <article>
-          <p class="label">December 2026</p>
-          <h3><a href="/case-studies#kyron-one">KYRON ONE</a></h3>
-          <p class="about">An experimental forecasting platform that applied the experience of earlier builds to a new problem. The challenge was to test its own claims, and to report the result when the answer was no.</p>
-          <dl>
-            <div><dt>Timeline</dt><dd>About two days, core build</dd></div>
-            <div><dt>Lesson</dt><dd>Building got faster, proof did not</dd></div>
-            <div><dt>Stage</dt><dd>Private access</dd></div>
-          </dl>
-        </article>
-      </div>
-      <p class="more"><a class="button" href="/case-studies">Read the case studies</a></p>
-    </div>
-  </section>
-
-  <section class="areas" aria-labelledby="h-areas">
-    <div class="shell">
-      <h2 id="h-areas">Four pillars, one discipline</h2>
-      <ul class="pillars four">
-        <li>
-          <h3>Research</h3>
-          <p>Exploring the changing relationship between human intelligence, software development and autonomous AI agents.</p>
-          <p class="status">Published: <a href="/thesis">the thesis</a>, with its evidence and sources.</p>
-        </li>
-        <li>
-          <h3>Methodology</h3>
-          <p>Developing practical frameworks for directing, orchestrating and verifying the work of AI agents.</p>
-          <p class="status">Published: <a href="/thesis#method">a seven-step working method</a>, revised as the tools change.</p>
-        </li>
-        <li>
-          <h3>Practice</h3>
-          <p>Building real products with AI agents, and documenting what worked, what did not and what remains unproven.</p>
-          <p class="status">Published: <a href="/practice">how the work is run</a> and <a href="/case-studies">two case studies</a>.</p>
-        </li>
-        <li class="ahead">
-          <h3>Education</h3>
-          <p>Exploring how individuals and organizations can develop the skills required to build effectively with AI.</p>
-          <p class="status">A future direction. No courses or programs are available today.</p>
-        </li>
-      </ul>
+      <a class="drawing" href="/practice#architecture" tabindex="-1" aria-hidden="true"><img src="/images/operating-architecture-preview.svg" width="2330" height="2404" alt="" loading="lazy" decoding="async"></a>
     </div>
   </section>
 
@@ -322,26 +251,8 @@
       <div class="side"><img src="/images/facundo-franco.webp" width="320" height="320" alt="Portrait of Facundo Franco." loading="lazy" decoding="async"></div>
       <div class="main">
         <h2 id="h-founder">Founded on practice</h2>
-        <div class="prose">
-          <p>Agent Operator was founded and is run by Facundo Franco, who leads its research. It grew out of firsthand experience: independently building and deploying software products by directing AI coding agents, most notably <a href="https://www.scouthalo.com/">ScoutHalo</a>, an AI search product for real-world places.</p>
-          <p>The questions studied here came up in that work, and the method is drawn from it. It has not yet been tested independently. More at <a href="https://facundofranco.com">facundofranco.com</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="contact" aria-labelledby="h-contact">
-    <div class="shell grid">
-      <div class="side"><h2 class="label" id="h-contact">Contact</h2></div>
-      <div class="main">
-        <p class="statement">Corrections, questions and research correspondence are welcome.</p>
-        <ul class="links">
-          <li><a href="mailto:agentoperatorio@gmail.com"><span>Email us</span><span class="label address">agentoperatorio@gmail.com</span></a></li>
-          <li><a href="https://www.linkedin.com/company/agentoperator/"><span>Message on LinkedIn</span><span class="label">company/agentoperator</span></a></li>
-          <li><a href="https://x.com/agentoperatorio"><span>Message on X</span><span class="label">@agentoperatorio</span></a></li>
-          <li><a href="https://www.instagram.com/agentoperatorio/"><span>Follow on Instagram</span><span class="label">@agentoperatorio</span></a></li>
-          <li><a href="https://www.youtube.com/@agentoperatorio"><span>Watch on YouTube</span><span class="label">@agentoperatorio</span></a></li>
-        </ul>
+        <div class="prose"><p>Agent Operator was founded and is run by Facundo Franco. The questions studied here came up while he was building software by directing AI agents, and the method is drawn from that work.</p></div>
+        <p class="more"><a href="/about#founder">About the founder</a></p>
       </div>
     </div>
   </section>
@@ -351,6 +262,7 @@
     <div class="shell">
       <p class="mission">Agents will keep getting better at the work. Agent Operator studies what that asks of the people who direct them, and shares what holds up in practice.</p>
       <h2 id="h-closing">The discipline of <em>building</em> with AI.</h2>
+      <p class="more"><a href="/about#contact">Write to us</a></p>
     </div>
   </section>
 </main>
@@ -369,12 +281,12 @@
     </div>
     <nav aria-label="Footer">
       <ul>
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
         <li><a href="/practice">Practice</a></li>
-        <li><a href="/case-studies">Case studies</a></li>
-        <li><a href="/#about">About</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/about#contact">Contact</a></li>
         <li><a href="/editorial-policy">Editorial policy</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
