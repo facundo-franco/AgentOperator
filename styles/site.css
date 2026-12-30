@@ -343,7 +343,6 @@ figure.frame figcaption { margin-top: .75rem; font-size: .9rem; color: var(--mut
 /* Opening of the pages that introduce an area */
 .hero.lead { padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3rem, 6vw, 5rem); }
 .hero.lead h1 { font-size: clamp(2.6rem, 1.3rem + 5vw, 5.75rem); line-height: 1; max-width: 17ch; text-wrap: balance; }
-.main > h2.label + * { margin-top: 0; }
 .links.index { max-width: none; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .steps.questions p { max-width: 36rem; }
 .steps.worked dl { margin-top: 1rem; font-size: .95em; }
@@ -456,8 +455,6 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 .button:hover { background: var(--accent); color: var(--paper); }
 
 .statement { font-family: var(--display); font-weight: 300; font-size: clamp(1.75rem, 1.15rem + 2.2vw, 2.9rem); line-height: 1.18; letter-spacing: -0.022em; font-variation-settings: "opsz" 100; text-wrap: pretty; }
-.nowrap { white-space: nowrap; }
-.statement em { color: var(--accent); }
 .statement + .prose { margin-top: 2.25rem; color: var(--ink-2); }
 
 /* Publication: cover drawing, then title and record */
