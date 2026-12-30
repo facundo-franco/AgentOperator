@@ -17,6 +17,11 @@
     <image:image><image:loc>https://www.agentoperator.io/images/datacamp-webinar-live-2026-09-11.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.agentoperator.io/practice</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/images/operating-architecture.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.agentoperator.io/case-studies</loc>
     <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/images/evolution-of-software-engineering-1600.webp</image:loc></image:image>

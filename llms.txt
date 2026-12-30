@@ -17,6 +17,7 @@ This is the author's own definition. The phrase "AI agent operator" is used by o
 
 - [Agent Operator](https://www.agentoperator.io/): the initiative, its areas of focus and its founder.
 - [The model is a commodity. The operator is not.](https://www.agentoperator.io/thesis): the thesis, the definition, the role, the method for multi-agent software development, the ScoutHalo case study, the DataCamp webinar and references.
+- [The Agent Operator in practice](https://www.agentoperator.io/practice): the operating architecture, the technology stack (ChatGPT for reasoning, Claude Code for execution), documented coordination failures and decisions, the verification cycle, and what is verified and what is ongoing in ScoutHalo and KYRON ONE. Published 30 December 2026.
 - [Case studies](https://www.agentoperator.io/case-studies): ScoutHalo, built over about five months, and KYRON ONE, whose core was built in about two days (22 to 23 December 2026). Challenges, methods, timelines, lessons and the limits of the comparison. Published 30 December 2026.
 - [Editorial and Research Policy](https://www.agentoperator.io/editorial-policy): how claims are sourced, corrected and disclosed.
 - [Privacy Policy](https://www.agentoperator.io/privacy) and [Terms of Use](https://www.agentoperator.io/terms).
