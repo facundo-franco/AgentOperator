@@ -4,7 +4,7 @@
 
 An independent research and education initiative exploring how humans direct, orchestrate and build with intelligent agents.
 
-Research · Methodology · Education
+Research · Methodology · Practice · Education
 
 [agentoperator.io](https://www.agentoperator.io/)
 
@@ -26,12 +26,19 @@ A foundational thesis on the emerging role of the Agent Operator, authored by Fa
 - Presented at DataCamp in September 2026.
 - Published in December 2026.
 
+## Case studies
+
+[ScoutHalo and KYRON ONE](https://www.agentoperator.io/case-studies): two products built through AI-native engineering, with their challenges, methods, timelines and lessons.
+
+Education is a future direction. No courses or programs are currently offered.
+
 ## Website & architecture
 
 Built with static HTML, CSS and JavaScript, with no build step. Deployed on Vercel.
 
 - `index.html` — Homepage.
 - `thesis.html` — Flagship publication, served at `/thesis`.
+- `case-studies.html` — Case studies, served at `/case-studies`.
 - `privacy.html`, `terms.html`, `editorial-policy.html` — Legal and editorial policies.
 - `404.html` — Custom error page.
 - `styles/site.css` — Shared design system.
@@ -57,5 +64,5 @@ Founder of Agent Operator and ScoutHalo.
 
 ## Official channels
 
-[Website](https://www.agentoperator.io/) · [LinkedIn](https://www.linkedin.com/company/agentoperator/) · [X](https://x.com/agentoperatorio) · [Instagram](https://www.instagram.com/agentoperatorio/)
+[Website](https://www.agentoperator.io/) · [LinkedIn](https://www.linkedin.com/company/agentoperator/) · [X](https://x.com/agentoperatorio) · [Instagram](https://www.instagram.com/agentoperatorio/) · [YouTube](https://www.youtube.com/@agentoperatorio) · [agentoperatorio@gmail.com](mailto:agentoperatorio@gmail.com)
 

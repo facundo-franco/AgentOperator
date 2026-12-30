@@ -82,7 +82,7 @@ h2.label { font-weight: 400; line-height: inherit; }
 .mark .t { fill: var(--mark); }
 .nav { display: flex; gap: 1.4rem; list-style: none; padding: 0; }
 .nav a { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; padding: .4rem 0; border-bottom: 1px solid transparent; }
-.nav a:hover, .nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.nav a:hover, .nav a[aria-current="true"], .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 /* Section bar: contents of a long publication, with reading progress */
 .sections {
   position: sticky; top: 0; z-index: 20;
@@ -271,6 +271,32 @@ figure.frame figcaption { margin-top: .75rem; font-size: .9rem; color: var(--mut
 .links a .label { transition: color .2s; text-align: right; }
 .links a:hover .label { color: var(--accent); }
 
+/* An address is shown as it is typed. */
+.label.address { text-transform: none; letter-spacing: .04em; overflow-wrap: anywhere; }
+
+/* Case studies */
+.facts.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.compare { width: 100%; margin-top: 2rem; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.compare th, .compare td { padding: 1.1rem 2rem 1.1rem 0; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--rule); }
+.compare thead th, .compare thead td { border-bottom-color: var(--ink); }
+.compare thead th { font-family: var(--display); font-weight: 300; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.35rem); line-height: 1.1; letter-spacing: -0.02em; }
+.compare thead a { text-decoration: none; }
+.compare tr > :first-child { width: 24%; }
+.compare tbody th { color: var(--muted); }
+.compare td { color: var(--ink-2); }
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 6vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+/* Rows are shared, so titles, summaries and records line up across the two. */
+.cases article { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+.cases h3 { margin-top: 1rem; font-family: var(--display); font-weight: 300; font-size: clamp(2.25rem, 1.3rem + 3vw, 3.75rem); line-height: 1.02; letter-spacing: -0.03em; font-variation-settings: "opsz" 144; }
+.cases h3 a { text-decoration: none; }
+.cases .about { margin-top: 1.25rem; color: var(--ink-2); }
+.cases dl { margin-top: 1.75rem; border-top: 1px solid var(--rule); font-size: 1rem; }
+.cases dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.cases dt { color: var(--muted); }
+.cases dd { text-align: right; }
+#practice .statement { margin-top: 1.5rem; max-width: 50rem; }
+#practice .more { margin-top: 2.5rem; }
+
 /* Origins */
 .legend { margin-top: 2rem; }
 .legend strong { font-weight: 500; color: var(--ink-2); }
@@ -382,6 +408,7 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 .areas { padding: clamp(4rem, 9vw, 7rem) 0; border-bottom: 1px solid var(--rule); }
 .areas h2, .founder h2 { font-family: var(--display); font-weight: 300; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); line-height: 1.06; letter-spacing: -0.025em; font-variation-settings: "opsz" 120; }
 .pillars { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+.pillars.four { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.5rem, 2.5vw, 2.25rem); }
 .pillars li { position: relative; display: flex; flex-direction: column; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
 .pillars li.ahead { border-top: 1px dashed var(--muted); }
 .pillars h3 { font-family: var(--display); font-weight: 400; font-size: 1.65rem; line-height: 1.25; letter-spacing: -0.012em; }
@@ -411,7 +438,11 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
   .closing { padding-top: 0; }
   .closing .art { -webkit-mask: none; mask: none; margin-bottom: clamp(3rem, 6vw, 5rem); }
 }
+@media (max-width: 1080px) {
+  .pillars.four { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
+}
 @media (max-width: 860px) {
+  .cases { grid-template-columns: 1fr; }
   .home-hero .shell { grid-template-columns: 1fr; row-gap: 2.5rem; }
   .home-hero .art { width: min(100%, 30rem); margin: 0 auto; }
   .publication .record { grid-template-columns: 1fr; }
@@ -448,6 +479,18 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
   .facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 560px) {
+  .pillars.four, .facts.three { grid-template-columns: 1fr; }
+  .masthead .nav { flex-wrap: wrap; gap: 0 1rem; }
+  .masthead .nav a { display: inline-block; letter-spacing: .08em; }
+  /* The comparison becomes a list: each row names the product beside its value. */
+  .compare, .compare tbody, .compare tr, .compare tbody th, .compare tbody td { display: block; width: auto; }
+  .compare thead { display: none; }
+  .compare tr { padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+  .compare tr > :first-child { width: auto; }
+  .compare tbody th, .compare tbody td { padding: 0; border: 0; }
+  .compare tbody th { font-family: var(--display); font-size: 1.35rem; color: var(--ink); }
+  .compare tbody td { margin-top: .75rem; }
+  .compare tbody td::before { content: attr(data-name); display: block; font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; color: var(--muted); }
   .masthead .shell { height: auto; flex-direction: column; align-items: flex-start; gap: .5rem; padding-top: 1.1rem; padding-bottom: .8rem; }
   .colophon .shell { grid-template-columns: 1fr; gap: 2rem; }
   .qualities { grid-template-columns: 1fr; }

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.agentoperator.io/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/og-agent-operator-home-v2.png</image:loc></image:image>
     <image:image><image:loc>https://www.agentoperator.io/images/agent-operator-workflow-1600.webp</image:loc></image:image>
   </url>
@@ -17,12 +17,17 @@
     <image:image><image:loc>https://www.agentoperator.io/images/datacamp-webinar-live-2026-09-11.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.agentoperator.io/case-studies</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/images/evolution-of-software-engineering-1600.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.agentoperator.io/editorial-policy</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/privacy</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/terms</loc>

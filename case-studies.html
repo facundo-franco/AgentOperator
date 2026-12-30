@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Studies: ScoutHalo and KYRON ONE | Agent Operator</title>
+<meta name="description" content="Two products built through AI-native engineering: ScoutHalo, over about five months, and KYRON ONE, in about two days. Challenges, methods and lessons.">
+<meta name="author" content="Facundo Franco">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.agentoperator.io/case-studies">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Agent Operator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Two builds, one discipline.">
+<meta property="og:description" content="Two products built through AI-native engineering: ScoutHalo, over about five months, and KYRON ONE, in about two days. Challenges, methods and lessons.">
+<meta property="og:url" content="https://www.agentoperator.io/case-studies">
+<meta property="og:image" content="https://www.agentoperator.io/og-agent-operator-home-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent Operator. The discipline of building with AI.">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:author" content="https://facundofranco.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@agentoperatorio">
+
+<link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.agentoperator.io/#website",
+      "url": "https://www.agentoperator.io/",
+      "name": "Agent Operator",
+      "description": "Independent research on directing, orchestrating and verifying the work of AI agents.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.agentoperator.io/#organization",
+      "name": "Agent Operator",
+      "url": "https://www.agentoperator.io/",
+      "email": "agentoperatorio@gmail.com",
+      "slogan": "The discipline of building with AI.",
+      "description": "An independent research and educational initiative exploring the emerging discipline of building software through AI agents.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.agentoperator.io/images/agent-operator-logo.png",
+        "width": 1080,
+        "height": 1080
+      },
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      },
+      "sameAs": [
+        "https://x.com/agentoperatorio",
+        "https://www.linkedin.com/company/agentoperator/",
+        "https://www.instagram.com/agentoperatorio/",
+        "https://www.youtube.com/@agentoperatorio"
+      ],
+      "publishingPrinciples": "https://www.agentoperator.io/editorial-policy"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://facundofranco.com/#facundo-franco",
+      "name": "Facundo Franco",
+      "givenName": "Facundo",
+      "familyName": "Franco",
+      "url": "https://facundofranco.com/",
+      "image": "https://facundofranco.com/images/facundo-franco-800.jpg",
+      "jobTitle": "Founder & CEO",
+      "description": "Founder & CEO of ScoutHalo, AI search for real-world places.",
+      "worksFor": {
+        "@id": "https://scouthalo.com/#organization"
+      },
+      "homeLocation": {
+        "@type": "Country",
+        "name": "Uruguay"
+      },
+      "knowsAbout": [
+        "Agent Operator",
+        "Multi-agent software development",
+        "AI-assisted software development",
+        "AI search",
+        "Product development"
+      ],
+      "sameAs": [
+        "https://x.com/facundofranco_",
+        "https://www.linkedin.com/in/facundo-franco",
+        "https://www.instagram.com/facundofranco_1",
+        "https://www.youtube.com/@facundofrancon"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://scouthalo.com/#organization",
+      "name": "ScoutHalo",
+      "legalName": "ScoutHalo, Inc.",
+      "url": "https://www.scouthalo.com/",
+      "foundingDate": "2026-09-09",
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.agentoperator.io/case-studies#article",
+      "headline": "Two builds, one discipline.",
+      "description": "Two products built through AI-native engineering: ScoutHalo, over about five months, and KYRON ONE, in about two days. Challenges, methods and lessons.",
+      "url": "https://www.agentoperator.io/case-studies",
+      "mainEntityOfPage": "https://www.agentoperator.io/case-studies",
+      "isPartOf": {
+        "@id": "https://www.agentoperator.io/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      },
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      },
+      "image": "https://www.agentoperator.io/images/evolution-of-software-engineering-1600.webp",
+      "about": [
+        {
+          "@id": "https://scouthalo.com/#organization"
+        },
+        {
+          "@id": "https://facundofranco.com/engineering#kyron"
+        }
+      ],
+      "citation": [
+        "https://facundofranco.com/engineering",
+        "https://facundofranco.com/building-scouthalo",
+        "https://www.scouthalo.com/about",
+        "https://www.kyron.one/",
+        "https://github.com/facundo-franco/kyron-one-showcase",
+        "https://www.agentoperator.io/thesis"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://facundofranco.com/engineering#kyron",
+      "name": "KYRON ONE",
+      "url": "https://www.kyron.one/",
+      "applicationCategory": "BusinessApplication",
+      "creator": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.agentoperator.io/case-studies#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Agent Operator",
+          "item": "https://www.agentoperator.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://www.agentoperator.io/case-studies"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/#research">Research</a></li>
+        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/case-studies" aria-current="page">Case studies</a></li>
+        <li><a href="/#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="hero">
+    <div class="shell">
+      <p class="label">Practice: case studies</p>
+      <h1>Two builds, one <em>discipline</em>.</h1>
+      <p class="dek">Agent Operator is studied through products that exist. ScoutHalo took about five months of focused work. KYRON ONE took shape in about two days. What changed between them, and what did not?</p>
+      <div class="byline">
+        <span class="who">
+          <img src="/images/facundo-franco-96.webp" width="48" height="48" alt="" decoding="async">
+          <span class="label">By <a href="/thesis#author" rel="author">Facundo Franco</a></span>
+        </span>
+        <span class="label">Published <time datetime="2026-12-30">30 December 2026</time></span>
+      </div>
+      <div class="brief">
+        <p class="label">In brief</p>
+        <div>
+          <p>Both products were built independently by Facundo Franco, who directed AI coding agents in Claude Code and used ChatGPT as a reasoning partner. The first is where the working method came from. The second began ten days after that method was published, and drew on the experience behind it.</p>
+          <nav aria-label="Contents">
+            <ol class="toc">
+              <li><a href="#compared"><span>I</span>Side by side</a></li>
+              <li><a href="#scouthalo"><span>II</span>ScoutHalo</a></li>
+              <li><a href="#kyron-one"><span>III</span>KYRON ONE</a></li>
+              <li><a href="#lessons"><span>IV</span>Read together</a></li>
+              <li><a href="#sources"><span>V</span>Sources</a></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="chapter" id="compared" aria-labelledby="h-compared">
+    <div class="shell">
+      <div class="side"><span class="num" aria-hidden="true">I</span></div>
+      <h2 class="label" id="h-compared">Side by side</h2>
+      <table class="compare">
+        <thead>
+          <tr><td></td><th scope="col"><a href="#scouthalo">ScoutHalo</a></th><th scope="col"><a href="#kyron-one">KYRON ONE</a></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Product</th><td data-name="ScoutHalo">AI search for real-world places</td><td data-name="KYRON ONE">Private predictive intelligence, experimental</td></tr>
+          <tr><th scope="row">Challenge</th><td data-name="ScoutHalo">Breadth: many connected systems that have to agree</td><td data-name="KYRON ONE">Rigor: a claim about the future that is easy to make and hard to test</td></tr>
+          <tr><th scope="row">Starting point</th><td data-name="ScoutHalo">No method yet. It was worked out during the build</td><td data-name="KYRON ONE">A published method and the experience of earlier builds</td></tr>
+          <tr><th scope="row">Timeline</th><td data-name="ScoutHalo">About five months of focused development, April to September 2026</td><td data-name="KYRON ONE">About two days for the core build, 22 to 23 December 2026</td></tr>
+          <tr><th scope="row">Verification</th><td data-name="ScoutHalo">Code review, automated tests and search evaluations</td><td data-name="KYRON ONE">Backtests, randomized controls and forecasts sealed in advance</td></tr>
+          <tr><th scope="row">Stage, December 2026</th><td data-name="ScoutHalo">Live and early. A small number of users, none paying</td><td data-name="KYRON ONE">Private access by invitation, in active development</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chapter" id="scouthalo" aria-labelledby="h-scouthalo">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">II</span><span class="label">Where the method came from</span></div>
+      <div class="main">
+        <h2 id="h-scouthalo">ScoutHalo: holding a <em>complex</em> system together.</h2>
+        <div class="prose">
+          <p><a href="https://www.scouthalo.com/">ScoutHalo</a> is an AI-powered location intelligence platform. You describe the place you need; it finds real places, checks each requirement against evidence, and says what it could not confirm.</p>
+        </div>
+
+        <h3>The challenge</h3>
+        <div class="prose">
+          <p>The first version, ScoutNYC, was a library of New York locations researched and entered by hand in March 2026. It proved the idea and exposed its limit: every new place depended on its founder. The product was renamed in May and rebuilt so that AI would find and evaluate places.</p>
+          <p>That meant search, ranking, evidence checks, maps, accounts, payments and media storage, built by one person with several agents working on the same codebase. The hard part was keeping those systems consistent while all of them were changing.</p>
+        </div>
+
+        <h3>The timeline</h3>
+        <dl class="facts" aria-label="ScoutHalo timeline">
+          <div><dt><time datetime="2025-10-09">9 Oct 2025</time></dt><dd>The note<small>The idea is written down</small></dd></div>
+          <div><dt><time datetime="2026-03">Mar 2026</time></dt><dd>ScoutNYC<small>A first version, built by hand</small></dd></div>
+          <div><dt>Apr to Sep 2026</dt><dd>Focused build<small>About five months, to a first functioning version</small></dd></div>
+          <div><dt><time datetime="2026-09-09">9 Sep 2026</time></dt><dd>ScoutHalo, Inc.<small>Incorporated in Delaware</small></dd></div>
+        </dl>
+
+        <h3>The methodology</h3>
+        <ul class="readings">
+          <li><strong>Bounded responsibilities.</strong> Up to five agents ran in parallel, occasionally seven, each with its own area of the system.</li>
+          <li><strong>One owner for the architecture.</strong> Product direction, design decisions, evaluation and quality standards stayed with the founder.</li>
+          <li><strong>Verification as structure.</strong> Diffs were read, automated tests guarded what must not break, and evaluation sets judged search results.</li>
+        </ul>
+
+        <h3>The scope</h3>
+        <dl class="facts stats">
+          <div><dt>Codebase</dt><dd>275K+<small>Lines of TypeScript, tests included</small></dd></div>
+          <div><dt>Pages</dt><dd>116<small>In the application</small></dd></div>
+          <div><dt>API</dt><dd>71<small>API routes</small></dd></div>
+          <div><dt>Data</dt><dd>~40<small>Database tables</small></dd></div>
+        </dl>
+        <p class="source">Counted in the ScoutHalo repository in December 2026 and published at <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>. The figures describe scope, not quality. Timeline and agent usage are founder-reported. The <a href="/thesis#evidence">thesis</a> keeps the figures it cited on 12 December.</p>
+
+        <h3>The lessons</h3>
+        <ul class="readings">
+          <li><strong>Parallel work exposes ambiguity.</strong> Vagueness in a task comes back as conflicting changes. Precise scope matters more than clever prompts.</li>
+          <li><strong>Architecture does not emerge by itself.</strong> Agents follow conventions well and invent them inconsistently. Someone has to decide the structure and defend it.</li>
+          <li><strong>Unknown stays unknown.</strong> The product marks what it could not confirm. The operator has to treat agent output the same way.</li>
+        </ul>
+        <ul class="links" aria-label="More on ScoutHalo">
+          <li><a href="/thesis#evidence"><span>The full case study, in the thesis</span><span class="label">Evidence</span></a></li>
+          <li><a href="https://www.scouthalo.com/"><span>Visit ScoutHalo</span><span class="label">scouthalo.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="kyron-one" aria-labelledby="h-kyron">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">III</span><span class="label">The method, applied</span></div>
+      <div class="main">
+        <h2 id="h-kyron">KYRON ONE: from first commit to working product in about <em>two days</em>.</h2>
+        <div class="prose">
+          <p><a href="https://www.kyron.one/">KYRON ONE</a>, a name inspired by Chiron of Greek mythology, is a private forecasting platform. It sets a question about the future beside its evidence and answers with a probability, its range and its sources. The forecasting is experimental.</p>
+        </div>
+
+        <h3>The challenge</h3>
+        <div class="prose">
+          <p>A forecast sounds convincing long before anyone knows whether it is right. KYRON ONE also set out to test an unusual question: whether numerology or astrology adds anything to a forecast made from evidence. Neither has established predictive power, so the product needed a way to find out that could also answer no.</p>
+        </div>
+
+        <h3>The timeline</h3>
+        <dl class="facts three" aria-label="KYRON ONE timeline">
+          <div><dt><time datetime="2026-12-22">22 Dec 2026</time></dt><dd>Foundation<small>First application code, public site, private accounts and workspace</small></dd></div>
+          <div><dt><time datetime="2026-12-23">23 Dec 2026</time></dt><dd>Core<small>Experimental forecasting engine, first backtests and private document library</small></dd></div>
+          <div><dt><time datetime="2026-12-24">24 Dec 2026</time></dt><dd>Findings<small>Astrology tested apart, and the null result published. Development continues</small></dd></div>
+        </dl>
+        <p class="source">Dates were checked against the commit history of the project’s private repository. “Two days” covers the core build, not a finished product. It is elapsed time; hours worked were not recorded.</p>
+
+        <h3>The methodology</h3>
+        <ul class="readings">
+          <li><strong>Structure first.</strong> Every question follows the same four stages: input, intelligence, calculation, forecast.</li>
+          <li><strong>Evidence kept apart from hypothesis.</strong> The answer always comes from evidence alone. Symbolic signals are calculated separately and compared with it.</li>
+          <li><strong>A test that can fail.</strong> Signals have to beat both the evidence-only forecast and a randomized control. New forecasts are sealed before the outcome is known.</li>
+        </ul>
+
+        <h3>What it found</h3>
+        <div class="prose">
+          <p>Backtests across 9,500 past economic questions found no predictive improvement from numerology or astrology. The product says so on its own homepage. As of this writing, no predictive advantage has been established, and AI reasoning is planned but not yet part of any forecast.</p>
+        </div>
+
+        <h3>The lessons</h3>
+        <ul class="readings">
+          <li><strong>Building got faster. Proof did not.</strong> An engine can be written in a day. Whether its forecasts are any good depends on outcomes that have not happened yet.</li>
+          <li><strong>Decide how to judge before there is something to defend.</strong> Rules and controls were part of the design, so an unwelcome result could be reported as plainly as a welcome one.</li>
+          <li><strong>A narrow promise is an operator’s decision.</strong> Marking features as planned, experimental or unproven is part of the work, and it stays with the person who answers for the product.</li>
+        </ul>
+        <ul class="links" aria-label="More on KYRON ONE">
+          <li><a href="https://www.kyron.one/"><span>Visit KYRON ONE</span><span class="label">kyron.one</span></a></li>
+          <li><a href="https://github.com/facundo-franco/kyron-one-showcase"><span>Public project overview</span><span class="label">github.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="lessons" aria-labelledby="h-lessons">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">IV</span><span class="label">Read together</span></div>
+      <div class="main">
+        <h2 id="h-lessons">What carried over was <em>judgment</em>.</h2>
+        <figure class="plate">
+          <div class="art"><img src="/images/evolution-of-software-engineering-1600.webp" srcset="/images/evolution-of-software-engineering-800.webp 800w, /images/evolution-of-software-engineering-1200.webp 1200w, /images/evolution-of-software-engineering-1600.webp 1600w" sizes="(min-width: 1100px) 799px, (min-width: 861px) calc(99vw - 236px), (min-width: 760px) 799px, 105vw" width="1600" height="900" alt="Engraving-style illustration in three stages, left to right, joined by a teal line. A person builds by hand at a desk, then guides one geometric solid that lifts a beam, then directs five solids at once as they raise a taller tower." loading="lazy" decoding="async"></div>
+          <figcaption>Each stage starts from what the one before it taught.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>The second build began with questions the first had already answered: how to scope work for an agent, which decisions to keep, and what to check before trusting a result. Our reading is that this experience shortened the path. It is an interpretation, not a measurement.</p>
+        </div>
+        <aside class="note" aria-label="Limits of the comparison">
+          <span class="label">Limits of the comparison</span>
+          Five months and two days are not two measurements of the same work. ScoutHalo is a larger product that has been incorporated, launched and used; KYRON ONE is an early one in private access. They differ in scope, and better tools may explain part of the difference. One person built both. This is evidence that the method can be reused, not proof that it makes anyone faster, and neither product is offered here as a commercial success.
+        </aside>
+        <p class="more"><a href="/thesis#method">Read the method in full</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="sources" aria-labelledby="h-sources">
+    <div class="shell grid">
+      <div class="side"><span class="num" aria-hidden="true">V</span><span class="label">Sources</span></div>
+      <div class="main">
+        <h2 id="h-sources">Sources and record</h2>
+        <ol class="refs">
+          <li>Franco, Facundo. “Engineering &amp; Product.” <a href="https://facundofranco.com/engineering">facundofranco.com/engineering</a>. Consulted 30 December 2026.</li>
+          <li>Franco, Facundo. “Building ScoutHalo.” <a href="https://facundofranco.com/building-scouthalo">facundofranco.com/building-scouthalo</a>. Founder story, timeline and current stage.</li>
+          <li>ScoutHalo. “About.” <a href="https://www.scouthalo.com/about">scouthalo.com/about</a>.</li>
+          <li>KYRON ONE. <a href="https://www.kyron.one/">kyron.one</a>. Product, method, status and backtest result. Consulted 30 December 2026.</li>
+          <li>Franco, Facundo. KYRON ONE project overview. <a href="https://github.com/facundo-franco/kyron-one-showcase">github.com/facundo-franco/kyron-one-showcase</a>. Workflow, backtest size and status.</li>
+          <li>Franco, Facundo. “The model is a commodity. The operator is not.” <a href="/thesis">agentoperator.io/thesis</a>, 12 December 2026.</li>
+        </ol>
+        <div class="cite">
+          <span class="label">Disclosure</span>
+          The author founded Agent Operator and both products, so neither account is independent. All sources above are the founder’s own, and the source code of both products is private. Corrections follow the <a href="/editorial-policy">editorial and research policy</a>.
+        </div>
+        <div class="cite">
+          <span class="label">Publication record</span>
+          First published 30 December 2026.
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <div class="identity">
+      <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+      <p class="tagline">The discipline of building with AI.</p>
+      <ul class="social" aria-label="Agent Operator on social media">
+        <li><a href="https://www.linkedin.com/company/agentoperator/" target="_blank" rel="me noopener" aria-label="Agent Operator on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 10v10M10.5 20V10M10.5 14.5c0-2.6 1.7-4.3 4.2-4.3S19 11.8 19 14.500V20"/><circle class="dot" cx="5" cy="5.2" r="1.3"/></svg></a></li>
+        <li><a href="https://x.com/agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h4.3L20 20h-4.3ZM19 4l-6.4 7.1M10.9 13L4.8 20"/></svg></a></li>
+        <li><a href="https://www.instagram.com/agentoperatorio/" target="_blank" rel="me noopener" aria-label="Agent Operator on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="16.9" cy="7.1" r="1"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dot" d="M10 9.2v5.6l4.8-2.8Z"/></svg></a></li>
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/#research">Research</a></li>
+        <li><a href="/#methodology">Methodology</a></li>
+        <li><a href="/case-studies">Case studies</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/editorial-policy">Editorial policy</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </nav>
+    <div class="small">
+      <p>© 2026 Facundo Franco. An independent initiative, since May 2026.</p>
+      <p>No cookies, no analytics. Set in Fraunces and Newsreader.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
