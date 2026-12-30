@@ -132,7 +132,7 @@ h2.label { font-weight: 400; line-height: inherit; }
 .byline .label { margin: 0; }
 .byline a { display: inline-block; padding: .4rem 0; }
 .byline .who { display: flex; align-items: center; gap: .75rem; }
-.byline img { width: 2.25rem; height: 2.25rem; border-radius: 50%; filter: grayscale(1); }
+.byline img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
 
 /* Frontispiece: the drawing's ground line (217 to 1383 of 1600) is set to the column width,
    so only the blank ivory margin of the file falls outside the frame. */
@@ -352,7 +352,7 @@ figure.frame figcaption { margin-top: .75rem; font-size: .9rem; color: var(--mut
 .steps.worked dl div + div dt { color: var(--muted); }
 .steps.worked dd { color: var(--ink); }
 .method img { width: 100%; background: #F4F1EA; border-radius: 2px; }
-.side.portrait img { width: 100%; max-width: 13rem; filter: grayscale(1); border-radius: 2px; }
+.side.portrait img { width: 7rem; height: 7rem; border-radius: 50%; }
 
 /* Practice */
 .prose.after { margin-top: 2rem; }
@@ -388,7 +388,7 @@ figure.frame figcaption { margin-top: .75rem; font-size: .9rem; color: var(--mut
 
 /* Author */
 .author-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
-.author-head img { width: 6rem; height: 6rem; border-radius: 50%; filter: grayscale(1); }
+.author-head img { width: 5rem; height: 5rem; border-radius: 50%; }
 .main .author-head h2 { margin: 0; }
 .author .lead { font-family: var(--display); font-weight: 300; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.35; letter-spacing: -0.012em; max-width: var(--measure); }
 .path { list-style: none; padding: 0; margin-top: 1.25rem; max-width: 40rem; border-top: 1px solid var(--rule); }
@@ -490,7 +490,7 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 .pillars .status a { color: var(--ink); }
 .pillars .status a:hover { color: var(--accent); }
 
-.founder img { width: 7.5rem; height: 7.5rem; border-radius: 50%; filter: grayscale(1); }
+.founder img { width: 6rem; height: 6rem; border-radius: 50%; }
 .founder .prose { margin-top: 1.75rem; }
 
 /* Closing: the drawing enters from the left edge of the page */
@@ -519,7 +519,7 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
   .home-hero .shell { grid-template-columns: 1fr; row-gap: 2.5rem; }
   .home-hero .art { width: min(100%, 30rem); margin: 0 auto; }
   .preview .drawing img { width: 100%; height: auto; max-width: none; max-height: calc(100svh - 2rem); }
-  .side.portrait img { max-width: 9rem; }
+  .side.portrait img { width: 5.5rem; height: 5.5rem; }
   .publication .record { grid-template-columns: 1fr; }
   .pillars { grid-template-columns: 1fr; row-gap: 2.5rem; }
   .pillars .status { margin-top: 0; padding-top: .75rem; }
