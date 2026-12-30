@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal: Directing and Supervising AI Agents | Agent Operator</title>
+<meta name="description" content="Articles, practical guides and field notes on how people direct, supervise and use AI agents in software, in business and in everyday life.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.agentoperator.io/journal">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Agent Operator Journal" href="/journal/feed.xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Operator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The human side of intelligent agents.">
+<meta property="og:description" content="Articles, practical guides and field notes on how people direct, supervise and use AI agents in software, in business and in everyday life.">
+<meta property="og:url" content="https://www.agentoperator.io/journal">
+<meta property="og:image" content="https://www.agentoperator.io/images/journal/social/journal.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The human side of intelligent agents. Agent Operator Journal, beside a drawing of an armillary sphere.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@agentoperatorio">
+
+<link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/site.css">
+<script src="/scripts/menu.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.agentoperator.io/#website",
+      "url": "https://www.agentoperator.io/",
+      "name": "Agent Operator",
+      "description": "Research, practice and writing on how people direct, supervise and verify the work of AI agents.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.agentoperator.io/#organization",
+      "name": "Agent Operator",
+      "url": "https://www.agentoperator.io/",
+      "email": "agentoperatorio@gmail.com",
+      "slogan": "The discipline of building with AI.",
+      "description": "An independent research, media and educational initiative on how people direct, supervise and work with intelligent agents, founded on AI-native engineering.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.agentoperator.io/images/agent-operator-logo.png",
+        "width": 1080,
+        "height": 1080
+      },
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      },
+      "sameAs": [
+        "https://x.com/agentoperatorio",
+        "https://www.linkedin.com/company/agentoperator/",
+        "https://www.instagram.com/agentoperatorio/",
+        "https://www.youtube.com/@agentoperatorio"
+      ],
+      "publishingPrinciples": "https://www.agentoperator.io/editorial-policy"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://facundofranco.com/#facundo-franco",
+      "name": "Facundo Franco",
+      "givenName": "Facundo",
+      "familyName": "Franco",
+      "url": "https://facundofranco.com/",
+      "image": "https://facundofranco.com/images/facundo-franco-800.jpg",
+      "jobTitle": "Founder & CEO",
+      "description": "Founder of Agent Operator, and founder and CEO of ScoutHalo. His background combines software development, commercial operations and visual design.",
+      "worksFor": {
+        "@id": "https://scouthalo.com/#organization"
+      },
+      "homeLocation": {
+        "@type": "Country",
+        "name": "Uruguay"
+      },
+      "knowsAbout": [
+        "Agent Operator",
+        "Multi-agent software development",
+        "AI-assisted software development",
+        "AI search",
+        "Product development"
+      ],
+      "sameAs": [
+        "https://x.com/facundofranco_",
+        "https://www.linkedin.com/in/facundo-franco",
+        "https://www.instagram.com/facundofranco_1",
+        "https://www.youtube.com/@facundofrancon"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://scouthalo.com/#organization",
+      "name": "ScoutHalo",
+      "legalName": "ScoutHalo, Inc.",
+      "description": "The AI-powered discovery platform for real-world places.",
+      "url": "https://www.scouthalo.com/",
+      "foundingDate": "2026-09-09",
+      "founder": {
+        "@id": "https://facundofranco.com/#facundo-franco"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://www.agentoperator.io/journal#journal",
+      "url": "https://www.agentoperator.io/journal",
+      "name": "Agent Operator Journal",
+      "description": "Articles, practical guides and field notes on how people direct, supervise and use AI agents in software, in business and in everyday life.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.agentoperator.io/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://www.agentoperator.io/#website"
+      },
+      "about": [
+        "AI-native engineering",
+        "Agent orchestration",
+        "Agent security and human oversight",
+        "Business and automation",
+        "Personal productivity",
+        "Education and skills",
+        "Emerging autonomous systems"
+      ],
+      "blogPost": []
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.agentoperator.io/journal#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Agent Operator",
+          "item": "https://www.agentoperator.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Journal",
+          "item": "https://www.agentoperator.io/journal"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul class="nav">
+        <li><a href="/research">Research</a></li>
+        <li><a href="/thesis">Thesis</a></li>
+        <li><a href="/methodology">Methodology</a></li>
+        <li><a href="/practice">Practice</a></li>
+        <li><a href="/journal" aria-current="page">Journal</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="journal-hero">
+    <div class="shell">
+      <div>
+        <p class="label">The Journal</p>
+        <h1>The human side of intelligent <em>agents</em>.</h1>
+        <p class="dek">Articles, practical guides and field notes on how people direct, supervise and use AI agents: in software, in business and in everyday life.</p>
+      </div>
+      <div class="art"><img src="/images/journal/armillary.svg" width="1600" height="900" alt="Engraving-style drawing of an armillary sphere: graduated rings around a solid, seven teal marks along the outer ring and a teal sighting rule across it." fetchpriority="high" decoding="async"></div>
+    </div>
+  </header>
+
+  <section class="chapter" aria-labelledby="h-latest">
+    <div class="shell grid">
+      <div class="side"><h2 class="label" id="h-latest">First articles</h2></div>
+      <div class="main">
+        <p class="statement">The first articles are in editorial review. They build on work that is already here.</p>
+        <ul class="links">
+          <li><a href="/thesis"><span>The model is a commodity. The operator is not.</span><span class="label">Thesis</span></a></li>
+          <li><a href="/methodology"><span>From intent to a result you can answer for</span><span class="label">Methodology</span></a></li>
+          <li><a href="/practice"><span>The Agent Operator in practice</span><span class="label">Field record</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="subjects" aria-labelledby="h-subjects">
+    <div class="shell">
+      <h2 class="journal-title" id="h-subjects">Seven subjects, one <em>relationship</em></h2>
+      <ol class="subjects">
+        <li><h3>AI-native engineering</h3><p>Building and running software by directing agents. The ground this initiative stands on.</p><p class="label">No articles yet</p></li>
+        <li><h3>Agent orchestration</h3><p>Dividing work, setting its order and bringing the results of several agents together.</p><p class="label">No articles yet</p></li>
+        <li><h3>Agent security and human oversight</h3><p>What agents may touch, who approves it, and how mistakes and attacks are contained.</p><p class="label">No articles yet</p></li>
+        <li><h3>Business and automation</h3><p>What agents change in cost, in structure and in who does the work.</p><p class="label">No articles yet</p></li>
+        <li><h3>Personal productivity</h3><p>Using agents in daily life without handing over the decisions that are yours.</p><p class="label">No articles yet</p></li>
+        <li><h3>Education and skills</h3><p>What a person has to learn to direct agents well, and how it can be taught.</p><p class="label">No articles yet</p></li>
+        <li><h3>Emerging autonomous systems</h3><p>Systems that act for longer with less supervision, and what is known about them.</p><p class="label">No articles yet</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="chapter" id="direction" aria-labelledby="h-direction">
+    <div class="shell grid">
+      <div class="side"><h2 class="label" id="h-direction">Editorial direction</h2></div>
+      <div class="main">
+        <p class="statement">The Journal asks how people can direct intelligent systems effectively, responsibly and independently.</p>
+        <div class="prose">
+          <p>It is written for founders, developers, business professionals and anyone starting to use agents at home. The tools and industries vary. The subject is the relationship between a person and a system that acts on their behalf.</p>
+          <p>Every article says what it rests on: firsthand experience, independent evidence or argument. Each is approved by its named author before it is published.</p>
+        </div>
+        <dl class="forms">
+          <div><dt>Guide</dt><dd>Something to do, with a way to tell that it is done.</dd></div><div><dt>Perspective</dt><dd>An argument, with the evidence for and against it.</dd></div><div><dt>Field note</dt><dd>Something observed firsthand, dated and limited.</dd></div><div><dt>Research note</dt><dd>What independent sources found, and how far it goes.</dd></div>
+        </dl>
+        <p class="more"><a href="/journal/feed.xml">Follow by RSS</a> <span aria-hidden="true">·</span> <a href="/editorial-policy">Editorial policy</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <div class="identity">
+      <a class="wordmark" href="/" aria-label="Agent Operator, home"><svg class="mark" viewBox="273 226 534 628" aria-hidden="true" focusable="false"><circle cx="540" cy="351.6" r="94.1"/><path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z"/><path class="t" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z"/></svg>Agent Operator</a>
+      <p class="tagline">The discipline of building with AI.</p>
+      <ul class="social" aria-label="Agent Operator on social media">
+        <li><a href="https://www.linkedin.com/company/agentoperator/" target="_blank" rel="me noopener" aria-label="Agent Operator on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 10v10M10.5 20V10M10.5 14.5c0-2.6 1.7-4.3 4.2-4.3S19 11.8 19 14.500V20"/><circle class="dot" cx="5" cy="5.2" r="1.3"/></svg></a></li>
+        <li><a href="https://x.com/agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h4.3L20 20h-4.3ZM19 4l-6.4 7.1M10.9 13L4.8 20"/></svg></a></li>
+        <li><a href="https://www.instagram.com/agentoperatorio/" target="_blank" rel="me noopener" aria-label="Agent Operator on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="16.9" cy="7.1" r="1"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@agentoperatorio" target="_blank" rel="me noopener" aria-label="Agent Operator on YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dot" d="M10 9.2v5.6l4.8-2.8Z"/></svg></a></li>
+      </ul>
+    </div>
+    <nav class="columns" aria-label="Footer">
+      <div>
+        <p class="label">Explore</p>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/thesis">Thesis</a></li>
+          <li><a href="/methodology">Methodology</a></li>
+          <li><a href="/practice">Practice</a></li>
+          <li><a href="/journal" aria-current="page">Journal</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Policies</p>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/editorial-policy">Editorial and Research Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Contact</p>
+        <ul>
+          <li><a href="mailto:agentoperatorio@gmail.com">agentoperatorio@gmail.com</a></li>
+          <li><a href="/about#contact">All contact options</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="small">
+      <p>© 2026 Agent Operator. All rights reserved.</p>
+      <p>An independent initiative operated by Facundo Franco.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

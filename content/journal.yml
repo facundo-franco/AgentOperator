@@ -1,0 +1,41 @@
+# The Journal's settings. Category and author keys are permanent: they appear in article files and in addresses.
+
+categories:
+  ai-native-engineering:
+    name: AI-native engineering
+    about: Building and running software by directing agents. The ground this initiative stands on.
+  agent-orchestration:
+    name: Agent orchestration
+    about: Dividing work, setting its order and bringing the results of several agents together.
+  security-and-oversight:
+    name: Agent security and human oversight
+    about: What agents may touch, who approves it, and how mistakes and attacks are contained.
+  business-and-automation:
+    name: Business and automation
+    about: What agents change in cost, in structure and in who does the work.
+  personal-productivity:
+    name: Personal productivity
+    about: Using agents in daily life without handing over the decisions that are yours.
+  education-and-skills:
+    name: Education and skills
+    about: What a person has to learn to direct agents well, and how it can be taught.
+  emerging-autonomous-systems:
+    name: Emerging autonomous systems
+    about: Systems that act for longer with less supervision, and what is known about them.
+
+# What a reader can expect from each form.
+types:
+  Guide: Something to do, with a way to tell that it is done.
+  Perspective: An argument, with the evidence for and against it.
+  Field note: Something observed firsthand, dated and limited.
+  Research note: What independent sources found, and how far it goes.
+
+# `id` is the person's identifier in structured data. The full record is read from about.html.
+authors:
+  facundo-franco:
+    name: Facundo Franco
+    role: Founder of Agent Operator
+    url: /about#founder
+    image: /images/facundo-franco-portrait-96.webp
+    id: https://facundofranco.com/#facundo-franco
+    x: "@facundofranco_"

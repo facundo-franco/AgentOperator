@@ -1,0 +1,5 @@
+# Unapproved articles stay off this public repository.
+content/drafts/*
+!content/drafts/README.md
+.preview*/
+__pycache__/

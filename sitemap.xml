@@ -30,6 +30,12 @@
     <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/images/operating-method.svg</image:loc></image:image>
   </url>
+  <!-- journal -->
+  <url>
+    <loc>https://www.agentoperator.io/journal</loc>
+    <image:image><image:loc>https://www.agentoperator.io/images/journal/social/journal.png</image:loc></image:image>
+  </url>
+  <!-- /journal -->
   <url>
     <loc>https://www.agentoperator.io/about</loc>
     <lastmod>2026-12-30</lastmod>
