@@ -79,7 +79,13 @@ def render(a, body, where):
     if ':::' in body: fail(f'{where}: a callout is not closed')
     md = markdown.Markdown(extensions=['tables', 'attr_list', 'md_in_html', 'smarty', 'toc', 'sane_lists'], extension_configs={**SMARTY, 'toc': {'toc_depth': '2-2'}})
     out = md.convert(body)
-    out = re.sub(r'<table>', '<div class="table" role="region" aria-label="Table" tabindex="0"><table>', out).replace('</table>', '</table></div>')
+    def named(m):  # on a phone each row is stacked, so every cell repeats the name of its column
+        heads = re.findall(r'<th[^>]*>(.*?)</th>', m[0], re.S); n = iter(range(10**6))
+        def cell(c):
+            h = re.sub(r'<[^>]+>', '', heads[next(n) % len(heads)]).strip(); return f'<td data-name="{h}">' if h else '<td>'
+        return re.sub(r'<td>', cell, m[0])
+    out = re.sub(r'<table>.*?</table>', named, out, flags=re.S)
+    out = re.sub(r'<table>(?=.*?<th[^>]*>(.*?)</th>)', lambda m: f'<div class="table" role="region" aria-label="Table: {re.sub("<[^>]+>", "", m[1])}" tabindex="0"><table>', out, flags=re.S).replace('</table>', '</table></div>')
     out = re.sub(r'<th>', '<th scope="col">', out)
     out = re.sub(r'<td style="[^"]*"', '<td', out)
     if re.search(r'<[^>]+\sstyle=|<script', out): fail(f'{where}: inline styles and scripts are blocked by the security policy')
@@ -193,7 +199,7 @@ def subjects(all_):
     for k, c in CATS.items():
         count = sum(a['category'] == k for a in all_)
         name = f'<a href="/journal/topics/{k}">{c["name"]}</a>' if count else c['name']
-        out.append(f'<li><h3>{name}</h3><p>{c["about"]}</p><p class="label">' + (f'{count} article' + 's'*(count > 1) if count else 'No articles yet') + '</p></li>')
+        out.append(f'<li><h3>{name}</h3><p>{c["about"]}</p>' + (f'<p class="label">{count} article' + 's'*(count > 1) + '</p>' if count else '') + '</li>')
     return '<ol class="subjects">\n        ' + '\n        '.join(out) + '\n      </ol>'
 
 # ---------- pages ----------

@@ -624,6 +624,18 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 .table th { font-family: var(--mono); font-weight: 400; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
 .table td { color: var(--ink-2); }
 .table td:first-child { color: var(--ink); }
+@media (max-width: 40rem) {
+  .table { overflow: visible; }
+  .table table { min-width: 0; }
+  .table table, .table tbody, .table tr, .table td { display: block; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tr { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  .table tr:first-child { border-top: 1px solid var(--ink); }
+  .table td { padding: 0; border: 0; }
+  .table td + td { margin-top: .6rem; }
+  .table td:first-child { font-family: var(--display); font-size: 1.2rem; }
+  .table td + td::before { content: attr(data-name); display: block; font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; color: var(--muted); }
+}
 /* Firsthand, independent and argued passages look different, so they are never mistaken for each other. */
 .aside { margin: 2.5rem 0; padding: 1.4rem 0 1.5rem; max-width: var(--measure); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); color: var(--ink-2); }
 .aside .label { margin-bottom: .75rem; }
