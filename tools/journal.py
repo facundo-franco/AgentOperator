@@ -322,7 +322,7 @@ def article(a, all_):
     </div>
   </section>''' if near else '')
     return page(f'/journal/{a["slug"]}', f'{a.get("seo_title") or a["title_plain"]} | Agent Operator', a['description'], a['title_plain'], card,
-                f'{a["title_plain"]} Agent Operator Journal. {a["alt"]}', main, graph, 'article', extra, a['draft'], BANNER if a['draft'] else '')
+                f'{a["title_plain"]}. Agent Operator Journal, {day(a["published"])}. {a["alt"]}', main, graph, 'article', extra, a['draft'], BANNER if a['draft'] else '')
 
 def index(all_):
     url = f'{SITE}/journal'
@@ -498,7 +498,7 @@ def build(out, drafts=False, redraw=False):
     # sharing images: drawn once, or again with --cards
     social = out/'images'/'journal'/'social'; social.mkdir(parents=True, exist_ok=True)
     jobs = [dict(out=str(social/'journal.png'), title='The human side of intelligent *agents*.', label='The Journal', plate=PLATE, url='agentoperator.io/journal')]
-    jobs += [dict(out=str(social/f'{a["slug"]}.png'), title=a['title'], label=CATS[a['category']]['name'], plate=a['plate'], url='agentoperator.io/journal') for a in all_]
+    jobs += [dict(out=str(social/f'{a["slug"]}.png'), title=a['title'], label=CATS[a['category']]['name'], plate=a['plate'], url='agentoperator.io/journal', date=day(a['published'])) for a in all_]
     cards([x for x in jobs if redraw or not os.path.exists(x['out'])])
     for f in social.glob('*.png'):
         if str(f) not in {x['out'] for x in jobs}: f.unlink()

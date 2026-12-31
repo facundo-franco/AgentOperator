@@ -16,8 +16,10 @@ const html = (j) => `<!DOCTYPE html><meta charset="utf-8"><base href="file://${r
 h1{font:300 66px/1.03 F;letter-spacing:-.032em;font-variation-settings:"opsz" 144;text-wrap:balance}h1 em{color:#0B6574}
 .u{position:absolute;left:66px;bottom:50px;font:19px M;color:#625D54}
 /* The whole instrument is shown: every plate keeps its drawing inside the middle 1300 of 1600. */
-img{position:absolute;width:800px;left:525px;top:90px;-webkit-mask:linear-gradient(90deg,transparent 14%,#000 19%)}
-</style><img src="images/journal/${j.plate}.svg"><div class="w">${mark}Agent Operator</div><div class="t"><p class="l">${esc(j.label)}</p><h1>${esc(j.title).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1></div><p class="u">${esc(j.url)}</p>`;
+.d{position:absolute;right:66px;top:64px;font:17px M;color:#625D54}
+/* Short titles are set larger, to stay readable in a phone's feed. The plate ends 40px from the edge, so a 16:9 crop keeps it whole. */
+img{position:absolute;width:800px;left:508px;top:90px;-webkit-mask:linear-gradient(90deg,transparent 14%,#000 19%)}
+</style><img src="images/journal/${j.plate}.svg"><div class="w">${mark}Agent Operator</div>${j.date ? `<p class="d">${esc(j.date)}</p>` : ''}<div class="t"><p class="l">${esc(j.label)}</p><h1>${esc(j.title).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1></div><p class="u">${esc(j.url)}</p>`;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
@@ -27,7 +29,8 @@ img{position:absolute;width:800px;left:525px;top:90px;-webkit-mask:linear-gradie
     await page.goto('file://' + tmp);
     await page.evaluate(async () => {
       await document.fonts.ready;
-      const h = document.querySelector('h1'), box = document.querySelector('.t'); let s = 66;
+      const h = document.querySelector('h1'), box = document.querySelector('.t'); let s = h.textContent.length <= 40 ? 84 : 66;
+      h.style.fontSize = s + 'px';
       while (s > 40 && box.scrollHeight > box.clientHeight) h.style.fontSize = --s + 'px';
     });
     await page.screenshot({ path: j.out });
