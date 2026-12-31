@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.agentoperator.io/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/og-agent-operator-home-v2.png</image:loc></image:image>
     <image:image><image:loc>https://www.agentoperator.io/images/agent-operator-workflow-1600.webp</image:loc></image:image>
   </url>
@@ -33,16 +33,35 @@
   <!-- journal -->
   <url>
     <loc>https://www.agentoperator.io/journal</loc>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/images/journal/social/journal.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/images/journal/social/how-to-operate-ai-agents-safely.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/journal/how-ai-agents-change-company-economics</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/images/journal/social/how-ai-agents-change-company-economics.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/journal/topics/security-and-oversight</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/journal/topics/business-and-automation</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <!-- /journal -->
   <url>
     <loc>https://www.agentoperator.io/about</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/editorial-policy</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/privacy</loc>

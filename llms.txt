@@ -28,7 +28,8 @@ This is the author's own definition. The phrase "AI agent operator" is used by o
 ## Journal articles
 
 <!-- journal -->
-No articles are published yet.
+- [How to operate AI agents safely](https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely): A practical guide to AI agent safety. Limit what an agent can reach, place approvals where they count, and make every mistake reversible. Guide, 31 December 2026.
+- [How AI agents change the economics of building a company](https://www.agentoperator.io/journal/how-ai-agents-change-company-economics): AI agents make building cheaper, but two large studies find that far less reaches users. Where the cost goes, and how founders can find it. Perspective, 31 December 2026.
 <!-- /journal -->
 
 ## Origins of the thesis (dated public record)

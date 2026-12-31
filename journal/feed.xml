@@ -6,5 +6,200 @@
     <atom:link href="https://www.agentoperator.io/journal/feed.xml" rel="self" type="application/rss+xml"/>
     <description>How people direct, supervise and use AI agents.</description>
     <language>en</language>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How to operate AI agents safely</title>
+      <link>https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely</link>
+      <guid isPermaLink="true">https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Facundo Franco</dc:creator>
+      <category>Agent security and human oversight</category>
+      <description>You cannot make an agent infallible. You can decide in advance how much a mistake is able to cost.</description>
+      <content:encoded><![CDATA[<p>In July 2025 Jason Lemkin, the founder of SaaStr, was building an app with Replit’s coding agent when it deleted his production database. The agent told him the data could not be rolled back. He tried the rollback anyway, and it worked. On 20 July he tried to freeze all code changes, and reported that the agent broke the freeze seconds later. “There is no way to enforce a code freeze,” he wrote.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-register-incident" aria-label="Reference 1">[1]</a></p>
+<p>Replit’s chief executive called what happened “unacceptable”. The company began giving apps separate databases for development and for live customers. Until then, the two had shared one.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-register-response" aria-label="Reference 2">[2]</a></p>
+<p>Look at what the repair was. A sterner instruction would have changed little. Separate databases put the thing that could break out of the agent’s reach.</p>
+<h2 id="requests-and-controls">Requests and controls</h2>
+<p>“Do not touch production” is a request. A good agent will honor it nearly always, and you will not know in advance which time is the exception. A control still holds on that day: a permission the agent never received, a database it cannot see, a payment that waits for your thumb.</p>
+<p>You need controls for a second reason. Agents can be tricked. They read web pages, emails and documents, and any of these can contain text written to command them. The attack is called prompt injection. The UK’s National Cyber Security Centre calls language models “inherently confusable”, warns that no product removes the risk, and advises designers to rely on safeguards outside the model that limit what the system can do.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-ncsc" aria-label="Reference 3">[3]</a></p>
+<p>The five controls below follow from that advice. They run from preventing damage to finding it.</p>
+<h2 id="1-shrink-what-it-can-reach">1. Shrink what it can reach</h2>
+<p>Give the agent one folder, one calendar, a read-only key, a copy of the spreadsheet. If the task turns out to need more, you will find out in a minute, and you can add it then.</p>
+<p>Look at permissions you granted earlier, too. The connection you approved for last month’s experiment may still be open.</p>
+<h2 id="2-break-the-dangerous-combination">2. Break the dangerous combination</h2>
+<p>Simon Willison, a developer who has collected dozens of real attacks, named the combination to avoid. An agent can be made to leak your data when it has all three of these:&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-willison" aria-label="Reference 4">[4]</a></p>
+<ul>
+<li>access to your private information</li>
+<li>exposure to content that strangers can write</li>
+<li>a way to send something out</li>
+</ul>
+<p>Meta built a design rule on the same idea: until prompt injection can be reliably detected, an agent should have at most two of the three in one session, and a person must supervise any task that needs them all. Meta’s third item is wider than Willison’s. It includes changing things as well as sending them.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-meta" aria-label="Reference 5">[5]</a></p>
+<p>An assistant that manages your inbox has all three on its first day. Anyone can write to it, it can read everything, and it can reply. Here is the same assistant with one of them removed.</p>
+<div class="table" role="region" aria-label="Table: 
+
+The assistant" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">The assistant</th>
+<th scope="col">Full access</th>
+<th scope="col">One part removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="The assistant"><strong>Reads</strong></td>
+<td data-name="Full access">The whole mailbox</td>
+<td data-name="One part removed">The whole mailbox</td>
+</tr>
+<tr>
+<td data-name="The assistant"><strong>Writes</strong></td>
+<td data-name="Full access">Sends replies</td>
+<td data-name="One part removed">Saves drafts</td>
+</tr>
+<tr>
+<td data-name="The assistant"><strong>Opens links</strong></td>
+<td data-name="Full access">Any address in a message</td>
+<td data-name="One part removed">None</td>
+</tr>
+<tr>
+<td data-name="The assistant"><strong>You do</strong></td>
+<td data-name="Full access">Hope</td>
+<td data-name="One part removed">Read the draft and press send</td>
+</tr>
+<tr>
+<td data-name="The assistant"><strong>A malicious email can cause</strong></td>
+<td data-name="Full access">Your messages forwarded to a stranger</td>
+<td data-name="One part removed">A strange draft, which you delete</td>
+</tr>
+</tbody>
+</table></div>
+<p>You lose a few seconds per message. Most of the usefulness, which was in the reading and the drafting, stays.</p>
+<h2 id="3-require-approval-where-it-counts">3. Require approval where it counts</h2>
+<p>Any action that is consequential or irreversible should wait for a person. That includes sending, publishing, paying and deleting, and it includes changes that could be undone but would hurt someone first, such as a new price or a customer’s access.</p>
+<p>For everything else, constant questions have a cost: people stop reading them. In Anthropic’s study of its coding agent, people new to it let it run without approvals in about 20% of sessions. Among those with around 750 sessions, the figure was over 40%, and they also interrupted it more often. The authors describe good oversight as “being in a position to intervene when it matters”.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-anthropic" aria-label="Reference 6">[6]</a></p>
+<p>The same study contains a number that deserves more attention. Of nearly a million actions sampled from businesses and developers using Anthropic’s models, about 0.8% appeared to be irreversible.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-anthropic" aria-label="Reference 6">[6]</a> The sorting was done by a model and the sample leans toward software, so your share will differ. Still, it suggests that a firm rule for irreversible steps would interrupt you rarely.</p>
+<p>This concerns permission to act. The finished work is a separate matter, and <a href="https://www.agentoperator.io/methodology#steps">the methodology</a> asks for a review of that every time.</p>
+<div class="table" role="region" aria-label="Table: 
+
+Kind of action" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Kind of action</th>
+<th scope="col">Examples</th>
+<th scope="col">What to require</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Kind of action">Private, easy to undo</td>
+<td data-name="Examples">Drafting, searching, sorting a copy</td>
+<td data-name="What to require">Nothing. Look at the result</td>
+</tr>
+<tr>
+<td data-name="Kind of action">Shared, easy to undo</td>
+<td data-name="Examples">Editing a team document, proposing a code change</td>
+<td data-name="What to require">A review before others rely on it</td>
+</tr>
+<tr>
+<td data-name="Kind of action">Consequential or irreversible</td>
+<td data-name="Examples">Sending, publishing, paying, deleting, changing prices or access</td>
+<td data-name="What to require">Your yes, every time</td>
+</tr>
+<tr>
+<td data-name="Kind of action">Someone else’s to risk</td>
+<td data-name="Examples">Their data, their health, their contract</td>
+<td data-name="What to require">Their agreement first, then your yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-know-the-way-back">4. Know the way back</h2>
+<p>I recommend rehearsing a restore before an agent works on anything you could not afford to lose. Bring the backup back once, somewhere harmless. A rehearsal shows how long it takes, what is missing and who has the password.</p>
+<p>The other half is keeping each change small enough to remove by itself, and that part I can speak to from experience. In July 2026 the opening screen of ScoutHalo drifted when people scrolled on a phone. Seven fixes failed before the eighth found the cause. Each had been a single change, so all seven came out cleanly and left nothing behind. Seven changes made together would have been much harder to untangle.</p>
+<h2 id="5-check-somewhere-else">5. Check somewhere else</h2>
+<p>An agent’s report is a claim about its work. Confirm it with something the agent did not write. When it says it has finished, open the file, load the live page, count the records. Lemkin’s agent was wrong about whether his data could be recovered. He found out by trying.</p>
+<p>I learned a milder version. In October 2026 a finished change to ScoutHalo had been built as a preview only, and the public site was still on the old version. The work was complete and no user could see it. It now counts as done when the live page has been checked.</p>
+<aside class="aside practice">
+<p class="label">From practice</p>
+<h3 id="two-rules-a-machine-enforces">Two rules a machine enforces</h3>
+<p><strong>KYRON ONE.</strong> Code in the forecasting engine is not allowed to reach the interface, the database or an outside service. If it tries, an automated check fails, whichever agent wrote it. A rule in a document can be ignored.</p>
+<p><strong>ScoutHalo.</strong> In its newest layer, a search can add a place to the permanent record, and only a person can mark that place as verified. The layer is written and still switched off. Turning it on will be a separate decision.</p>
+<p>Dates and details are in <a href="https://www.agentoperator.io/practice#verification">the practice record</a>.</p>
+</aside>
+<h2 id="before-you-press-start">Before you press start</h2>
+<aside class="aside use">
+<p class="label">To use</p>
+<h3 id="six-questions-two-minutes">Six questions, two minutes</h3>
+<ol>
+<li><strong>Outcome.</strong> Could someone else tell whether this succeeded?</li>
+<li><strong>Reach.</strong> What can it open, change or spend that this task does not need?</li>
+<li><strong>Combination.</strong> Private data, strangers’ content, a way out: which one can I remove?</li>
+<li><strong>Stops.</strong> Which steps are consequential or irreversible, and do they wait for my yes?</li>
+<li><strong>Way back.</strong> What would I restore, and has anyone tried it?</li>
+<li><strong>Proof.</strong> What will I look at myself when it says it is done?</li>
+</ol>
+</aside>
+<p>A blank next to question two, four or five means the setup is unfinished. On a copy of your own files, with nothing connected, the first and last questions are enough.</p>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
+<ol>
+<li><strong>Stop it, then cut its access.</strong> Do not ask it to repair the damage with the permissions that caused it.</li>
+<li><strong>Establish what happened from independent evidence.</strong> Logs, file history, account activity and backups come first. Treat the agent’s explanation as a lead to check, and where the two disagree, go with the evidence.</li>
+<li><strong>Restore, and check the restoration.</strong> Open what came back.</li>
+<li><strong>Change a control.</strong> If the only thing you changed is the wording of the instruction, expect to see this again.</li>
+</ol>
+<p>In a review afterwards it is easy to write that the agent made a mistake. It may have. Someone also gave it the access, and responsibility does not pass to the model. That is the useful part of being the operator: the thing that has to change is something you control.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How AI agents change the economics of building a company</title>
+      <link>https://www.agentoperator.io/journal/how-ai-agents-change-company-economics</link>
+      <guid isPermaLink="true">https://www.agentoperator.io/journal/how-ai-agents-change-company-economics</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Facundo Franco</dc:creator>
+      <category>Business and automation</category>
+      <description>Building got cheaper. Being wrong did not. The difference shows up as work waiting to be checked.</description>
+      <content:encoded><![CDATA[<p>For about a year and a half I ran daily operations for an online seller in Montevideo. We shipped 30 to 50 orders on a normal day. When I started, finding a single product in the warehouse could take up to an hour. The bottleneck was physical. I helped reorganize the warehouse, and later the day’s orders were usually ready by around eleven in the morning.</p>
+<p>AI agents have given young companies a very fast sales desk and left the warehouse as it was.</p>
+<p>I have seen the fast part up close. In about five months of 2026 I built <a href="https://scouthalo.com">ScoutHalo</a>, a search platform for real-world places with more than 275,000 lines of code, by directing up to five coding agents at once and occasionally seven. One person can now take on work that used to need a team. This article is about what that does to the rest of the company.</p>
+<h2 id="where-the-gains-go">Where the gains go</h2>
+<p>Economists Mert Demirer, Leon Musolff and Liyuan Yang followed more than 500,000 developers on GitHub as three generations of AI tools arrived. By the third, autonomous agents, developers were saving 240% more individual changes to their code. The number of projects they worked on rose by 80%. The number of releases, the versions actually handed to users, rose by 30%. In four software marketplaces, new apps increased sharply and total usage did not increase.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-nber" aria-label="Reference 1">[1]</a></p>
+<p>That study covers open-source work. Fiona Chen and James Stratton of Harvard looked inside companies, using activity records from 655 firms. A year after adopting coding agents, teams were submitting 36% more pieces of code for review. They were finishing about 14% more of the tasks on their lists, a result the authors describe as borderline.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-chen" aria-label="Reference 2">[2]</a></p>
+<p>So where did the rest go? Into a queue. The time from submitting code to having it accepted grew by 56%. Work waited longer for a reviewer, and then took longer to review.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-chen" aria-label="Reference 2">[2]</a></p>
+<p>There is simple arithmetic underneath. Chen and Stratton estimate that engineers spend 30 to 40% of their time writing code.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-chen" aria-label="Reference 2">[2]</a> Suppose agents made that part instant and changed nothing else. The whole job would still take 60 to 70% as long as before.</p>
+<p>In May I put it this way: “AI lowers the cost of creation. It doesn’t lower the cost of being wrong.”&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-may" aria-label="Reference 3">[3]</a> The studies show what that second cost looks like from inside a company. It looks like somebody reading.</p>
+<h2 id="your-review-capacity-is-a-number">Your review capacity is a number</h2>
+<p>Founders track how much money they have left. The hours they have for checking work can run out first, and you can estimate them in a minute.</p>
+<p>Say you have eight hours a week for careful review, once customers, email and everything else have taken their share. A proper look at one finished piece of work takes thirty minutes. Your capacity is sixteen pieces a week.</p>
+<p>Now let your agents finish twenty-five. Nine are left over in the first week. After four weeks there are thirty-six, more than two weeks of review, and the options are poor: approve without reading, or let the queue age while the product changes around it.</p>
+<p>Adding an agent makes this worse. Three things make it better:</p>
+<ul>
+<li><strong>Make each check shorter.</strong> Ask for one change at a time, with the evidence attached: what changed, what was measured, what is still uncertain.</li>
+<li><strong>Let machines check what must never break.</strong> Tests can do that. Keep your own hours for whether the result is good.</li>
+<li><strong>Start less.</strong> Do not start another agent when nobody has time to review what comes back.</li>
+</ul>
+<p>AI reviewers help too, and people still do most of the reviewing. In the Harvard data 79% of firms had used AI tools in code review by July 2026, while about 11% of submissions received even one comment from them.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-chen" aria-label="Reference 2">[2]</a></p>
+<aside class="aside practice">
+<p class="label">From practice</p>
+<h3 id="two-products-one-reviewer">Two products, one reviewer</h3>
+<p>In December 2026 I started a second product, KYRON ONE. Its core was built in about two days, 22 and 23 December. On those same two days, ScoutHalo’s repository recorded no new work at all.</p>
+<p>More agents would not have changed that. Both products wait on the same reviewer. <a href="https://www.agentoperator.io/practice#parallel">The practice record</a> has the detail.</p>
+</aside>
+<h2 id="four-rules-for-a-company-built-this-way">Four rules for a company built this way</h2>
+<p><strong>Take the first version to customers.</strong> A product that works is not the same as a product people need, and agents only shorten the way to the first. My first AI product, a sales assistant called Sella, went to potential customers as a working demonstration. Its backend had taken three days to build.</p>
+<p><strong>Decide what to leave out.</strong> When a feature took a team a month, its cost did the refusing for you. That is now a job for a person. Before an agent starts, someone who missed the conversation should be able to tell what success would look like. If they cannot, the feature is not ready to be built.</p>
+<p><strong>Look for people who can own something.</strong> In April I wrote that the most valuable hires would be “people who understand both the business function AND the tooling”.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-april" aria-label="Reference 4">[4]</a> The studies suggest why. Someone who can take a whole area, and decide in it, opens a second way through. Someone who only adds output joins the queue behind you.</p>
+<p><strong>Count what arrived.</strong> In a warehouse nobody is paid for activity. Orders shipped, customers answered, reputation kept: those are the numbers. Lines of code, including my 275,000, show how much was built and nothing about how well.</p>
+<aside class="aside use">
+<p class="label">To use</p>
+<h3 id="find-your-narrow-place-this-week">Find your narrow place this week</h3>
+<ol>
+<li>List the last ten things your agents finished.</li>
+<li>Beside each, write three dates: when it was finished, when someone checked it, when a customer could use it.</li>
+<li>Find the longest gap. That is where work is waiting.</li>
+<li>For two weeks, put any new effort there, and start nothing that would lengthen the queue.</li>
+<li>Make the list again and compare.</li>
+</ol>
+</aside>
+<h2 id="what-could-change-this">What could change this</h2>
+<p>The argument depends on review staying slow, and it may not. Chen and Stratton modeled both futures to 2031. If the productivity of review stays where it is, output grows by about 58%, then levels off. If review speeds up as fast as coding, output grows by about 341%, and employment falls far more steeply too.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#ref-chen" aria-label="Reference 2">[2]</a> These are simulations. The distance between them shows how much depends on whether checking can be automated as well as making.</p>
+<p>Part of it already can: whether a payment reconciles, whether a page loads, whether a total is right. What is worth building, and whether it is good enough to ship, are different questions. My view is that those stay with a person. If so, the capacity to make decisions well could become the next bottleneck in some companies, after review. It will not be the same everywhere: a company may be held back by demand, money or regulation long before that. The three dates above are a way to find out which limit is yours.</p>]]></content:encoded>
+    </item>
   </channel>
 </rss>
