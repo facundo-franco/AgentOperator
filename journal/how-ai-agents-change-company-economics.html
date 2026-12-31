@@ -124,7 +124,7 @@
       ]
     },
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.agentoperator.io/journal/how-ai-agents-change-company-economics#article",
       "headline": "How AI agents change the economics of building a company",
       "description": "AI agents make building cheaper, but two large studies find that far less reaches users. Where the cost goes, and how founders can find it.",
@@ -134,7 +134,7 @@
       "dateModified": "2026-12-31",
       "inLanguage": "en",
       "articleSection": "Business and automation",
-      "wordCount": 1157,
+      "wordCount": 1163,
       "timeRequired": "PT5M",
       "image": [
         "https://www.agentoperator.io/images/journal/social/how-ai-agents-change-company-economics.png"
@@ -150,10 +150,26 @@
       },
       "isAccessibleForFree": true,
       "citation": [
-        "Demirer, Mert, Leon Musolff and Liyuan Yang. “Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools.” NBER Working Paper 35275, version of September 2026. The percentages are cumulative across the three generations of tools.",
-        "Chen, Fiona, and James Stratton. “Artificial Intelligence in the Firm: Bottlenecks in Software Production.” Working paper, Harvard University, version of 16 December 2026. Data from the analytics company Jellyfish. The effects of agents are additional to those of earlier AI assistants.",
-        "Franco, Facundo. Post on LinkedIn, 28 May 2026. Dated and linked in the thesis.",
-        "Franco, Facundo. Post on X, 21 April 2026. Dated and linked in the thesis."
+        {
+          "@type": "CreativeWork",
+          "name": "Demirer, Mert, Leon Musolff and Liyuan Yang. “Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools.” NBER Working Paper 35275, version of September 2026. The percentages are cumulative across the three generations of tools.",
+          "url": "https://www.nber.org/papers/w35275"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Chen, Fiona, and James Stratton. “Artificial Intelligence in the Firm: Bottlenecks in Software Production.” Working paper, Harvard University, version of 16 December 2026. Data from the analytics company Jellyfish. The effects of agents are additional to those of earlier AI assistants.",
+          "url": "https://fion.ac/jellyfish.pdf"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Franco, Facundo. Post on LinkedIn, 28 May 2026. Dated and linked in the thesis.",
+          "url": "https://www.agentoperator.io/thesis#origin-2026-05-28-judgment"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Franco, Facundo. Post on X, 21 April 2026. Dated and linked in the thesis.",
+          "url": "https://www.agentoperator.io/thesis#origin-2026-04-21"
+        }
       ]
     },
     {
@@ -175,6 +191,12 @@
         {
           "@type": "ListItem",
           "position": 3,
+          "name": "Business and automation",
+          "item": "https://www.agentoperator.io/journal/topics/business-and-automation"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
           "name": "How AI agents change the economics of building a company",
           "item": "https://www.agentoperator.io/journal/how-ai-agents-change-company-economics"
         }
@@ -208,6 +230,7 @@
   <article class="journal-article">
     <header class="hero lead">
       <div class="shell">
+        <div class="words">
         <p class="label"><a href="/journal">Journal</a> <span aria-hidden="true">/</span> <a href="/journal/topics/business-and-automation">Business and automation</a></p>
         <h1>How AI agents change the <em>economics</em> of building a company</h1>
         <p class="dek">Building got cheaper. Being wrong did not. The difference shows up as work waiting to be checked.</p>
@@ -216,6 +239,7 @@
           <span class="label">Perspective</span>
           <span class="label"><time datetime="2026-12-31">31 December 2026</time></span>
           <span class="label">5 min read</span>
+        </div>
         </div>
         <figure class="opening"><img src="/images/journal/hourglass.svg" width="1600" height="900" alt="Engraving-style drawing of an hourglass. A crowd of small solids fills the upper bulb. A graduated teal collar rings the narrow neck, and only two finished solids have reached the bottom." fetchpriority="high" decoding="async"><figcaption>Above, work waits in quantity. The neck of the glass is as narrow as it was, and only what has passed through it counts.</figcaption></figure>
         <div class="brief">
@@ -227,19 +251,21 @@
 
     <div class="shell grid reading">
       <nav class="side contents" aria-labelledby="h-contents">
-        <p class="label" id="h-contents">Contents</p>
-        <ol>
+        <details>
+          <summary class="label" id="h-contents">Contents</summary>
+          <ol>
           <li><a href="#where-the-gains-go">Where the gains go</a></li>
           <li><a href="#your-review-capacity-is-a-number">Your review capacity is a number</a></li>
           <li><a href="#four-rules-for-a-company-built-this-way">Four rules for a company built this way</a></li>
           <li><a href="#what-could-change-this">What could change this</a></li>
-        </ol>
+          </ol>
+        </details>
       </nav>
       <div class="main">
         <div class="body">
 <p>For about a year and a half I ran daily operations for an online seller in Montevideo. We shipped 30 to 50 orders on a normal day. When I started, finding a single product in the warehouse could take up to an hour. The bottleneck was physical. I helped reorganize the warehouse, and later the day’s orders were usually ready by around eleven in the morning.</p>
 <p>AI agents have given young companies a very fast sales desk and left the warehouse as it was.</p>
-<p>I have seen the fast part up close. In about five months of 2026 I built <a href="https://scouthalo.com">ScoutHalo</a>, a search platform for real-world places with more than 275,000 lines of code, by directing up to five coding agents at once and occasionally seven. One person can now take on work that used to need a team. This article is about what that does to the rest of the company.</p>
+<p>I have seen the fast part up close. In about five months of 2026 I built <a href="https://www.scouthalo.com/">ScoutHalo</a>, the AI-powered discovery platform for real-world places. It has more than 275,000 lines of code, and I built it by directing up to five coding agents at once and occasionally seven. One person can now take on work that used to need a team. This article is about what that does to the rest of the company.</p>
 <h2 id="where-the-gains-go">Where the gains go</h2>
 <p>Economists Mert Demirer, Leon Musolff and Liyuan Yang followed more than 500,000 developers on GitHub as three generations of AI tools arrived. By the third, autonomous agents, developers were saving 240% more individual changes to their code. The number of projects they worked on rose by 80%. The number of releases, the versions actually handed to users, rose by 30%. In four software marketplaces, new apps increased sharply and total usage did not increase.&#8288;<a class="ref" href="#ref-nber" aria-label="Reference 1">[1]</a></p>
 <p>That study covers open-source work. Fiona Chen and James Stratton of Harvard looked inside companies, using activity records from 655 firms. A year after adopting coding agents, teams were submitting 36% more pieces of code for review. They were finishing about 14% more of the tasks on their lists, a result the authors describe as borderline.&#8288;<a class="ref" href="#ref-chen" aria-label="Reference 2">[2]</a></p>
@@ -290,7 +316,7 @@
           <div><dt>Independent</dt><dd>Two working papers from 2026, one on open-source developers and one on software teams inside companies.</dd></div>
           <div><dt>Argument</dt><dd>The capacity calculation, and what a founder should do about it.</dd></div>
           </dl>
-          <p>The <a href="/editorial-policy">editorial policy</a> explains these three kinds of statement. The author is founder and CEO of ScoutHalo, Inc., which is used as an example.</p>
+          <p>The author is founder and CEO of ScoutHalo, Inc., which is used as an example. <a href="/editorial-policy">Editorial policy</a></p>
         </section>
         <section class="sources" id="sources" aria-labelledby="h-sources">
           <h2 id="h-sources">Sources</h2>
@@ -313,7 +339,7 @@
       <li><article class="entry">
         <a class="thumb" href="/journal/how-to-operate-ai-agents-safely" tabindex="-1" aria-hidden="true"><img src="/images/journal/bell-jar.svg" width="1600" height="900" alt="" loading="lazy" decoding="async"></a>
         <div>
-          <p class="label">Agent security and human oversight</p>
+          <p class="label"><a href="/journal/topics/security-and-oversight">Agent security and human oversight</a></p>
           <h3><a href="/journal/how-to-operate-ai-agents-safely">How to operate AI agents <em>safely</em></a></h3>
           <p class="dek">You cannot make an agent infallible. You can decide in advance how much a mistake is able to cost.</p>
           <p class="meta">Guide · <time datetime="2026-12-31">31 December 2026</time> · 6 min read</p>

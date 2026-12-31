@@ -65,7 +65,7 @@ Needs Python 3 with `pip install markdown pyyaml`, and Node with Playwright for 
 1. **Write.** `python3 tools/journal.py new my-article` starts a draft in `content/drafts/`. The file name becomes the address: `/journal/my-article`. Git ignores drafts, because this repository is public.
 2. **Preview.** `python3 tools/journal.py preview` serves the whole site with drafts at `http://localhost:8000/journal`.
 3. **Approve.** `python3 tools/journal.py approve my-article --by "Facundo Franco" --date 2027-01-05`. Only the named author approves, and an agent runs this only when the author has said so for that article.
-4. **Build.** `python3 tools/journal.py` writes the article, its subject page, the index, the feed, the sharing image, and the lists in `sitemap.xml`, `llms.txt` and `index.html`. Commit the result.
+4. **Build.** `python3 tools/journal.py` writes the article, its subject page, the index, the feed, the archive (once there are ten articles), the sharing image, and the lists in `sitemap.xml`, `llms.txt` and `index.html`. Commit the result.
 
 The build stops if an approval, a source or a linked page is missing. An article dated in the future is left out until the site is built on or after that day. To correct a published article, edit its file, add an entry under `revisions` (`date` and `note`) and build again.
 

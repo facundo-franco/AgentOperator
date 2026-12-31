@@ -1,4 +1,4 @@
-"""Builds the Journal: articles, subject pages, the index, the feed, and the lists that point to them.
+"""Builds the Journal: articles, subject pages, the index, the archive, the feed, and the lists that point to them.
 
     pip install markdown pyyaml
 
@@ -21,11 +21,12 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT, DRAFTS = ROOT/'content'/'journal', ROOT/'content'/'drafts'
 SITE = 'https://www.agentoperator.io'
 PLATE = 'armillary'          # the Journal's own drawing
-LEAD, ROWS = 1, 8            # on the index: one lead, then rows; everything older becomes a compact list
+ROWS = 8                     # illustrated rows on a page; older articles become a compact list, and the index links to the archive
 conf = yaml.safe_load((ROOT/'content'/'journal.yml').read_text('utf-8'))
 CATS, TYPES, AUTHORS = conf['categories'], conf['types'], conf['authors']
 esc = lambda s: html.escape(str(s), quote=True)
 def fail(msg): sys.exit('journal: ' + msg)
+NUM = 'No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split()
 def day(d): return f'{d.day} {d:%B %Y}'
 def inline(s): return re.sub(r'^<p>|</p>$', '', markdown.markdown(str(s), extensions=['smarty'], extension_configs=SMARTY))
 def plain(s): return re.sub(r'\*', '', str(s))
@@ -44,7 +45,7 @@ def read(file, draft):
         if not a.get(k): fail(f'{where}: "{k}" is missing')
     for k, known in (('category', CATS), ('type', TYPES), ('author', AUTHORS)):
         if a[k] not in known: fail(f'{where}: unknown {k} "{a[k]}"')
-    if not re.fullmatch(r'[a-z0-9-]+', a['slug']) or a['slug'] == 'topics': fail(f'{where}: the file name becomes the address; use lower-case words and hyphens')
+    if not re.fullmatch(r'[a-z0-9-]+', a['slug']) or a['slug'] in ('topics', 'archive'): fail(f'{where}: the file name becomes the address; use lower-case words and hyphens')
     if not 70 <= len(a['description']) <= 165: fail(f'{where}: description has {len(a["description"])} characters; search results show about 70 to 165')
     if not (ROOT/'images'/'journal'/f'{a["plate"]}.svg').exists(): fail(f'{where}: no plate "{a["plate"]}"; draw it in tools/journal-plates.py')
     if not draft and not (a.get('approved_by') and isinstance(a.get('approved_on'), dt.date)): fail(f'{where}: no recorded approval. Use: python3 tools/journal.py approve SLUG --by NAME')
@@ -104,9 +105,10 @@ def load(drafts=False):
     return sorted(found, key=lambda a: (a['published'], -(a.get('order') or 99)), reverse=True)
 
 def related(a, all_, k=3):
+    """The author's choices first, then the same subject, then articles that point here, then the newest."""
     chosen = [b for r in a.get('related') or [] for b in all_ if b['slug'] == r]
     rest = [b for b in all_ if b is not a and b not in chosen]
-    return (chosen + sorted(rest, key=lambda b: b['category'] != a['category']))[:k]
+    return (chosen + sorted(rest, key=lambda b: (b['category'] != a['category'], a['slug'] not in (b.get('related') or []))))[:k]
 
 # ---------- parts of a page ----------
 about = (ROOT/'about.html').read_text('utf-8')
@@ -182,18 +184,39 @@ def plate(name, lazy=True, alt=''):
 def topic(a, link):
     n = CATS[a['category']]['name']
     return f'<a href="/journal/topics/{a["category"]}">{n}</a>' if link else n
+def in_text(n): return n if n[:2].isupper() else n[0].lower()+n[1:]
 def when(a): return f'<time datetime="{a["published"]}">{day(a["published"])}</time>'
 def row(a, h='h3'):
     return f'''<li><article class="entry">
         <a class="thumb" href="/journal/{a['slug']}" tabindex="-1" aria-hidden="true">{plate(a['plate'])}</a>
         <div>
-          <p class="label">{topic(a, False)}</p>
+          <p class="label">{topic(a, True)}</p>
           <{h}><a href="/journal/{a['slug']}">{inline(a['title'])}</a></{h}>
           <p class="dek">{inline(a['dek'])}</p>
           <p class="meta">{a['type']} · {when(a)} · {a['minutes']} min read</p>
         </div>
       </article></li>'''
 def rows(list_, h='h3'): return '<ul class="entries">\n      ' + '\n      '.join(row(a, h) for a in list_) + '\n    </ul>'
+def features(list_):
+    """The newest articles on the homepage, side by side."""
+    return '<ul class="features">\n      ' + '\n      '.join(f'''<li><article>
+        <a class="thumb" href="/journal/{a['slug']}" tabindex="-1" aria-hidden="true">{plate(a['plate'])}</a>
+        <p class="label">{topic(a, True)}</p>
+        <h3><a href="/journal/{a['slug']}">{inline(a['title'])}</a></h3>
+        <p class="dek">{inline(a['dek'])}</p>
+        <p class="meta">{a['type']} · {when(a)} · {a['minutes']} min read</p>
+      </article></li>''' for a in list_) + '\n    </ul>'
+def compact(list_):
+    """Titles only, under the year: hundreds of these stay quick to load and to scan."""
+    out = []
+    for y in sorted({a['published'].year for a in list_}, reverse=True):
+        out.append(f'<h2 class="label older">{y}</h2>\n      <ul class="links index">\n' + '\n'.join(f'        <li><a href="/journal/{a["slug"]}"><span>{inline(a["title"])}</span><span class="label">{a["type"]} · {a["published"].day} {a["published"]:%b}</span></a></li>' for a in list_ if a['published'].year == y) + '\n      </ul>')
+    return '\n      '.join(out)
+def subject_bar(all_, here=None):
+    """Subjects that have something to read, one tap away on every list page."""
+    n = {k: sum(a['category'] == k for a in all_) for k in CATS}
+    link = lambda url, name, count, on: f'<li><a href="{url}"{" aria-current=" + chr(34) + "page" + chr(34) if on else ""}>{name} <span aria-label="{count} article{"s"*(count != 1)}">{count}</span></a></li>'
+    return ('<nav class="subject-bar" aria-label="Journal subjects">\n    <ul class="shell">\n      ' + '\n      '.join([link('/journal', 'All', len(all_), here is None)] + [link(f'/journal/topics/{k}', c['name'], n[k], here == k) for k, c in CATS.items() if n[k]]) + '\n    </ul>\n  </nav>') if all_ else ''
 def subjects(all_):
     out = []
     for k, c in CATS.items():
@@ -205,16 +228,21 @@ def subjects(all_):
 # ---------- pages ----------
 BANNER = '<p class="draft-note" role="note">Draft for editorial review. Not published, and not approved by its named author.</p>'
 
+def work(ref):
+    """A source for structured data: its full reference, and its address when it has one."""
+    link = re.search(r'href="([^"]+)"', ref); u = link and html.unescape(link[1])
+    return {'@type': 'CreativeWork', 'name': re.sub(r'<[^>]+>', '', html.unescape(ref)), **({'url': SITE+u if u.startswith('/') else u} if u else {})}
+
 def article(a, all_):
     url, who = f'{SITE}/journal/{a["slug"]}', AUTHORS[a['author']]; card = f'/images/journal/social/{a["slug"]}.png'
     person = {k: v for k, v in GRAPH.get(who['id'], {'@type': 'Person', '@id': who['id'], 'name': who['name'], 'url': SITE+who['url']}).items()}
     graph = [person, {
-        '@type': 'Article', '@id': f'{url}#article', 'headline': a['title_plain'], 'description': a['description'], 'url': url, 'mainEntityOfPage': url,
+        '@type': 'BlogPosting', '@id': f'{url}#article', 'headline': a['title_plain'], 'description': a['description'], 'url': url, 'mainEntityOfPage': url,
         'datePublished': str(a['published']), 'dateModified': str(a['modified']), 'inLanguage': 'en', 'articleSection': CATS[a['category']]['name'],
         'wordCount': a['words'], 'timeRequired': f'PT{a["minutes"]}M', 'image': [f'{SITE}{card}'], 'author': {'@id': who['id']}, 'publisher': {'@id': ORG},
         'isPartOf': {'@id': f'{SITE}/journal#journal'}, 'isAccessibleForFree': True,
-        'citation': [re.sub(r'<[^>]+>', '', html.unescape(t)) for _, t in a['refs']]},
-        crumbs(url, (a['title_plain'], url))]
+        'citation': [work(t) for _, t in a['refs']]},
+        crumbs(url, (CATS[a['category']]['name'], f'{SITE}/journal/topics/{a["category"]}'), (a['title_plain'], url))]
     extra = (f'<meta property="article:published_time" content="{a["published"]}">\n<meta property="article:modified_time" content="{a["modified"]}">\n'
              f'<meta property="article:author" content="{SITE}{who["url"]}">\n<meta property="article:section" content="{CATS[a["category"]]["name"]}">\n'
              f'<meta name="author" content="{who["name"]}">\n' + (f'<meta name="twitter:creator" content="{who["x"]}">\n' if who.get('x') else ''))
@@ -224,9 +252,11 @@ def article(a, all_):
     revs = ''.join(f' {day(r["date"])}: {inline(r["note"])}' for r in a.get('revisions') or [])
     record = (f'Draft of {day(dt.date.today())}, awaiting editorial approval.' if a['draft'] else f'First published {day(a["published"])}.') + revs
     near = related(a, all_)
+    same = f'<a href="/journal/topics/{a["category"]}">More on {in_text(CATS[a["category"]]["name"])}</a> <span aria-hidden="true">·</span> ' if sum(b['category'] == a['category'] for b in all_) > 1 else ''
     main = f'''  <article class="journal-article">
     <header class="hero lead">
       <div class="shell">
+        <div class="words">
         <p class="label"><a href="/journal">Journal</a> <span aria-hidden="true">/</span> {topic(a, True)}</p>
         <h1>{inline(a['title'])}</h1>
         <p class="dek">{inline(a['dek'])}</p>
@@ -235,6 +265,7 @@ def article(a, all_):
           <span class="label">{a['type']}</span>
           <span class="label">{when(a)}</span>
           <span class="label">{a['minutes']} min read</span>
+        </div>
         </div>
         <figure class="opening">{plate(a['plate'], False, a['alt'])}{f"<figcaption>{inline(a['caption'])}</figcaption>" if a.get('caption') else ''}</figure>
         <div class="brief">
@@ -246,10 +277,12 @@ def article(a, all_):
 
     <div class="shell grid reading">
       <nav class="side contents" aria-labelledby="h-contents">
-        <p class="label" id="h-contents">Contents</p>
-        <ol>
+        <details>
+          <summary class="label" id="h-contents">Contents</summary>
+          <ol>
           {toc}
-        </ol>
+          </ol>
+        </details>
       </nav>
       <div class="main">
         <div class="body">
@@ -260,7 +293,7 @@ def article(a, all_):
           <dl>
           {basis}
           </dl>
-          <p>The <a href="/editorial-policy">editorial policy</a> explains these three kinds of statement.{f" {inline(a['disclosure'])}" if a.get('disclosure') else ''}</p>
+          <p>{f"{inline(a['disclosure'])} " if a.get('disclosure') else ''}<a href="/editorial-policy">Editorial policy</a></p>
         </section>
         <section class="sources" id="sources" aria-labelledby="h-sources">
           <h2 id="h-sources">Sources</h2>
@@ -277,7 +310,7 @@ def article(a, all_):
     <div class="shell">
       <h2 class="label" id="h-related">Read next</h2>
       {rows(near)}
-      <p class="more"><a href="/journal">All of the Journal</a></p>
+      <p class="more">{same}<a href="/journal">All of the Journal</a></p>
     </div>
   </section>''' if near else '')
     return page(f'/journal/{a["slug"]}', f'{a.get("seo_title") or a["title_plain"]} | Agent Operator', a['description'], a['title_plain'], card,
@@ -288,25 +321,25 @@ def index(all_):
     desc = 'Articles, practical guides and field notes on how people direct, supervise and use AI agents in software, in business and in everyday life.'
     graph = [{'@type': 'Blog', '@id': f'{url}#journal', 'url': url, 'name': 'Agent Operator Journal', 'description': desc, 'inLanguage': 'en',
               'publisher': {'@id': ORG}, 'isPartOf': {'@id': WEB}, 'about': [c['name'] for c in CATS.values()],
-              'blogPost': [{'@type': 'BlogPosting', '@id': f'{url}/{a["slug"]}#article', 'headline': a['title_plain'], 'url': f'{url}/{a["slug"]}', 'datePublished': str(a['published'])} for a in all_[:20]]}, crumbs(url)]
+              'blogPost': [{'@type': 'BlogPosting', 'author': {'@id': AUTHORS[a['author']]['id']}, '@id': f'{url}/{a["slug"]}#article', 'headline': a['title_plain'], 'url': f'{url}/{a["slug"]}', 'datePublished': str(a['published'])} for a in all_[:20]]}, crumbs(url)]
     if all_:
-        a, rest, older = all_[0], all_[LEAD:LEAD+ROWS], all_[LEAD+ROWS:]
-        body = f'''  <section class="chapter" aria-labelledby="h-latest">
+        a, rest, older = all_[0], all_[1:1+ROWS], all_[1+ROWS:]
+        body = f'''  <section class="chapter listing" aria-labelledby="h-latest">
     <div class="shell">
-      <article class="publication latest">
-        <h2 class="label" id="h-latest">Latest: {topic(a, False)}</h2>
-        <a class="cover" href="/journal/{a['slug']}" tabindex="-1" aria-hidden="true">{plate(a['plate'], False)}</a>
-        <div class="record">
+      <h2 class="label" id="h-latest">Latest</h2>
+      <article class="latest">
+        <a class="thumb" href="/journal/{a['slug']}" tabindex="-1" aria-hidden="true">{plate(a['plate'], False)}</a>
+        <div>
+          <p class="label">{topic(a, True)}</p>
           <h3><a href="/journal/{a['slug']}">{inline(a['title'])}</a></h3>
-          <div>
-            <p class="about">{inline(a['dek'])}</p>
-            <p class="meta">{a['type']} · {when(a)} · {a['minutes']} min read</p>
-            <p class="more"><a class="button" href="/journal/{a['slug']}">Read the article</a></p>
-          </div>
+          <p class="dek">{inline(a['dek'])}</p>
+          <p class="meta">{a['type']} · {when(a)} · {a['minutes']} min read</p>
         </div>
       </article>
       {rows(rest) if rest else ''}
-''' + ((f'      <h2 class="label older">Earlier</h2>\n      <ul class="links index">\n' + '\n'.join(f'        <li><a href="/journal/{b["slug"]}"><span>{inline(b["title"])}</span><span class="label">{day(b["published"])}</span></a></li>' for b in older) + '\n      </ul>\n') if older else '') + '    </div>\n  </section>'
+      {f'<p class="more"><a class="button" href="/journal/archive">All {len(all_)} articles</a></p>' if older else ''}
+    </div>
+  </section>'''
     else:
         body = '''  <section class="chapter" aria-labelledby="h-latest">
     <div class="shell grid">
@@ -332,11 +365,13 @@ def index(all_):
     </div>
   </header>
 
+  {subject_bar(all_)}
+
 {body}
 
   <section class="chapter" id="subjects" aria-labelledby="h-subjects">
     <div class="shell">
-      <h2 class="journal-title" id="h-subjects">Seven subjects, one <em>relationship</em></h2>
+      <h2 class="journal-title" id="h-subjects">{NUM[len(CATS)]} subjects, one <em>relationship</em></h2>
       {subjects(all_)}
     </div>
   </section>
@@ -345,42 +380,59 @@ def index(all_):
     <div class="shell grid">
       <div class="side"><h2 class="label" id="h-direction">Editorial direction</h2></div>
       <div class="main">
-        <p class="statement">The Journal asks how people can direct intelligent systems effectively, responsibly and independently.</p>
         <div class="prose">
-          <p>It is written for founders, developers, business professionals and anyone starting to use agents at home. The tools and industries vary. The subject is the relationship between a person and a system that acts on their behalf.</p>
-          <p>Every article says what it rests on: firsthand experience, independent evidence or argument. Each is approved by its named author before it is published.</p>
+          <p>The Journal is for founders, developers, business professionals and anyone starting to use agents at home. Every article says whether it rests on firsthand experience, independent evidence or argument, and its named author approves it before it is published.</p>
         </div>
-        <dl class="forms">
-          {''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in TYPES.items())}
-        </dl>
-        <p class="more"><a href="/journal/feed.xml">Follow by RSS</a> <span aria-hidden="true">·</span> <a href="/editorial-policy">Editorial policy</a></p>
+        <p class="more"><a href="/editorial-policy">Editorial policy</a> <span aria-hidden="true">·</span> <a href="/journal/feed.xml">Follow by RSS</a></p>
       </div>
     </div>
   </section>'''
     return page('/journal', 'Journal: Directing and Supervising AI Agents | Agent Operator', desc, 'The human side of intelligent agents.', '/images/journal/social/journal.png',
                 'The human side of intelligent agents. Agent Operator Journal, beside a drawing of an armillary sphere.', main, graph)
 
-def topic_page(k, list_):
+def topic_page(k, list_, all_):
     c, url = CATS[k], f'{SITE}/journal/topics/{k}'
     desc = f'{c["about"]} Articles and guides from the Agent Operator Journal.'
     graph = [{'@type': 'CollectionPage', '@id': f'{url}#page', 'url': url, 'name': c['name'], 'description': desc, 'inLanguage': 'en', 'isPartOf': {'@id': f'{SITE}/journal#journal'},
               'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i+1, 'url': f'{SITE}/journal/{a["slug"]}', 'name': a['title_plain']} for i, a in enumerate(list_)]}},
              crumbs(url, (c['name'], url))]
-    main = f'''  <header class="hero lead">
+    main = f'''  <header class="list-hero">
     <div class="shell">
-      <p class="label"><a href="/journal">Journal</a> <span aria-hidden="true">/</span> Subject</p>
+      <p class="label"><a href="/journal">Journal</a></p>
       <h1>{c['name']}</h1>
       <p class="dek">{c['about']}</p>
     </div>
   </header>
 
-  <section class="chapter" aria-label="Articles">
+  {subject_bar(all_, k)}
+
+  <section class="chapter listing" aria-label="Articles">
     <div class="shell">
-      {rows(list_, 'h2')}
+      {rows(list_[:ROWS], 'h2')}
+      {compact(list_[ROWS:])}
       <p class="more"><a href="/journal#subjects">All subjects</a></p>
     </div>
   </section>'''
     return page(f'/journal/topics/{k}', f'{c["name"]} | Agent Operator Journal', desc, c['name'], '/images/journal/social/journal.png', 'Agent Operator Journal.', main, graph)
+
+def archive(all_):
+    url = f'{SITE}/journal/archive'; desc = 'Every article, guide and field note published in the Agent Operator Journal, by year, newest first.'
+    graph = [{'@type': 'CollectionPage', '@id': f'{url}#page', 'url': url, 'name': 'All articles', 'description': desc, 'inLanguage': 'en', 'isPartOf': {'@id': f'{SITE}/journal#journal'}}, crumbs(url, ('All articles', url))]
+    main = f'''  <header class="list-hero">
+    <div class="shell">
+      <p class="label"><a href="/journal">Journal</a></p>
+      <h1>All articles</h1>
+    </div>
+  </header>
+
+  {subject_bar(all_, 'archive')}
+
+  <section class="chapter listing" aria-label="Articles by year">
+    <div class="shell">
+      {compact(all_)}
+    </div>
+  </section>'''
+    return page('/journal/archive', 'All Articles | Agent Operator Journal', desc, 'All articles', '/images/journal/social/journal.png', 'Agent Operator Journal.', main, graph)
 
 def feed(all_):
     stamp = lambda d: format_datetime(dt.datetime(d.year, d.month, d.day, 12, tzinfo=dt.timezone.utc))
@@ -425,14 +477,16 @@ def build(out, drafts=False, redraw=False):
     shutil.rmtree(j, ignore_errors=True); (j/'topics').mkdir(parents=True)
     for a in all_: (j/f'{a["slug"]}.html').write_text(article(a, all_), 'utf-8')
     live = [k for k in CATS if any(a['category'] == k for a in all_)]
-    for k in live: (j/'topics'/f'{k}.html').write_text(topic_page(k, [a for a in all_ if a['category'] == k]), 'utf-8')
+    for k in live: (j/'topics'/f'{k}.html').write_text(topic_page(k, [a for a in all_ if a['category'] == k], all_), 'utf-8')
     if not live: (j/'topics').rmdir()
+    long = len(all_) > 1+ROWS
+    if long: (j/'archive.html').write_text(archive(all_), 'utf-8')
     (out/'journal.html').write_text(index(all_), 'utf-8'); (j/'feed.xml').write_text(feed(all_), 'utf-8')
     # lists elsewhere on the site
-    urls = [('/journal', max([a['modified'] for a in all_], default=None), 'journal')] + [(f'/journal/{a["slug"]}', a['modified'], a['slug']) for a in all_] + [(f'/journal/topics/{k}', max(a['modified'] for a in all_ if a['category'] == k), None) for k in live]
+    urls = [('/journal', max([a['modified'] for a in all_], default=None), 'journal')] + [(f'/journal/{a["slug"]}', a['modified'], a['slug']) for a in all_] + [(f'/journal/topics/{k}', max(a['modified'] for a in all_ if a['category'] == k), None) for k in live] + ([('/journal/archive', max(a['modified'] for a in all_), None)] if long else [])
     between(out/'sitemap.xml', 'journal', ''.join(f'  <url>\n    <loc>{SITE}{u}</loc>\n' + (f'    <lastmod>{d}</lastmod>\n' if d else '') + (f'    <image:image><image:loc>{SITE}/images/journal/social/{i}.png</image:loc></image:image>\n' if i else '') + '  </url>\n' for u, d, i in urls))
     between(out/'llms.txt', 'journal', ''.join(f'- [{a["title_plain"]}]({SITE}/journal/{a["slug"]}): {a["description"]} {a["type"]}, {day(a["published"])}.\n' for a in all_) or 'No articles are published yet.\n')
-    between(out/'index.html', 'journal', f'      {rows(all_[:3])}\n' if all_ else '')
+    between(out/'index.html', 'journal', f'      {features(all_[:3])}\n' if all_ else '')
     # sharing images: drawn once, or again with --cards
     social = out/'images'/'journal'/'social'; social.mkdir(parents=True, exist_ok=True)
     jobs = [dict(out=str(social/'journal.png'), title='The human side of intelligent *agents*.', label='The Journal', plate=PLATE, url='agentoperator.io/journal')]
@@ -445,12 +499,16 @@ def build(out, drafts=False, redraw=False):
 
 def broken(out):
     """Every internal link and image on a Journal page has to exist, and so does every section it names."""
+    seen = {}
+    def ids(t):
+        if t not in seen: seen[t] = set(re.findall(r'id="([^"]+)"', t.read_text('utf-8')))
+        return seen[t]
     for f in [out/'journal.html', out/'index.html', *out.glob('journal/**/*.html')]:
         for u in set(re.findall(r'(?:href|src)="([/#][^"]*)"', f.read_text('utf-8'))):
             path, _, frag = u.partition('#'); t = f if not path else out/path.lstrip('/') if path != '/' else out/'index.html'
             if not t.is_file(): t = t.with_name(t.name+'.html')
             if not t.is_file(): fail(f'{f.name}: {u} does not exist')
-            if frag and f'id="{frag}"' not in t.read_text('utf-8'): fail(f'{f.name}: {u} names a section that does not exist')
+            if frag and frag not in ids(t): fail(f'{f.name}: {u} names a section that does not exist')
 
 def preview(serve=True, port=8000):
     out = ROOT/'.preview'; shutil.rmtree(out, ignore_errors=True)

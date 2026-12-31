@@ -25,7 +25,7 @@ For about a year and a half I ran daily operations for an online seller in Monte
 
 AI agents have given young companies a very fast sales desk and left the warehouse as it was.
 
-I have seen the fast part up close. In about five months of 2026 I built [ScoutHalo](https://scouthalo.com), a search platform for real-world places with more than 275,000 lines of code, by directing up to five coding agents at once and occasionally seven. One person can now take on work that used to need a team. This article is about what that does to the rest of the company.
+I have seen the fast part up close. In about five months of 2026 I built [ScoutHalo](https://www.scouthalo.com/), the AI-powered discovery platform for real-world places. It has more than 275,000 lines of code, and I built it by directing up to five coding agents at once and occasionally seven. One person can now take on work that used to need a team. This article is about what that does to the rest of the company.
 
 ## Where the gains go
 

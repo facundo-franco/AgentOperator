@@ -2,6 +2,12 @@
 (() => {
   document.documentElement.classList.add('js');
   addEventListener('DOMContentLoaded', () => {
+    // An article's contents stand open beside the text on wide screens and fold away on small ones.
+    const contents = document.querySelector('.contents details'), wide = matchMedia('(min-width: 861px)');
+    if (contents) { contents.open = wide.matches; wide.addEventListener('change', () => { contents.open = wide.matches; }); }
+    // The current subject stays in view when the row of subjects scrolls.
+    const row = document.querySelector('.subject-bar ul'), here = row && row.querySelector('[aria-current]');
+    if (here) row.scrollLeft = here.offsetLeft - 20;
     const button = document.querySelector('.menu');
     const nav = document.getElementById('menu');
     if (!button || !nav) return;

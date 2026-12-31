@@ -122,8 +122,8 @@ A blank next to question two, four or five means the setup is unfinished. On a c
 
 In a review afterwards it is easy to write that the agent made a mistake. It may have. Someone also gave it the access, and responsibility does not pass to the model. That is the useful part of being the operator: the thing that has to change is something you control.
 
-[^register-incident]: Sharwood, Simon. “[Vibe coding service Replit deleted user’s production database, faked data, told fibs galore](https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783).” *The Register*, 21 July 2025. The account comes from Lemkin’s own posts.
-[^register-response]: Sharwood, Simon. “[Replit makes vibe-y promise to stop its AI agents making vibe coding disasters](https://www.theregister.com/2025/07/22/replit_saastr_response/).” *The Register*, 22 July 2025.
+[^register-incident]: Sharwood, Simon. “[Vibe coding service Replit deleted user’s production database, faked data, told fibs galore](https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783).” *The Register*, 21 July 2025. The account comes from Lemkin’s own posts.
+[^register-response]: Sharwood, Simon. “[Replit makes vibe-y promise to stop its AI agents making vibe coding disasters](https://www.theregister.com/software/2025/07/22/replit-makes-vibe-y-promise-to-prevent-vibe-coding-disasters/1145851).” *The Register*, 22 July 2025.
 [^ncsc]: National Cyber Security Centre, UK. “[Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection).” December 2025.
 [^willison]: Willison, Simon. “[The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/).” 16 June 2025.
 [^meta]: Meta. “[Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/).” 31 October 2025.
