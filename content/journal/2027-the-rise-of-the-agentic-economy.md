@@ -5,18 +5,22 @@ approved_on: 2026-12-31
 title: "2027: The Rise of the *Agentic Economy*"
 description: An evidence-based outlook on AI agents in 2027 across work, business, the web and daily life, with seven measurable predictions to be scored in December 2027.
 dek: How intelligent agents could transform work, business, the web and everyday life.
-brief: Agents already browse, research and build on a large scale. They complete very few purchases, and in a public test this month none of the fifteen businesses they ran made a profit. This outlook argues that the gap is about responsibility as much as intelligence. It ends with seven predictions, from everyday life to human oversight, each with a personal estimate of its odds and a public source that can settle it.
+brief: Agents already browse, research and build on a large scale. They complete very few purchases, and in a public test this month none of the fifteen businesses they ran made a profit. This outlook argues that responsibility is an important part of the gap, alongside intelligence, cost and infrastructure. It ends with seven predictions, from everyday life to human oversight, each with a personal estimate of its odds and a public source that can settle it.
 category: emerging-autonomous-systems
 type: Outlook
 author: facundo-franco
 order: 0.5
 plate: orrery
+jump: [View the seven predictions, seven-predictions-for-2027]
+revisions:
+  - date: 2026-12-31
+    note: The argument about responsibility was made more precise, and a short note on infrastructure, interoperability and robotics was added. The predictions and percentages are unchanged.
 caption: The small worlds turn by themselves. The hand crank, and the dial with its seven marks, belong to a person.
 related: [how-ai-agents-change-company-economics, how-to-operate-ai-agents-safely]
 basis:
   firsthand: Building two products alone with agents. The author’s published record contains no work with agents that buy, pay or run a business, so those sections rest on other people’s evidence.
   research: Company data, experiments, working papers, a court opinion and official statistics, most of them from 2026. Companies measuring their own products are named as such.
-  argument: The distinction between touched and completed, the case for responsibility as the limit, and all seven probabilities, which are personal estimates.
+  argument: The distinction between touched and completed, the case for responsibility as one of the limits, and all seven probabilities, which are personal estimates.
 disclosure: The author is founder and CEO of ScoutHalo, Inc., uses Claude Code, made by Anthropic, and ChatGPT, made by OpenAI. Both companies are cited here, and both sell agents.
 ---
 
@@ -26,7 +30,7 @@ Salesforce looked at the full week around it and reported that AI and agents had
 
 Both figures can be right. One counts sales that AI touched somewhere along the way: a recommendation, a comparison, a question answered. The other counts sales that an agent completed. Almost everything confusing about the agentic economy sits between those two verbs, and most forecasts for 2027 quote the first while describing the second.
 
-So this outlook keeps two columns, **touched** and **completed**. The first has filled quickly. My argument is that the second fills at a different speed, set by how fast people arrange for someone to answer for the result. Better models will help. They will not do that part.
+So this outlook keeps two columns, **touched** and **completed**. The first has filled quickly. My argument is that the second fills more slowly, for several reasons. Models still make mistakes, and the tools around them are young. One reason gets less attention than it deserves: somebody has to answer for the result.
 
 ## From answering to acting
 
@@ -227,9 +231,11 @@ There is a precedent in my own work. KYRON ONE, a forecasting platform I am buil
 
 ## What would change my mind
 
-The argument here is that responsibility, more than intelligence, sets the pace at which agents complete things. It makes a claim that 2027 can test. If I am right, completed work will grow first where responsibility is already settled: purchases with a named approver, spending with a cap, actions that can be reversed. If I am wrong, better models alone will close the gap, and people will hand over payments, contracts and companies without first asking who is liable.
+No single factor sets the pace at which agents complete things. Capability, reliability, cost, infrastructure, law and habit all matter, and they affect one another. My claim is narrower: responsibility is one of the limits, and an underrated one. If that is right, completed work should grow first where responsibility is already settled: purchases with a named approver, spending with a cap, actions that can be reversed. If better models close most of the gap by themselves, I have given it too much weight.
 
-Predictions 5 and 7 are the ones to watch for that. If agents place more than one order in 100, and one of them runs a profitable company alone, the limit was intelligence after all. Next December’s edition will begin by saying so.
+Predictions 5 and 7 are the ones to watch for that. If agents place more than one order in 100, and one of them runs a profitable company alone, that would be strong evidence against my emphasis, though not proof of a single cause. Next December’s edition will begin by saying so.
+
+Three developments sit outside the seven predictions and are worth following. One is infrastructure: the identity, payment and permission systems that agents need. Another is interoperability, meaning whether agents and services from different companies can work together. The third is robotics, which would carry the same questions into the physical world. I make no forecast about them here.
 
 Until then, one question is worth keeping close, whether you run a company or only an inbox. When the agent has finished, who will answer for it?
 

@@ -277,7 +277,8 @@ def article(a, all_):
         <figure class="opening">{plate(a['plate'], False, a['alt'])}{f"<figcaption>{inline(a['caption'])}</figcaption>" if a.get('caption') else ''}</figure>
         <div class="brief">
           <p class="label">In brief</p>
-          <p>{inline(a['brief'])}</p>
+          <p>{inline(a['brief'])}</p>{f'''
+          <p class="jump"><a class="button" href="#{a['jump'][1]}">{inline(a['jump'][0])}</a></p>''' if a.get('jump') else ''}
         </div>
       </div>
     </header>

@@ -624,6 +624,8 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 .journal-article .hero .byline .label { margin: 0; }
 .journal-article .byline .who { flex-basis: 100%; }
 .journal-article .brief { grid-column: 1 / -1; margin-top: 0; padding-top: 1.25rem; }
+.brief .jump { grid-column: -2 / -1; font-size: 1em; }
+.brief .button { color: var(--paper); }
 .journal-article .hero .words > .label a { text-decoration: none; }
 .journal-article .hero .words > .label a:hover { color: var(--accent); }
 .opening img { width: 100%; border-radius: 2px; }
