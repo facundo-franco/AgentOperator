@@ -33,7 +33,7 @@ def plain(s): return re.sub(r'\*', '', str(s))
 SMARTY = {'smarty': {'smart_dashes': False}}
 
 # ---------- reading ----------
-CALLOUTS = {'practice': 'From practice', 'evidence': 'Independent evidence', 'argument': 'Our reading', 'use': 'To use', 'note': 'Note'}
+CALLOUTS = {'practice': 'From practice', 'evidence': 'Independent evidence', 'argument': 'Our reading', 'use': 'To use', 'note': 'Note', 'forecast': 'Prediction'}
 REQUIRED = ('title', 'description', 'dek', 'brief', 'category', 'type', 'author', 'plate', 'basis')
 
 def read(file, draft):
@@ -74,7 +74,10 @@ def render(a, body, where):
     def callout(m):
         kind, title, text = m[1], m[2].strip(), m[3]
         if kind not in CALLOUTS: fail(f'{where}: unknown callout "{kind}"')
-        head = f'<p class="label">{CALLOUTS[kind]}</p>\n' + (f'<h3>{inline(title)}</h3>\n' if title else '')
+        label = CALLOUTS[kind]
+        if kind == 'forecast':  # "::: forecast 3 | 65% | Title": its number and its probability belong to the label
+            number, odds, title = (t.strip() for t in title.split('|', 2)); label = f'{label} {number} <span aria-hidden="true">·</span> <strong>{odds}</strong>'
+        head = f'<p class="label">{label}</p>\n' + (f'<h3>{inline(title)}</h3>\n' if title else '')
         return f'<aside class="aside {kind}" markdown="1">\n{head}\n{text}\n</aside>'
     body = re.sub(r'^::: (\w+)([^\n]*)\n(.*?)^:::$', callout, body, flags=re.S | re.M)
     if ':::' in body: fail(f'{where}: a callout is not closed')
