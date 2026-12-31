@@ -75,8 +75,8 @@ def render(a, body, where):
         kind, title, text = m[1], m[2].strip(), m[3]
         if kind not in CALLOUTS: fail(f'{where}: unknown callout "{kind}"')
         label = CALLOUTS[kind]
-        if kind == 'forecast':  # "::: forecast 3 | 65% | Title": its number and its probability belong to the label
-            number, odds, title = (t.strip() for t in title.split('|', 2)); label = f'{label} {number} <span aria-hidden="true">·</span> <strong>{odds}</strong>'
+        if kind == 'forecast':  # "::: forecast 3 | Economics | 65% | Title": number, area and the author's own estimate belong to the label
+            number, area, odds, title = (t.strip() for t in title.split('|', 3)); label = f'{label} {number} <span aria-hidden="true">·</span> {area} <span aria-hidden="true">·</span> <strong>My estimate {odds}</strong>'
         head = f'<p class="label">{label}</p>\n' + (f'<h3>{inline(title)}</h3>\n' if title else '')
         return f'<aside class="aside {kind}" markdown="1">\n{head}\n{text}\n</aside>'
     body = re.sub(r'^::: (\w+)([^\n]*)\n(.*?)^:::$', callout, body, flags=re.S | re.M)
