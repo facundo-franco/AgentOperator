@@ -155,6 +155,10 @@ def page(path, title, desc, og_title, card, card_alt, main, graph, kind='website
 <meta property="og:image:alt" content="{esc(card_alt)}">
 {extra}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@agentoperatorio">
+<meta name="twitter:title" content="{esc(og_title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}{card}">
+<meta name="twitter:image:alt" content="{esc(card_alt)}">
 
 <link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
