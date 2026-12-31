@@ -329,6 +329,59 @@ def armillary():
         p, q = C+u*s*98, C+u*s*(R+72); o += path(seg((*p, *q)), TEAL, 2.4)+path(seg((*(q-m*17), *(q+m*17))), TEAL, 2.4)+dot(*(C+u*s*(R+72)), 5.5, IVORY, TEAL, 2)
     return o
 
+def orrery():
+    """Small worlds that turn by themselves. The crank, and the dial with its seven marks, are a person's."""
+    cx, cy, k = 800, 372, .30; o = ''
+    o += path(pts(ellipse(cx, 392, 372, 372, 0, math.pi*1.04, math.pi*1.96)), RULE, 1.3, dash='2 9')
+    o += ground(cx, 828, 470, off=110)+disc(cx, 790, 300, 36, 26)+disc(cx, 764, 262, 31, 14)
+    def ring(r, lo, hi, tick):   # a flat graduated ring, seen a little from above
+        w = 17; e, f = ellipse(cx, cy, r, r*k, 0, lo, hi, 160), ellipse(cx, cy, r-w, (r-w)*k-1, 0, lo, hi, 160)
+        s = path(pts(np.vstack([e, f[::-1]]), True), 'none', 0, IVORY)+path(pts(e), INK, 2.1)+path(pts(f), INK, 1.2)
+        q = [(*e[j], *(f[j] if i % 5 == 0 else e[j]*.5+f[j]*.5)) for i, j in enumerate(np.linspace(0, 159, tick).astype(int))]
+        s += path(seg(*q), INK, .95)
+        if hi <= math.pi+.01: s += path(pts(e+[0, 7]), INK, 1.3)   # the rim nearest the eye has thickness
+        return s
+    rings = ((500, 91), (366, 71), (232, 46))
+    worlds = [(500, 3.52, 'icosa', 47), (500, 5.30, 'cube', 33), (500, .80, 'dodeca', 56), (500, 2.36, 'octa', 40),
+              (366, 4.30, 'octa', 27), (366, 5.98, 'icosa', 33), (366, 1.72, 'cube', 37), (232, 3.40, 'tetra', 30), (232, .30, 'cube', 25)]
+    def world(r, a, kind, z):
+        x, y = cx+(r-8)*math.cos(a), cy+(r-8)*k*math.sin(a); up = z*1.55
+        return (path(seg((x, y, x, y-up+z*.5)), INK, 3)+path(pts(ellipse(x, y, 9, 4), True), INK, 1.6, IVORY)+solid(kind, x, y-up, z, .3*math.sin(a*3), w=1.9))
+    for r, t in rings: o += ring(r, math.pi, TAU, t)
+    for q in sorted((q for q in worlds if math.sin(q[1]) < 0), key=lambda q: q[0]*math.sin(q[1])): o += world(*q)
+    # the drum that holds the works
+    def drum(y0, y1, a):
+        b = ellipse(cx, y1, a, a*.13, 0, 0, math.pi); s = path(pts(np.vstack([[(cx+a, y0)], b, [(cx-a, y0)]]), True), INK, 2, IVORY); q = []
+        for i in range(1, 60):
+            t = i*.021*(1+i*.028)
+            if t > 1.28: break
+            q.append((cx+a*math.cos(t), y0+a*.13*math.sin(t), cx+a*math.cos(t), y1+a*.13*math.sin(t)))
+        return s+path(seg(*q), INK, .95)+path(pts(ellipse(cx, y0, a, a*.13), True), INK, 2, IVORY)
+    o += drum(604, 742, 206)
+    g = [(*ellipse(cx, 604, 150, 19, 0, a, a, 1)[0], *ellipse(cx, 604, 172, 22, 0, a, a, 1)[0]) for a in np.linspace(0, TAU, 73)]
+    o += path(pts(ellipse(cx, 604, 150, 19), True), INK, 1.2)+path(seg(*g), INK, 1.3)
+    o += cylinder(cx-34, cx+34, 540, 600, 2.6)+path(pts(ellipse(cx, 600, 34, 6, 0, 0, math.pi)), INK, 1.8, IVORY)+cylinder(cx-15, cx+15, 250, 540, 2.3)
+    for y, a in ((540, 48), (478, 27)): o += disc(cx, y, a, a*.16, 9, 1.7)
+    for r, t in rings[::-1]:   # arms from the column out to each ring
+        for a in (.96, 2.74): o += path(seg((cx, cy+34, cx+(r-9)*math.cos(a), cy+(r-9)*k*math.sin(a)+3)), INK, 1.5)
+    o += disc(cx, cy+28, 34, 7, 12, 1.7)
+    for r, t in rings[::-1]: o += ring(r, 0, math.pi, t)
+    # what they turn around
+    o += solid('dodeca', cx, 196, 74, w=2.4)
+    for q in sorted((q for q in worlds if math.sin(q[1]) >= 0), key=lambda q: q[0]*math.sin(q[1])): o += world(*q)
+    # the dial: seven marks and one hand
+    dx, dy = cx, 686; o += dot(dx, dy, 62, IVORY, TEAL, 2.6)+dot(dx, dy, 53, 'none', TEAL, 1.1)
+    for i in range(7):
+        a = math.pi*(1.5+(i-3)*.235); o += dot(dx+39*math.cos(a), dy+39*math.sin(a), 5.4, IVORY, TEAL, 2)
+    a = math.pi*(1.5-3*.235); o += path(seg((dx-14*math.cos(a), dy-14*math.sin(a), dx+29*math.cos(a), dy+29*math.sin(a))), TEAL, 3)+dot(dx, dy, 5.5, TEAL)
+    # the crank
+    o += path(pts([(1004, 677), (1100, 677), (1100, 693), (1004, 693)], True), TEAL, 2.2, IVORY)+path(seg((1008, 688, 1096, 688), (1008, 684, 1096, 684)), TEAL, 1)
+    o += path(pts([(1096, 568), (1114, 568), (1118, 700), (1092, 700)], True), TEAL, 2.2, IVORY)+dot(1105, 685, 13, IVORY, TEAL, 2.2)+dot(1105, 685, 4, TEAL)
+    o += path(pts([(1114, 565), (1128, 558), (1180, 555), (1192, 565), (1192, 583), (1180, 593), (1128, 590), (1114, 583)], True), TEAL, 2.2, IVORY)
+    o += path(seg((1128, 584, 1184, 586), (1128, 579, 1188, 580), (1128, 573, 1190, 574)), TEAL, 1.1)
+    p = ellipse(1105, 685, 172, 172, 0, -.42, .42); o += path(pts(p), TEAL, 1.6, dash='2 8')+arrow(p[-8], p[-1], TEAL)
+    return o
+
 PLATES = {
     'armillary': (armillary, 'Engraving-style drawing of an armillary sphere: graduated rings around a solid, seven teal marks along the outer ring and a teal sighting rule across it.'),
     'bell-jar': (bell_jar, 'Engraving-style drawing of a many-sided solid sealed inside a bell jar. Dotted lines from outside stop at the glass. A single teal valve, with a graduated scale, leads to a finished solid.'),
@@ -336,6 +389,7 @@ PLATES = {
     'loom': (loom, 'Engraving-style drawing of a loom. Threads from five different solids pass through one comb and are woven into a single cloth by one teal thread and its shuttle.'),
     'hourglass': (hourglass, 'Engraving-style drawing of an hourglass. A crowd of small solids fills the upper bulb. A graduated teal collar rings the narrow neck, and only two finished solids have reached the bottom.'),
     'kite': (kite, 'Engraving-style drawing of a many-sided kite with a tail of small solids flying in the wind, held by a measured teal line that runs down to a hand reel on the ground.'),
+    'orrery': (orrery, 'Engraving-style drawing of an orrery. Nine small solids stand on three graduated rings that turn around a larger one. The hand crank that drives them, and a dial with seven marks, are teal.'),
 }
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)

@@ -37,6 +37,11 @@
     <image:image><image:loc>https://www.agentoperator.io/images/journal/social/journal.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/images/journal/social/2027-the-rise-of-the-agentic-economy.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/images/journal/social/how-to-operate-ai-agents-safely.png</image:loc></image:image>
@@ -52,6 +57,10 @@
   </url>
   <url>
     <loc>https://www.agentoperator.io/journal/topics/business-and-automation</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.agentoperator.io/journal/topics/emerging-autonomous-systems</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <!-- /journal -->

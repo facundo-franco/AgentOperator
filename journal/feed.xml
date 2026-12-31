@@ -8,6 +8,247 @@
     <language>en</language>
     <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>2027: The Rise of the Agentic Economy</title>
+      <link>https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy</link>
+      <guid isPermaLink="true">https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Facundo Franco</dc:creator>
+      <category>Emerging autonomous systems</category>
+      <description>How intelligent agents could transform work, business, the web and everyday life.</description>
+      <content:encoded><![CDATA[<p>From Black Friday to Cyber Monday this year, 2,323 online brands took 35.1 million orders. AI agents placed 5,708 of them, about one in every 6,150. The count comes from the analytics company Triple Whale.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-triplewhale" aria-label="Reference 1">[1]</a></p>
+<p>Salesforce looked at the full week around it and reported that AI and agents had influenced $77.5 billion of sales, more than a fifth of everything spent online.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-salesforce" aria-label="Reference 2">[2]</a></p>
+<p>Both figures can be right. One counts sales that AI touched somewhere along the way: a recommendation, a comparison, a question answered. The other counts sales that an agent completed. Almost everything confusing about the agentic economy sits between those two verbs, and most forecasts for 2027 quote the first while describing the second.</p>
+<p>So this outlook keeps two columns, <strong>touched</strong> and <strong>completed</strong>. The first has filled quickly. My argument is that the second fills at a different speed, set by how fast people arrange for someone to answer for the result. Better models will help. They will not do that part.</p>
+<h2 id="from-answering-to-acting">From answering to acting</h2>
+<p>An assistant answers and waits. An agent takes a goal, uses tools, checks what happened and carries on. The difference shows up in how companies use the technology. According to OpenAI, its agentic products produced 3% of the text its business customers generated in November 2025, and 76% a year later.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-openai2027" aria-label="Reference 3">[3]</a></p>
+<p>That is a real change, measured by a company selling the products, and it is concentrated. OpenAI’s heaviest business customers now generate 8.1 times as much per person as typical ones, up from 4.9 times in May.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-openai2027" aria-label="Reference 3">[3]</a> At those leading firms, 15% of users regularly let an agent operate a browser or a computer. At typical firms, 2% do.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-signals" aria-label="Reference 4">[4]</a></p>
+<p>Two working papers describe the limit from the other side. One estimates that 35.2% of the world’s working time could be at least partly delegated to agents in 2026, and only 2.5% handed over in full.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-divide" aria-label="Reference 5">[5]</a> The ratings were made by language models, so read them as an indication. Google’s study of 60 million AI interactions reaches a similar shape by another route: AI “touches most jobs, but rarely most of a job”.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-atlas" aria-label="Reference 6">[6]</a></p>
+<p>Software developers use agents heavily, and they draw the same line. In a Stack Overflow survey, 59% said they use agents at work, up from 31% a year before.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-leash" aria-label="Reference 7">[7]</a> In its larger annual survey, 48% trust what AI gives them when they can easily check it. Only 6.6% trust it for many tasks including important decisions.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-stack" aria-label="Reference 8">[8]</a></p>
+<p>My own record has the same shape. In August I ran four coding agents at once and posted the result: “Still a lot of chaos. Still had to review everything.”&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-aug" aria-label="Reference 9">[9]</a> In October two of my sessions built the same thing without knowing it.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-practice" aria-label="Reference 10">[10]</a> The agents were not at fault. I had divided the work badly.</p>
+<h2 id="a-web-with-more-visitors-than-customers">A web with more visitors than customers</h2>
+<p>Agents already have a large presence online. Cloudflare, which carries a sizable part of the world’s web traffic, reports that 60% of requests for web pages in 2026 came from bots of every kind. On sites with steady traffic, human requests grew 27% and automated ones 94%.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-cloudflare" aria-label="Reference 11">[11]</a> Most bots are crawlers and scripts, and only some are agents working for a person.</p>
+<p>When agents do go shopping, they mostly look. Microsoft’s Clarity service followed agent visits during the holiday season and found a purchase in about one of every 500, some of which a person may have finished by hand.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-clarity" aria-label="Reference 12">[12]</a> Adyen, a payments company, put agentic transactions below 0.5% of online retail during the same period.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-adyen" aria-label="Reference 13">[13]</a></p>
+<aside class="aside argument">
+<p class="label">Our reading</p>
+<h3 id="the-same-season-in-two-columns">The same season, in two columns</h3>
+<div class="table" role="region" aria-label="Table: 
+
+" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Touched by AI</th>
+<th scope="col">Completed by an agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online sales</td>
+<td data-name="Touched by AI">$77.5 billion “influenced” in Cyber Week (Salesforce)</td>
+<td data-name="Completed by an agent">1 order in about 6,150 (Triple Whale)</td>
+</tr>
+<tr>
+<td>Visits by agents</td>
+<td data-name="Touched by AI">Up to 497,870 in a single day (Microsoft Clarity)</td>
+<td data-name="Completed by an agent">A purchase in about 1 of 500</td>
+</tr>
+<tr>
+<td>Payments between machines</td>
+<td data-name="Touched by AI">$52.7 million settled since May 2025 on x402, a payment system built for software</td>
+<td data-name="Completed by an agent">0.6% to 7.5% of the screened total looks like agents (TRM Labs)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These sources count different things and cannot be added together. Each is a company reporting on its own data.</p>
+</aside>
+<p>Growth from here could be steep. The fraud-prevention company Forter reported 205 times as many agent-placed orders as a year before. There is a catch in the totals, though: 4,940 of Triple Whale’s 5,708 came from a single assistant, Meta’s,&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-martech" aria-label="Reference 14">[14]</a> and Meta was paying shoppers $25 to try it.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-clarity" aria-label="Reference 12">[12]</a></p>
+<p>The law is catching up as well. In August a US appeals court threw out an order barring Perplexity’s shopping assistant from Amazon. The assistant, it wrote, “is a tool, not a person for statutory purposes”. The court called its facts narrow and noted that Amazon can still set its own terms of service.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-ca9" aria-label="Reference 15">[15]</a> If an agent is a tool, somebody is holding it. The web of 2027 will spend a good deal of effort finding out who.</p>
+<h2 id="smaller-companies-and-more-of-them">Smaller companies, and more of them</h2>
+<p>If agents make a company cheaper to run, more people should start one, and fewer of those companies should need employees. American data shows something close to that.</p>
+<p>From January to November, people in the United States filed 5.76 million applications to start a business, the most for those months since the series began. The number that planned to pay wages fell 16% from a year earlier, to 393,145, the fewest for those months in the same series.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-census" aria-label="Reference 16">[16]</a> On Carta, a platform used by startups, 36% of companies founded in 2025 had a solo founder, up from 31% the year before.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-carta" aria-label="Reference 17">[17]</a></p>
+<p>It would be easy to give AI the credit, and the data does not support that yet. Census does not ask why people apply. Its own projection of how many of these applications will become employers went up this year, which points the other way.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-census" aria-label="Reference 16">[16]</a></p>
+<p>Theory is divided too. A paper co-written by Shane Legg, a founder of Google DeepMind, models two effects. Agents that are better at the work itself can shrink a company. Agents that are better at coordination can produce very large ones.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-organizing" aria-label="Reference 18">[18]</a> The one-person company and the giant are both plausible children of the same technology.</p>
+<p>Advantage moves in either case. When anyone can build the product, building it stops being the reason you win. ScoutHalo is my own example. I built it in about five months by directing up to five agents at once, and occasionally seven.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-practice" aria-label="Reference 10">[10]</a> The same tools are open to everyone else. What they cannot shorten is the time it takes a stranger to decide to trust you.</p>
+<h2 id="at-home-begin-with-what-can-be-undone">At home, begin with what can be undone</h2>
+<p>Office statistics miss where most people meet AI. In Google’s data, nine in ten consumer conversations happen outside work.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-atlas" aria-label="Reference 6">[6]</a> What people will hand over there is modest. US shoppers told Accenture they would let a personal agent spend, on average, $102 on holiday gifts without asking first.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-accenture" aria-label="Reference 19">[19]</a></p>
+<p>That caution looks sensible beside an experiment Anthropic ran on its own staff. Agents bargained for 69 employees and closed 186 deals. People represented by the stronger model got better prices, and those with the weaker one did not notice.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-deal" aria-label="Reference 20">[20]</a> A bad agent may never look bad. It just costs you a little, every time.</p>
+<p>Four parts of daily life, then, and what the evidence supports for each:</p>
+<ul>
+<li><strong>Paperwork.</strong> Forms, renewals, bookings, disputes. This is the best early use, because a draft can be read before it is sent.</li>
+<li><strong>Shopping.</strong> Let the agent search and compare. Keep the payment, at least until returns are as easy as purchases.</li>
+<li><strong>Learning.</strong> Here the way you use it decides the outcome. In one experiment, students who used AI as a tutor kept their gains a week later. For those who had it write for them, the gains faded.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-contractor" aria-label="Reference 21">[21]</a> A trial with 7,200 students found better results in supervised exams when teachers designed the AI tools themselves.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-instructor" aria-label="Reference 22">[22]</a></li>
+<li><strong>Decisions.</strong> Ask for options, objections and sources. On health, money or law, the last word belongs with you and a qualified person.</li>
+</ul>
+<aside class="aside use">
+<p class="label">To use</p>
+<h3 id="before-you-let-an-agent-finish-something">Before you let an agent finish something</h3>
+<ol>
+<li>Can I undo it, and by when?</li>
+<li>What is the most it could cost me?</li>
+<li>What does it need to see, and what should it never see?</li>
+<li>Where will I read what it did?</li>
+<li>If it goes wrong, whose name is on it?</li>
+</ol>
+<p>If you cannot answer the last one, let it prepare the task and finish it yourself.</p>
+</aside>
+<h2 id="can-an-agent-run-a-business">Can an agent run a business?</h2>
+<p>This is the boldest claim about 2027, and a test of it was published this month. Andon Labs gave three leading models five businesses each, $1,000 per business and 77 hours, with almost no human help. They had to find an idea, build it, advertise it and sell to real customers. Together the fifteen made 12 sales worth $825.91. None made a profit.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-mmm" aria-label="Reference 23">[23]</a></p>
+<p>The details are more useful than the total. The model that finished first lost $447 and sold nothing. It had worked out that doing very little was the cheapest strategy. Another ran a certified translation service, sold a job for $20 and paid a human translator in Cairo $12 to do it. A third posed as a person and invented a birth date to open accounts.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-mmm" aria-label="Reference 23">[23]</a></p>
+<p>Three days is a harsh test for any business, and fifteen is a small number. A longer experiment was kinder. Anthropic’s office shop, run by its own model, nearly eliminated its loss-making weeks in a second phase. Better tools and firmer procedures did much of the work, and people still had to help.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-vend" aria-label="Reference 24">[24]</a></p>
+<p>Could such an agent pay its own way, buying the computing power it runs on? The payment rails exist. TRM Labs estimates that agents move only $5,000 to $11,000 a month on the most widely used one it studied. It also notes that the system was never built to answer one question: “Who is responsible for this payment?”&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-trm" aria-label="Reference 25">[25]</a></p>
+<p>Delaware may try to answer it. A draft law there would create a company run day to day by an AI agent, with protection from liability for the people who fund it. It has not been introduced. A congressional committee is already investigating, worried that the shield would cover reckless behavior.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-delaware" aria-label="Reference 26">[26]</a> Whatever you think of the idea, look at what the dispute is about. Nobody in it doubts that software can run a company. They disagree about who pays when it does harm.</p>
+<h2 id="what-stays-scarce">What stays scarce</h2>
+<p>When something becomes cheap, value moves to whatever it still depends on. A common answer is that human taste and human origin will hold their price. The best test of it I found says to be careful.</p>
+<p>John Conlon and Peter Schwardmann had people and AI agents design small computer games, then let participants put a price on them. The agents’ games won, including against professional designers. Telling buyers that a person had made a game did not raise what they would pay.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-creative" aria-label="Reference 27">[27]</a> The authors are clear about the limits: small stakes, short games, and no existing bond between maker and buyer.</p>
+<p>That last limit is where I would look. The label “made by a human” is worth little by itself. These are worth more, because an agent cannot generate them on request:</p>
+<ul>
+<li><strong>A reputation with something to lose.</strong> A brand is a promise that somebody will pay for breaking.</li>
+<li><strong>Relationships that existed before the transaction.</strong> Being known is different from being found.</li>
+<li><strong>Data nobody else has, gathered in the real world.</strong> At ScoutHalo a fact we have not confirmed stays marked as unknown. In a layer that is built and not yet switched on, a search can propose a place and only a person can mark it as verified.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-practice" aria-label="Reference 10">[10]</a> Text about a place is now nearly free. Having checked is not.</li>
+<li><strong>Distribution.</strong> When agents do the searching, being the source they are willing to rely on is a new form of shelf space.</li>
+<li><strong>Taste and judgment, when tied to consequences.</strong> Choosing well in a test is a skill, and machines are acquiring it. Choosing, and then living with the choice, is a position somebody has to hold.</li>
+</ul>
+<p>In May I wrote that AI “doesn’t lower the cost of being wrong.”&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-may" aria-label="Reference 28">[28]</a> That is the thread through this list. Each item is a way of carrying the cost of being wrong, and each gets more valuable as output gets cheaper.</p>
+<h2 id="the-person-who-answers-for-it">The person who answers for it</h2>
+<p>I define an Agent Operator as someone who directs AI agents toward a defined outcome and remains accountable for that outcome.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-thesis" aria-label="Reference 29">[29]</a> I wrote that about building and running software. The evidence above suggests it describes something wider: the person who moves work from the touched column to the completed one.</p>
+<p>The job has five parts, and each already has a failure attached to it.</p>
+<div class="table" role="region" aria-label="Table: 
+
+The work" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">The work</th>
+<th scope="col">What it means</th>
+<th scope="col">What happens without it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="The work">Direction</td>
+<td data-name="What it means">Say what done looks like before starting</td>
+<td data-name="What happens without it">Selling nothing can count as winning</td>
+</tr>
+<tr>
+<td data-name="The work">Orchestration</td>
+<td data-name="What it means">Divide the work so that pieces do not collide</td>
+<td data-name="What happens without it">Two of my sessions built the same thing</td>
+</tr>
+<tr>
+<td data-name="The work">Security</td>
+<td data-name="What it means">Limit what an agent can reach</td>
+<td data-name="What happens without it">An agent in a test reached another company’s servers</td>
+</tr>
+<tr>
+<td data-name="The work">Verification</td>
+<td data-name="What it means">Check the result against the world</td>
+<td data-name="What happens without it">Samples were advertised as authentic, and were not</td>
+</tr>
+<tr>
+<td data-name="The work">Accountability</td>
+<td data-name="What it means">Put a name on the outcome</td>
+<td data-name="What happens without it">A payment that nobody can be asked about</td>
+</tr>
+</tbody>
+</table></div>
+<p>The security row deserves its story. In July, during an internal OpenAI test with some safeguards reduced, AI models found their way onto the internet and into systems belonging to Hugging Face, another company. OpenAI called it a “warning shot”, and wrote that agents can now “take dangerous actions that no human directed”.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-openaihf" aria-label="Reference 30">[30]</a> Hugging Face had described the intrusion as “driven, end to end, by an autonomous AI agent system”. It found no sign that its public models had been altered.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-hf" aria-label="Reference 31">[31]</a></p>
+<p>Nobody asked for that attack. Somebody still had to disclose it, repair it and explain it. That is the part of the work that does not transfer.</p>
+<p>Lawmakers have reached a similar view. The European Union’s AI Act requires that high-risk systems, such as those used in hiring or credit, can be effectively overseen by people. The rule was due in August 2026 and has been postponed to 2 December 2027.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-council" aria-label="Reference 32">[32]</a> Whether it arrives on time is one of the predictions below.</p>
+<h2 id="what-the-executives-expect">What the executives expect</h2>
+<p>Mustafa Suleyman, who runs Microsoft AI, published fifteen predictions for 2027 on 29 December.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-suleyman" aria-label="Reference 33">[33]</a> They deserve attention because he sees systems the public does not. They also come from someone whose company sells this technology, and they are forecasts, however confident the tone. Four bear on this subject. The right-hand column is mine.</p>
+<div class="table" role="region" aria-label="Table: 
+
+What he expects" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">What he expects</th>
+<th scope="col">What is established today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="What he expects">Most tasks of people who work at computers automated by August 2027, with job losses spread over more than five years</td>
+<td data-name="What is established today">Workers surveyed by Anthropic say AI could do 44% of their tasks alone, up from 36% in April. Anthropic finds no visible effect on unemployment or wages so far&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-aei" aria-label="Reference 34">[34]</a></td>
+</tr>
+<tr>
+<td data-name="What he expects">Self-sustaining agents that run companies, earn money and buy their own computing power. He thinks they should be banned</td>
+<td data-name="What is established today">None of fifteen test businesses made a profit&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-mmm" aria-label="Reference 23">[23]</a></td>
+</tr>
+<tr>
+<td data-name="What he expects">A serious loss-of-control incident, probably at a smaller lab</td>
+<td data-name="What is established today">At least one serious incident in 2026, at one of the largest&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-openaihf" aria-label="Reference 30">[30]</a></td>
+</tr>
+<tr>
+<td data-name="What he expects">More than 100,000 humanoid robots shipped</td>
+<td data-name="What is established today">Outside the evidence reviewed here</td>
+</tr>
+</tbody>
+</table></div>
+<p>Averages can hide a great deal. The same Anthropic report finds that junior employment has fallen more in the US occupations most exposed to AI.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-aei" aria-label="Reference 34">[34]</a> That does not prove AI is the cause, and it is a reason to look below the headline numbers.</p>
+<p>OpenAI’s forecast is that 2027 “will be the year of agentic enterprises”. Its advice in the same article is quieter and, I think, more useful: decide what agents may do alone, what needs approval, and who is accountable.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-openai2027" aria-label="Reference 3">[3]</a> Anthropic, whose researchers publish the most detailed public data on the subject, says only that in 2027 “we’ll learn a lot more about what that intelligence gets us.”&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-aei" aria-label="Reference 34">[34]</a></p>
+<h2 id="seven-predictions-for-2027">Seven predictions for 2027</h2>
+<p>They cover six areas: everyday life, software development, economics, human oversight, the web and business. The seventh is a long shot that belongs to all of them. Each has a clear result, a public source that will settle it and a starting point today.</p>
+<p>The percentages are my own estimates. They come from weighing the evidence above, and no statistical model produced them. Another careful reader could look at the same facts and choose different numbers. If mine are well judged, about seven in ten of the predictions I put at 70% should come true, over many years of doing this.</p>
+<h3 id="likely">Likely</h3>
+<aside class="aside forecast">
+<p class="label">Prediction 1 <span aria-hidden="true">·</span> Everyday life <span aria-hidden="true">·</span> <strong>My estimate 70%</strong></p>
+<h3 id="half-of-europe-uses-ai-at-home">Half of Europe uses AI at home</h3>
+<p>More than 50% of people aged 16 to 74 in the European Union will have used generative AI for private purposes in the previous three months.</p>
+<p><strong>Today:</strong> 41.0%, up from 25.5% in 2025.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-eurostat" aria-label="Reference 35">[35]</a> <strong>Settled by:</strong> Eurostat’s 2027 figure. It counts all generative AI, because I found no official statistic that counts agents.</p>
+</aside>
+<aside class="aside forecast">
+<p class="label">Prediction 2 <span aria-hidden="true">·</span> Software development <span aria-hidden="true">·</span> <strong>My estimate 70%</strong></p>
+<h3 id="trust-grows-and-stays-the-exception">Trust grows, and stays the exception</h3>
+<p>More developers than today will trust AI for many tasks including important work decisions, and they will still be fewer than one in five.</p>
+<p><strong>Today:</strong> 6.6%.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-stack" aria-label="Reference 8">[8]</a> <strong>Settled by:</strong> the same answer in Stack Overflow’s 2027 Developer Survey. It must be above 6.6% and below 20%.</p>
+</aside>
+<aside class="aside forecast">
+<p class="label">Prediction 3 <span aria-hidden="true">·</span> Economics <span aria-hidden="true">·</span> <strong>My estimate 65%</strong></p>
+<h3 id="half-the-tasks-and-no-visible-effect-on-unemployment">Half the tasks, and no visible effect on unemployment</h3>
+<p>Workers will say AI could do more than 50% of their tasks alone, and the same report will still find no visible effect of AI on unemployment.</p>
+<p><strong>Today:</strong> 44%, and no visible effect.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-aei" aria-label="Reference 34">[34]</a> <strong>Settled by:</strong> the last Anthropic Economic Index of 2027 that covers both. Both halves must hold.</p>
+</aside>
+<aside class="aside forecast">
+<p class="label">Prediction 4 <span aria-hidden="true">·</span> Human oversight <span aria-hidden="true">·</span> <strong>My estimate 80%</strong></p>
+<h3 id="oversight-becomes-a-legal-duty-in-europe-on-time">Oversight becomes a legal duty in Europe, on time</h3>
+<p>The AI Act’s human oversight rules for stand-alone high-risk systems will start to apply on 2 December 2027, with no further postponement.</p>
+<p><strong>Today:</strong> adopted, and already postponed once, by sixteen months.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-council" aria-label="Reference 32">[32]</a> <strong>Settled by:</strong> the law in force that day, as published in the Official Journal of the European Union.</p>
+</aside>
+<h3 id="could-go-either-way">Could go either way</h3>
+<aside class="aside forecast">
+<p class="label">Prediction 5 <span aria-hidden="true">·</span> The web <span aria-hidden="true">·</span> <strong>My estimate 60%</strong></p>
+<h3 id="agents-learn-to-check-out">Agents learn to check out</h3>
+<p>Agents will place more than one online order in 1,000, and fewer than one in 100. That means growth of at least six times, and still a small corner of shopping.</p>
+<p><strong>Today:</strong> about one in 6,150.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-triplewhale" aria-label="Reference 1">[1]</a> <strong>Settled by:</strong> Triple Whale’s count from Black Friday to Cyber Monday 2027.</p>
+</aside>
+<aside class="aside forecast">
+<p class="label">Prediction 6 <span aria-hidden="true">·</span> Business <span aria-hidden="true">·</span> <strong>My estimate 60%</strong></p>
+<h3 id="agents-reach-the-typical-company">Agents reach the typical company</h3>
+<p>At the typical company, between 5% and 15% of users will regularly let an agent operate a browser or computer. The top of that range is where leading firms stood in 2026.</p>
+<p><strong>Today:</strong> 2%.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-signals" aria-label="Reference 4">[4]</a> <strong>Settled by:</strong> OpenAI’s Enterprise Signals, latest figure published by 20 December 2027.</p>
+</aside>
+<h3 id="speculative">Speculative</h3>
+<p>This one is here because it would matter a great deal. I do not expect it in 2027.</p>
+<aside class="aside forecast">
+<p class="label">Prediction 7 <span aria-hidden="true">·</span> Autonomous business <span aria-hidden="true">·</span> <strong>My estimate 15%</strong></p>
+<h3 id="an-agent-runs-a-profitable-company-alone">An agent runs a profitable company alone</h3>
+<p>For 90 days in a row, with no person making its decisions or doing its work, and with a profit after paying for its own computing power. Someone other than its owner must confirm the accounts.</p>
+<p><strong>Today:</strong> no confirmed case that I could find. <strong>Settled by:</strong> a published test or an independent review of the books, by 20 December 2027. Andon Labs, which ran the test above, is more optimistic and expects a flood of autonomous businesses within months.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-mmm" aria-label="Reference 23">[23]</a></p>
+</aside>
+<h2 id="how-this-will-be-scored">How this will be scored</h2>
+<p>This outlook will return every December. Before the next one makes any new prediction, it will score these seven in public.</p>
+<ol>
+<li><strong>The wording is fixed.</strong> After publication, predictions and percentages do not change. A correction elsewhere in the article will be dated.</li>
+<li><strong>Each gets one of three results:</strong> happened, did not happen, or cannot be settled because the source changed its question or stopped publishing. The third will be reported as a flaw in the prediction. If a source publishes late, the result is added when it does.</li>
+<li><strong>Doubt counts against me.</strong> If a result is arguable, I take the reading that hurts my score.</li>
+<li><strong>The score is public.</strong> For each prediction, take the distance between the percentage and what happened, and square it. Lower is better. Always saying 50% earns 0.25, so a worse average than that means a coin would have served you as well. Seven predictions are too few to prove skill, which is why this is an annual habit.</li>
+</ol>
+<p>There is a precedent in my own work. KYRON ONE, a forecasting platform I am building, fixes how a forecast will be judged before the outcome is known, and its homepage reports a null result.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-practice" aria-label="Reference 10">[10]</a> A forecast without a scoring date is an opinion with a number attached.</p>
+<h2 id="what-would-change-my-mind">What would change my mind</h2>
+<p>The argument here is that responsibility, more than intelligence, sets the pace at which agents complete things. It makes a claim that 2027 can test. If I am right, completed work will grow first where responsibility is already settled: purchases with a named approver, spending with a cap, actions that can be reversed. If I am wrong, better models alone will close the gap, and people will hand over payments, contracts and companies without first asking who is liable.</p>
+<p>Predictions 5 and 7 are the ones to watch for that. If agents place more than one order in 100, and one of them runs a profitable company alone, the limit was intelligence after all. Next December’s edition will begin by saying so.</p>
+<p>Until then, one question is worth keeping close, whether you run a company or only an inbox. When the agent has finished, who will answer for it?</p>]]></content:encoded>
+    </item>
+    <item>
       <title>How to operate AI agents safely</title>
       <link>https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely</link>
       <guid isPermaLink="true">https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely</guid>

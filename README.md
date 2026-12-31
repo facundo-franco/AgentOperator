@@ -69,7 +69,7 @@ Needs Python 3 with `pip install markdown pyyaml`, and Node with Playwright for 
 
 The build stops if an approval, a source or a linked page is missing. An article dated in the future is left out until the site is built on or after that day. To correct a published article, edit its file, add an entry under `revisions` (`date` and `note`) and build again.
 
-In the text, `[^key]` cites a source defined by `[^key]: ...`. A block from `::: practice` to `:::` marks firsthand experience; `evidence`, `argument`, `use` and `note` work the same way. `disclosure` in the header states an interest or a sponsor.
+In the text, `[^key]` cites a source defined by `[^key]: ...`. A block from `::: practice` to `:::` marks firsthand experience; `evidence`, `argument`, `use` and `note` work the same way. `::: forecast 3 | Economics | 65% | Title` is a numbered prediction with its area and the author’s estimate of its probability, for the annual Outlook. An Outlook is scored in public the following December, before the next one makes new predictions. `disclosure` in the header states an interest or a sponsor.
 
 The masthead and footer of Journal pages are copied from `about.html`. After changing them there, build again. A new plate is a function in `tools/journal-plates.py`.
 

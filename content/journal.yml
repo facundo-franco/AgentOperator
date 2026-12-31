@@ -29,6 +29,7 @@ types:
   Perspective: An argument, with the evidence for and against it.
   Field note: Something observed firsthand, dated and limited.
   Research note: What independent sources found, and how far it goes.
+  Outlook: The year ahead, in predictions with probabilities, scored in public the following December.
 
 # `id` is the person's identifier in structured data. The full record is read from about.html.
 authors:
