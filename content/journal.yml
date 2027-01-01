@@ -21,7 +21,10 @@ categories:
     about: What a person has to learn to direct agents well, and how it can be taught.
   emerging-autonomous-systems:
     name: Emerging autonomous systems
-    about: Systems that act for longer with less supervision, and what is known about them.
+    about: Robotics and other systems that act for longer with less supervision, and what is known about them.
+  technology-and-infrastructure:
+    name: Technology and infrastructure
+    about: The models, chips, data centers, networks and software that AI runs on, and what they make possible.
 
 # What a reader can expect from each form.
 types:

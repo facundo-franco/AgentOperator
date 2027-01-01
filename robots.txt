@@ -1,4 +1,4 @@
-# Agent Operator: an independent research and educational initiative.
+# Agent Operator: independent research, insights and education on AI, technology, business and everyday life.
 # Search engines and AI discovery systems are welcome to crawl and cite it.
 User-agent: *
 Allow: /

@@ -326,7 +326,7 @@ def article(a, all_):
 
 def index(all_):
     url = f'{SITE}/journal'
-    desc = 'Articles, practical guides and field notes on how people direct, supervise and use AI agents in software, in business and in everyday life.'
+    desc = 'Articles, guides and research on AI, robotics, infrastructure, business and everyday life, and on how people direct these systems and answer for them.'
     graph = [{'@type': 'Blog', '@id': f'{url}#journal', 'url': url, 'name': 'Agent Operator Journal', 'description': desc, 'inLanguage': 'en',
               'publisher': {'@id': ORG}, 'isPartOf': {'@id': WEB}, 'about': [c['name'] for c in CATS.values()],
               'blogPost': [{'@type': 'BlogPosting', 'author': {'@id': AUTHORS[a['author']]['id']}, '@id': f'{url}/{a["slug"]}#article', 'headline': a['title_plain'], 'url': f'{url}/{a["slug"]}', 'datePublished': str(a['published'])} for a in all_[:20]]}, crumbs(url)]
@@ -367,7 +367,7 @@ def index(all_):
       <div>
         <p class="label">The Journal</p>
         <h1>The human side of intelligent <em>agents</em>.</h1>
-        <p class="dek">Articles, practical guides and field notes on how people direct, supervise and use AI agents: in software, in business and in everyday life.</p>
+        <p class="dek">Articles, guides and research on AI and the technology around it, from software, infrastructure and robotics to business and everyday life.</p>
       </div>
       <div class="art">{plate(PLATE, False, re.search(r'<title[^>]*>(.*?)</title>', (ROOT/'images'/'journal'/f'{PLATE}.svg').read_text('utf-8'))[1])}</div>
     </div>
@@ -379,7 +379,7 @@ def index(all_):
 
   <section class="chapter" id="subjects" aria-labelledby="h-subjects">
     <div class="shell">
-      <h2 class="journal-title" id="h-subjects">{NUM[len(CATS)]} subjects, one <em>relationship</em></h2>
+      <h2 class="journal-title" id="h-subjects">{NUM[len(CATS)]} subjects, one <em>perspective</em></h2>
       {subjects(all_)}
     </div>
   </section>
@@ -389,13 +389,14 @@ def index(all_):
       <div class="side"><h2 class="label" id="h-direction">Editorial direction</h2></div>
       <div class="main">
         <div class="prose">
-          <p>The Journal is for founders, developers, business professionals and anyone starting to use agents at home. Every article says whether it rests on firsthand experience, independent evidence or argument, and its named author approves it before it is published.</p>
+          <p>The Journal covers AI and technology broadly. Its perspective is human agency and accountability: how people direct intelligent systems, benefit from them and answer for what they do.</p>
+          <p>It is for founders, developers, business professionals and anyone starting to use agents at home. Every article says whether it rests on firsthand experience, independent evidence or argument, and its named author approves it before it is published.</p>
         </div>
         <p class="more"><a href="/editorial-policy">Editorial policy</a> <span aria-hidden="true">·</span> <a href="/journal/feed.xml">Follow by RSS</a></p>
       </div>
     </div>
   </section>'''
-    return page('/journal', 'Journal: Directing and Supervising AI Agents | Agent Operator', desc, 'The human side of intelligent agents.', '/images/journal/social/journal.png',
+    return page('/journal', 'Journal: AI, Technology and Business | Agent Operator', desc, 'The human side of intelligent agents.', '/images/journal/social/journal.png',
                 'The human side of intelligent agents. Agent Operator Journal, beside a drawing of an armillary sphere.', main, graph)
 
 def topic_page(k, list_, all_):
@@ -463,7 +464,7 @@ def feed(all_):
     <title>Agent Operator Journal</title>
     <link>{SITE}/journal</link>
     <atom:link href="{SITE}/journal/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>How people direct, supervise and use AI agents.</description>
+    <description>Articles, guides and research on AI, robotics, infrastructure, business and everyday life, and on how people direct these systems and answer for them.</description>
     <language>en</language>{built}{items}
   </channel>
 </rss>

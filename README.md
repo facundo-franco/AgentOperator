@@ -1,8 +1,10 @@
 # Agent Operator
 
-**The discipline of building with AI.**
+**Understanding the age of AI agents.**
 
-An independent research, media and educational initiative exploring how humans direct, orchestrate and build with intelligent agents. AI-native engineering is its foundation. The relationship between people and agents, in software, business and everyday life, is its scope.
+Independent research, insights and education on AI, technology, business and everyday life.
+
+AI-native engineering is the foundation. The scope is AI and technology broadly, including infrastructure, robotics, business and everyday applications. Human agency and accountability are the editorial perspective, not a limit on the subjects covered.
 
 Research · Methodology · Practice · Journal · Education
 
@@ -10,7 +12,11 @@ Research · Methodology · Practice · Journal · Education
 
 ## Focus
 
-- AI-native engineering
+- Artificial intelligence and emerging technology
+- AI-native engineering and infrastructure
+- Robotics and autonomous systems
+- Business, automation and economics
+- Everyday applications and education
 - Multi-agent orchestration
 - Systems thinking and methodology
 - Verification and human accountability
@@ -31,7 +37,7 @@ A foundational thesis on the emerging role of the Agent Operator, authored by Fa
 - [Methodology](https://www.agentoperator.io/methodology): seven steps for directing several agents, each with a way to tell that it is done.
 - [Practice](https://www.agentoperator.io/practice): a firsthand field record, with ScoutHalo and KYRON ONE as case studies.
 
-Education is a future direction. No courses or programs are currently offered.
+Education today means published guides and methods. No courses or programs are currently offered.
 
 ## Website & architecture
 
@@ -71,7 +77,7 @@ The build stops if an approval, a source or a linked page is missing. An article
 
 In the text, `[^key]` cites a source defined by `[^key]: ...`. A block from `::: practice` to `:::` marks firsthand experience; `evidence`, `argument`, `use` and `note` work the same way. `::: forecast 3 | Economics | 65% | Title` is a numbered prediction with its area and the author’s estimate of its probability, for the annual Outlook. `jump: [Text, section-id]` in the header adds a link to one section below the brief. An Outlook is scored in public the following December, before the next one makes new predictions. `disclosure` in the header states an interest or a sponsor.
 
-The masthead and footer of Journal pages are copied from `about.html`. After changing them there, build again. A new plate is a function in `tools/journal-plates.py`.
+The masthead and footer of Journal pages are copied from `about.html`. After changing them there, build again. The homepage’s sharing image is drawn by `node tools/brand-card.js`. Give it a new file name when it changes, and redirect the old one in `vercel.json`, so platforms fetch the current version. A new plate is a function in `tools/journal-plates.py`.
 
 ## Maintenance
 

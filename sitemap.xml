@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.agentoperator.io/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image><image:loc>https://www.agentoperator.io/og-agent-operator-home-v2.png</image:loc></image:image>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://www.agentoperator.io/og-agent-operator-home-v3.png</image:loc></image:image>
     <image:image><image:loc>https://www.agentoperator.io/images/agent-operator-workflow-1600.webp</image:loc></image:image>
   </url>
   <url>
@@ -23,11 +23,11 @@
   </url>
   <url>
     <loc>https://www.agentoperator.io/research</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/methodology</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/images/operating-method.svg</image:loc></image:image>
   </url>
   <!-- journal -->
@@ -66,11 +66,11 @@
   <!-- /journal -->
   <url>
     <loc>https://www.agentoperator.io/about</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/editorial-policy</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/privacy</loc>
