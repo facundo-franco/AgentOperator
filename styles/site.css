@@ -775,14 +775,16 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 @media (max-width: 860px) { .signup .shell { grid-template-columns: 1fr; } }
 @media (max-width: 400px) { .signup .field { flex-direction: column; } }
 
-/* A vertical film beside its caption. The cover is served from this site. */
-.film { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem 2rem; align-items: end; max-width: var(--measure); margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem); }
+/* A vertical film in a row of its own, on the text column. The cover is served from this site. */
+.film { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.film .main { grid-column: -2 / -1; display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 3.5rem); }
 .film .frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border: 0; border-radius: 2px; background: #F4F1EA; }
 .film a.frame::after { content: ""; position: absolute; inset: 0; border: 1px solid #D9D2C4; border-radius: 2px; }
 .film .frame img { width: 100%; height: 100%; object-fit: cover; }
-.film .frame svg { position: absolute; left: 50%; bottom: 5%; width: 3.5rem; transform: translateX(-50%); }
+.film .frame svg { position: absolute; left: 50%; bottom: 5%; width: 3.25rem; transform: translateX(-50%); }
 .film circle { fill: #17161A; transition: fill .2s; }
 .film .frame path { fill: #F4F1EA; }
 .film .frame:hover circle { fill: #0B6574; }
-.film .title { margin-top: .75rem; font-family: var(--display); font-weight: 300; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); line-height: 1.2; letter-spacing: -.015em; }
-@media (max-width: 560px) { .film { grid-template-columns: 1fr; } .film .frame { max-width: 17rem; } }
+.film .main h2 { margin: 0; font-size: clamp(1.5rem, 1.25rem + .8vw, 1.9rem); line-height: 1.2; letter-spacing: -.018em; text-wrap: balance; }
+.film .main p { margin-top: .75rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+@media (max-width: 560px) { .film .main { grid-template-columns: minmax(0, 17rem); gap: 1.25rem; } }

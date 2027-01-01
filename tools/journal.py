@@ -215,14 +215,16 @@ POLICY = '''      <h2 id="newsletter">Newsletter</h2>
 def film(a):
     """A vertical film. A link to YouTube until it is pressed; then scripts/film.js puts the player in its place."""
     f = a.get('film')
-    return f'''        <figure class="film">
-          <a class="frame" href="https://www.youtube.com/watch?v={f['id']}" data-film="{f['id']}" data-title="{esc(f['title'])}" aria-label="Play the film: {esc(f['title'])}"><img src="/images/journal/films/{a['slug']}.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="31"/><path d="M26 20.500v23L45 32Z"/></svg></a>
-          <figcaption>
-            <p class="label">The film</p>
-            <p class="title">{inline(f['text'])}</p>
-            <p class="fine">{f['seconds']} seconds. Pressing play loads the film from YouTube. <a href="/privacy#films">Privacy</a> <span aria-hidden="true">·</span> <a href="https://www.youtube.com/watch?v={f['id']}">Watch on YouTube</a></p>
-          </figcaption>
-        </figure>
+    return f'''    <section class="shell grid film" aria-labelledby="h-film">
+      <div class="main">
+        <a class="frame" href="https://www.youtube.com/watch?v={f['id']}" data-film="{f['id']}" data-title="{esc(f['title'])}" aria-label="Play the film: {esc(f['title'])}. Loads from YouTube." title="Play the film (loads from YouTube)"><img src="/images/journal/films/{a['slug']}.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="31"/><path d="M26 20.500v23L45 32Z"/></svg></a>
+        <div>
+          <h2 id="h-film">{inline(f['heading'])}</h2>
+          <p>{f['seconds']} seconds <span aria-hidden="true">·</span> <a href="https://www.youtube.com/watch?v={f['id']}">Watch on YouTube</a></p>
+        </div>
+      </div>
+    </section>
+
 ''' if f else ''
 def plate(name, lazy=True, alt=''):
     return f'<img src="/images/journal/{name}.svg" width="1600" height="900" alt="{esc(alt)}"' + (' loading="lazy"' if lazy else ' fetchpriority="high"') + ' decoding="async">'
@@ -323,7 +325,7 @@ def article(a, all_):
       </div>
     </header>
 
-    <div class="shell grid reading">
+{film(a)}    <div class="shell grid reading">
       <nav class="side contents" aria-labelledby="h-contents">
         <details>
           <summary class="label" id="h-contents">Contents</summary>
@@ -333,7 +335,7 @@ def article(a, all_):
         </details>
       </nav>
       <div class="main">
-{film(a)}        <div class="body">
+        <div class="body">
 {a['html']}
         </div>
 {signup(wide=False)}        <section class="grounds" aria-labelledby="h-grounds">

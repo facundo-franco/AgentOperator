@@ -22,6 +22,7 @@ film:
   uploaded: 2026-12-31
   seconds: 60
   title: "2027: The Rise of the Agentic Economy | 7 Predictions"
+  heading: 2027 Outlook — The film
   text: The companion film to this outlook and its seven predictions.
 caption: The small worlds turn by themselves. The hand crank, and the dial with its seven marks, belong to a person.
 related: [how-ai-agents-change-company-economics, how-to-operate-ai-agents-safely]
