@@ -15,6 +15,14 @@ jump: [View the seven predictions, seven-predictions-for-2027]
 revisions:
   - date: 2026-12-31
     note: The argument about responsibility was made more precise, and a short note on infrastructure, interoperability and robotics was added. The predictions and percentages are unchanged.
+  - date: 2027-01-01
+    note: The companion film was added. The text, the predictions and the percentages are unchanged.
+film:
+  id: zbiRo5-C518
+  uploaded: 2026-12-31
+  seconds: 60
+  title: "2027: The Rise of the Agentic Economy | 7 Predictions"
+  text: The companion film to this outlook and its seven predictions.
 caption: The small worlds turn by themselves. The hand crank, and the dial with its seven marks, belong to a person.
 related: [how-ai-agents-change-company-economics, how-to-operate-ai-agents-safely]
 basis:

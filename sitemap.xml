@@ -33,12 +33,12 @@
   <!-- journal -->
   <url>
     <loc>https://www.agentoperator.io/journal</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/images/journal/social/journal.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://www.agentoperator.io/images/journal/social/2027-the-rise-of-the-agentic-economy.png</image:loc></image:image>
   </url>
   <url>
@@ -61,7 +61,7 @@
   </url>
   <url>
     <loc>https://www.agentoperator.io/journal/topics/emerging-autonomous-systems</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <!-- /journal -->
   <url>
@@ -74,10 +74,10 @@
   </url>
   <url>
     <loc>https://www.agentoperator.io/privacy</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.agentoperator.io/terms</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

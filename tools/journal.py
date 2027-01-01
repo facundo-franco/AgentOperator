@@ -23,7 +23,7 @@ SITE = 'https://www.agentoperator.io'
 PLATE = 'armillary'          # the Journal's own drawing
 ROWS = 8                     # illustrated rows on a page; older articles become a compact list, and the index links to the archive
 conf = yaml.safe_load((ROOT/'content'/'journal.yml').read_text('utf-8'))
-CATS, TYPES, AUTHORS = conf['categories'], conf['types'], conf['authors']
+CATS, TYPES, AUTHORS, LIST = conf['categories'], conf['types'], conf['authors'], conf.get('newsletter')
 esc = lambda s: html.escape(str(s), quote=True)
 def fail(msg): sys.exit('journal: ' + msg)
 NUM = 'No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split()
@@ -89,7 +89,8 @@ def render(a, body, where):
             h = re.sub(r'<[^>]+>', '', heads[next(n) % len(heads)]).strip(); return f'<td data-name="{h}">' if h else '<td>'
         return re.sub(r'<td>', cell, m[0])
     out = re.sub(r'<table>.*?</table>', named, out, flags=re.S)
-    out = re.sub(r'<table>(?=.*?<th[^>]*>(.*?)</th>)', lambda m: f'<div class="table" role="region" aria-label="Table: {re.sub("<[^>]+>", "", m[1])}" tabindex="0"><table>', out, flags=re.S).replace('</table>', '</table></div>')
+    out = re.sub(r'<table>(?=.*?<th[^>]*>([^\s<][^<]*)</th>)', lambda m: f'<div class="table" role="region" aria-label="Table: {re.sub("<[^>]+>", "", m[1])}" tabindex="0"><table>', out, flags=re.S).replace('</table>', '</table></div>')
+    out = re.sub(r'<th[^>]*>\s*</th>', '<th><span class="unseen">Item</span></th>', out)  # a corner cell is blank to the eye only
     out = re.sub(r'<th>', '<th scope="col">', out)
     out = re.sub(r'<td style="[^"]*"', '<td', out)
     if re.search(r'<[^>]+\sstyle=|<script', out): fail(f'{where}: inline styles and scripts are blocked by the security policy')
@@ -186,6 +187,43 @@ def page(path, title, desc, og_title, card, card_alt, main, graph, kind='website
 </html>
 '''
 
+def signup(h='h2', wide=True):
+    """The newsletter form: plain HTML, sent to Buttondown, which asks for confirmation. Nothing is published until journal.yml names the account."""
+    if not LIST: return ''
+    return f'''  <section class="signup" aria-labelledby="h-signup">
+    <div class="{'shell' if wide else 'inline'}">
+      <div>
+        <{h} class="journal-title" id="h-signup">The Agent Operator <em>newsletter</em></{h}>
+        <p>New articles, guides and research on the age of AI agents, by email.</p>
+      </div>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/{esc(LIST)}" method="post" target="_blank">
+        <label class="label" for="signup-email">Email address</label>
+        <div class="field">
+          <input type="email" id="signup-email" name="email" autocomplete="email" required aria-describedby="signup-note">
+          <input type="hidden" name="embed" value="1">
+          <button class="button" type="submit">Subscribe</button>
+        </div>
+        <p class="fine" id="signup-note">Free, and you can unsubscribe at any time. Buttondown, which sends it, opens in a new tab to finish. <a href="/privacy#newsletter">Privacy</a></p>
+      </form>
+    </div>
+  </section>
+'''
+POLICY = '''      <h2 id="newsletter">Newsletter</h2>
+      <p>If you subscribe, your email address goes directly to <a href="https://buttondown.com/">Buttondown</a>, a company based in the United States that stores the list and sends the emails for us. It also records when you subscribed and technical details of the request, such as your IP address, to prevent abuse. Its own <a href="https://buttondown.com/legal/privacy">privacy policy</a> applies.</p>
+      <p>We use your address only to send the newsletter, and only because you asked for it. We do not sell it, share it for advertising or combine it with anything else. Every email has a link to unsubscribe, and you can write to us to have your address deleted. We keep it until you do either.</p>
+'''
+def film(a):
+    """A vertical film. A link to YouTube until it is pressed; then scripts/film.js puts the player in its place."""
+    f = a.get('film')
+    return f'''        <figure class="film">
+          <a class="frame" href="https://www.youtube.com/watch?v={f['id']}" data-film="{f['id']}" data-title="{esc(f['title'])}" aria-label="Play the film: {esc(f['title'])}"><img src="/images/journal/films/{a['slug']}.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="31"/><path d="M26 20.500v23L45 32Z"/></svg></a>
+          <figcaption>
+            <p class="label">The film</p>
+            <p class="title">{inline(f['text'])}</p>
+            <p class="fine">{f['seconds']} seconds. Pressing play loads the film from YouTube. <a href="/privacy#films">Privacy</a> <span aria-hidden="true">·</span> <a href="https://www.youtube.com/watch?v={f['id']}">Watch on YouTube</a></p>
+          </figcaption>
+        </figure>
+''' if f else ''
 def plate(name, lazy=True, alt=''):
     return f'<img src="/images/journal/{name}.svg" width="1600" height="900" alt="{esc(alt)}"' + (' loading="lazy"' if lazy else ' fetchpriority="high"') + ' decoding="async">'
 def topic(a, link):
@@ -248,11 +286,13 @@ def article(a, all_):
         'datePublished': str(a['published']), 'dateModified': str(a['modified']), 'inLanguage': 'en', 'articleSection': CATS[a['category']]['name'],
         'wordCount': a['words'], 'timeRequired': f'PT{a["minutes"]}M', 'image': [f'{SITE}{card}'], 'author': {'@id': who['id']}, 'publisher': {'@id': ORG},
         'isPartOf': {'@id': f'{SITE}/journal#journal'}, 'isAccessibleForFree': True,
-        'citation': [work(t) for _, t in a['refs']]},
+        'citation': [work(t) for _, t in a['refs']],
+        **({'video': {'@type': 'VideoObject', 'name': a['film']['title'], 'description': a['film']['text'], 'uploadDate': str(a['film']['uploaded']), 'thumbnailUrl': f'{SITE}/images/journal/films/{a["slug"]}.webp', 'duration': f'PT{a["film"]["seconds"]}S',
+                      'url': f'https://www.youtube.com/watch?v={a["film"]["id"]}', 'embedUrl': f'https://www.youtube-nocookie.com/embed/{a["film"]["id"]}'}} if a.get('film') else {})},
         crumbs(url, (CATS[a['category']]['name'], f'{SITE}/journal/topics/{a["category"]}'), (a['title_plain'], url))]
     extra = (f'<meta property="article:published_time" content="{a["published"]}">\n<meta property="article:modified_time" content="{a["modified"]}">\n'
              f'<meta property="article:author" content="{SITE}{who["url"]}">\n<meta property="article:section" content="{CATS[a["category"]]["name"]}">\n'
-             f'<meta name="author" content="{who["name"]}">\n' + (f'<meta name="twitter:creator" content="{who["x"]}">\n' if who.get('x') else ''))
+             f'<meta name="author" content="{who["name"]}">\n' + (f'<meta name="twitter:creator" content="{who["x"]}">\n' if who.get('x') else '') + ('<script src="/scripts/film.js" defer></script>\n' if a.get('film') else ''))
     toc = '\n          '.join(f'<li><a href="#{t["id"]}">{t["name"]}</a></li>' for t in a['toc'])
     basis = '\n          '.join(f'<div><dt>{n}</dt><dd>{inline(a["basis"][k])}</dd></div>' for k, n in (('firsthand', 'Firsthand'), ('research', 'Independent'), ('argument', 'Argument')) if a['basis'].get(k))
     refs = '\n          '.join(f'<li id="ref-{k}">{t}</li>' for k, t in a['refs'])
@@ -293,10 +333,10 @@ def article(a, all_):
         </details>
       </nav>
       <div class="main">
-        <div class="body">
+{film(a)}        <div class="body">
 {a['html']}
         </div>
-        <section class="grounds" aria-labelledby="h-grounds">
+{signup(wide=False)}        <section class="grounds" aria-labelledby="h-grounds">
           <h2 id="h-grounds">What this rests on</h2>
           <dl>
           {basis}
@@ -377,6 +417,7 @@ def index(all_):
 
 {body}
 
+{signup()}
   <section class="chapter" id="subjects" aria-labelledby="h-subjects">
     <div class="shell">
       <h2 class="journal-title" id="h-subjects">{NUM[len(CATS)]} subjects, one <em>perspective</em></h2>
@@ -496,6 +537,7 @@ def build(out, drafts=False, redraw=False):
     between(out/'sitemap.xml', 'journal', ''.join(f'  <url>\n    <loc>{SITE}{u}</loc>\n' + (f'    <lastmod>{d}</lastmod>\n' if d else '') + (f'    <image:image><image:loc>{SITE}/images/journal/social/{i}.png</image:loc></image:image>\n' if i else '') + '  </url>\n' for u, d, i in urls))
     between(out/'llms.txt', 'journal', ''.join(f'- [{a["title_plain"]}]({SITE}/journal/{a["slug"]}): {a["description"]} {a["type"]}, {day(a["published"])}.\n' for a in all_) or 'No articles are published yet.\n')
     between(out/'index.html', 'journal', f'      {features(all_[:3])}\n' if all_ else '')
+    between(out/'index.html', 'newsletter', signup()); between(out/'privacy.html', 'newsletter', POLICY if LIST else '')
     # sharing images: drawn once, or again with --cards
     social = out/'images'/'journal'/'social'; social.mkdir(parents=True, exist_ok=True)
     jobs = [dict(out=str(social/'journal.png'), title='The human side of intelligent *agents*.', label='The Journal', plate=PLATE, url='agentoperator.io/journal')]
@@ -522,6 +564,7 @@ def broken(out):
 def preview(serve=True, port=8000):
     out = ROOT/'.preview'; shutil.rmtree(out, ignore_errors=True)
     skip = shutil.ignore_patterns('.git', '.preview', '.vercel', 'tools', 'content', 'node_modules'); shutil.copytree(ROOT, out, ignore=skip)
+    global LIST; LIST = LIST or 'preview-only'  # the forms can be seen before there is an account
     build(out, drafts=True)
     if not serve: return
     class Clean(http.server.SimpleHTTPRequestHandler):

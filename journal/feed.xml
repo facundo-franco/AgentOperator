@@ -6,7 +6,7 @@
     <atom:link href="https://www.agentoperator.io/journal/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Articles, guides and research on AI, robotics, infrastructure, business and everyday life, and on how people direct these systems and answer for them.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
     <item>
       <title>2027: The Rise of the Agentic Economy</title>
       <link>https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy</link>
@@ -31,12 +31,10 @@
 <aside class="aside argument">
 <p class="label">Our reading</p>
 <h3 id="the-same-season-in-two-columns">The same season, in two columns</h3>
-<div class="table" role="region" aria-label="Table: 
-
-" tabindex="0"><table>
+<div class="table" role="region" aria-label="Table: Touched by AI" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col"></th>
+<th scope="col"><span class="unseen">Item</span></th>
 <th scope="col">Touched by AI</th>
 <th scope="col">Completed by an agent</th>
 </tr>
@@ -112,9 +110,7 @@
 <h2 id="the-person-who-answers-for-it">The person who answers for it</h2>
 <p>I define an Agent Operator as someone who directs AI agents toward a defined outcome and remains accountable for that outcome.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-thesis" aria-label="Reference 29">[29]</a> I wrote that about building and running software. The evidence above suggests it describes something wider: the person who moves work from the touched column to the completed one.</p>
 <p>The job has five parts, and each already has a failure attached to it.</p>
-<div class="table" role="region" aria-label="Table: 
-
-The work" tabindex="0"><table>
+<div class="table" role="region" aria-label="Table: The work" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">The work</th>
@@ -155,9 +151,7 @@ The work" tabindex="0"><table>
 <p>Lawmakers have reached a similar view. The European Union’s AI Act requires that high-risk systems, such as those used in hiring or credit, can be effectively overseen by people. The rule was due in August 2026 and has been postponed to 2 December 2027.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-council" aria-label="Reference 32">[32]</a> Whether it arrives on time is one of the predictions below.</p>
 <h2 id="what-the-executives-expect">What the executives expect</h2>
 <p>Mustafa Suleyman, who runs Microsoft AI, published fifteen predictions for 2027 on 29 December.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/2027-the-rise-of-the-agentic-economy#ref-suleyman" aria-label="Reference 33">[33]</a> They deserve attention because he sees systems the public does not. They also come from someone whose company sells this technology, and they are forecasts, however confident the tone. Four bear on this subject. The right-hand column is mine.</p>
-<div class="table" role="region" aria-label="Table: 
-
-What he expects" tabindex="0"><table>
+<div class="table" role="region" aria-label="Table: What he expects" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">What he expects</th>
@@ -276,9 +270,7 @@ What he expects" tabindex="0"><table>
 </ul>
 <p>Meta built a design rule on the same idea: until prompt injection can be reliably detected, an agent should have at most two of the three in one session, and a person must supervise any task that needs them all. Meta’s third item is wider than Willison’s. It includes changing things as well as sending them.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-meta" aria-label="Reference 5">[5]</a></p>
 <p>An assistant that manages your inbox has all three on its first day. Anyone can write to it, it can read everything, and it can reply. Here is the same assistant with one of them removed.</p>
-<div class="table" role="region" aria-label="Table: 
-
-The assistant" tabindex="0"><table>
+<div class="table" role="region" aria-label="Table: The assistant" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">The assistant</th>
@@ -320,9 +312,7 @@ The assistant" tabindex="0"><table>
 <p>For everything else, constant questions have a cost: people stop reading them. In Anthropic’s study of its coding agent, people new to it let it run without approvals in about 20% of sessions. Among those with around 750 sessions, the figure was over 40%, and they also interrupted it more often. The authors describe good oversight as “being in a position to intervene when it matters”.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-anthropic" aria-label="Reference 6">[6]</a></p>
 <p>The same study contains a number that deserves more attention. Of nearly a million actions sampled from businesses and developers using Anthropic’s models, about 0.8% appeared to be irreversible.&#8288;<a class="ref" href="https://www.agentoperator.io/journal/how-to-operate-ai-agents-safely#ref-anthropic" aria-label="Reference 6">[6]</a> The sorting was done by a model and the sample leans toward software, so your share will differ. Still, it suggests that a firm rule for irreversible steps would interrupt you rarely.</p>
 <p>This concerns permission to act. The finished work is a separate matter, and <a href="https://www.agentoperator.io/methodology#steps">the methodology</a> asks for a review of that every time.</p>
-<div class="table" role="region" aria-label="Table: 
-
-Kind of action" tabindex="0"><table>
+<div class="table" role="region" aria-label="Table: Kind of action" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">Kind of action</th>

@@ -6,7 +6,7 @@ Independent research, insights and education on AI, technology, business and eve
 
 AI-native engineering is the foundation. The scope is AI and technology broadly, including infrastructure, robotics, business and everyday applications. Human agency and accountability are the editorial perspective, not a limit on the subjects covered.
 
-Research · Methodology · Practice · Journal · Education
+Journal · Research · Methodology · Practice · Education
 
 [agentoperator.io](https://www.agentoperator.io/)
 
@@ -62,7 +62,7 @@ Built with static HTML, CSS and JavaScript. Deployed on Vercel as it is, with no
 
 `fonts/*-license.txt` must stay beside the fonts.
 
-The content security policy restricts resources to files served by the website. Inline scripts and styles are not permitted.
+The content security policy restricts resources to files served by the website. There are two exceptions: a YouTube player, from `www.youtube-nocookie.com`, once a reader presses play, and newsletter forms sent to `buttondown.com`. Inline scripts and styles are not permitted.
 
 ## Publishing in the Journal
 
@@ -75,9 +75,13 @@ Needs Python 3 with `pip install markdown pyyaml`, and Node with Playwright for 
 
 The build stops if an approval, a source or a linked page is missing. An article dated in the future is left out until the site is built on or after that day. To correct a published article, edit its file, add an entry under `revisions` (`date` and `note`) and build again.
 
-In the text, `[^key]` cites a source defined by `[^key]: ...`. A block from `::: practice` to `:::` marks firsthand experience; `evidence`, `argument`, `use` and `note` work the same way. `::: forecast 3 | Economics | 65% | Title` is a numbered prediction with its area and the author’s estimate of its probability, for the annual Outlook. `jump: [Text, section-id]` in the header adds a link to one section below the brief. An Outlook is scored in public the following December, before the next one makes new predictions. `disclosure` in the header states an interest or a sponsor.
+In the text, `[^key]` cites a source defined by `[^key]: ...`. A block from `::: practice` to `:::` marks firsthand experience; `evidence`, `argument`, `use` and `note` work the same way. `::: forecast 3 | Economics | 65% | Title` is a numbered prediction with its area and the author’s estimate of its probability, for the annual Outlook. `jump: [Text, section-id]` in the header adds a link to one section below the brief. An Outlook is scored in public the following December, before the next one makes new predictions. `film` in the header (`id`, `uploaded`, `seconds`, `title`, `text`) adds a vertical YouTube film, with its cover in `images/journal/films/` under the article’s name. It loads only when it is played. `disclosure` in the header states an interest or a sponsor.
 
 The masthead and footer of Journal pages are copied from `about.html`. After changing them there, build again. The homepage’s sharing image is drawn by `node tools/brand-card.js`. Give it a new file name when it changes, and redirect the old one in `vercel.json`, so platforms fetch the current version. A new plate is a function in `tools/journal-plates.py`.
+
+## Newsletter
+
+The newsletter is sent with [Buttondown](https://buttondown.com/). To turn it on, set `newsletter` in `content/journal.yml` to the account’s username and build. The forms on the homepage, the Journal and every article, and the newsletter section of the Privacy Policy, appear together. While it is empty, none of them is published; `python3 tools/journal.py preview` still shows them. The username is public and no key is needed.
 
 ## Maintenance
 
@@ -87,7 +91,7 @@ Keep the shared masthead, footer, sitemap and discovery files consistent when up
 
 ## Rights
 
-© 2026 Agent Operator. All rights reserved. Agent Operator is an independent initiative, not a legal entity; the rights are held by Facundo Franco. This repository is public so that the site's history can be checked. It carries no open-source license: the [Terms of Use](https://www.agentoperator.io/terms) say what may be quoted and reused.
+© 2027 Agent Operator. All rights reserved. Agent Operator is an independent initiative, not a legal entity; the rights are held by Facundo Franco. This repository is public so that the site's history can be checked. It carries no open-source license: the [Terms of Use](https://www.agentoperator.io/terms) say what may be quoted and reused.
 
 The fonts in `fonts/` belong to their authors and are used under the SIL Open Font License. Each license text is in the same folder. The image of the DataCamp webinar belongs to its owner.
 

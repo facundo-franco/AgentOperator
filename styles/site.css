@@ -652,6 +652,7 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
 .table table { width: 100%; min-width: 34rem; border-collapse: collapse; text-align: left; font-size: .95em; line-height: 1.5; }
 .table th, .table td { padding: .9rem 1.5rem .9rem 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
 .table th { font-family: var(--mono); font-weight: 400; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .table td { color: var(--ink-2); }
 .table td:first-child { color: var(--ink); }
 @media (max-width: 40rem) {
@@ -756,3 +757,32 @@ main:has(> .policy) { border-bottom: 1px solid var(--rule); }
   figure, blockquote, .note, .cite, .facts div, .steps li, .refs li { break-inside: avoid; }
   p { orphans: 3; widows: 3; }
 }
+
+/* Newsletter: one quiet band in the page, never over it. */
+.signup .shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.signup { background: var(--paper-2); }
+.signup .journal-title { font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); }
+.signup .journal-title + p { margin-top: 1rem; max-width: 30rem; color: var(--ink-2); }
+.signup .label { display: block; color: var(--ink-2); }
+.signup .field { display: flex; gap: .75rem; margin-top: .6rem; }
+.signup input[type="email"] { flex: 1; min-width: 0; padding: .8rem .9rem .7rem; font: inherit; font-size: 1.0625rem; line-height: 1.4; color: var(--ink); background: var(--paper); border: 1px solid var(--underline); border-radius: 2px; }
+.signup .button { border: 0; font-family: inherit; cursor: pointer; }
+.fine { margin-top: .9rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.signup .fine { color: var(--ink-2); }
+.main .signup { max-width: var(--measure); margin-top: clamp(2.75rem, 5vw, 3.5rem); padding: clamp(1.5rem, 3vw, 2rem); }
+.main .signup .journal-title { margin: 0; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
+.main .signup form { margin-top: 1.5rem; }
+@media (max-width: 860px) { .signup .shell { grid-template-columns: 1fr; } }
+@media (max-width: 400px) { .signup .field { flex-direction: column; } }
+
+/* A vertical film beside its caption. The cover is served from this site. */
+.film { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem 2rem; align-items: end; max-width: var(--measure); margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem); }
+.film .frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border: 0; border-radius: 2px; background: #F4F1EA; }
+.film a.frame::after { content: ""; position: absolute; inset: 0; border: 1px solid #D9D2C4; border-radius: 2px; }
+.film .frame img { width: 100%; height: 100%; object-fit: cover; }
+.film .frame svg { position: absolute; left: 50%; bottom: 5%; width: 3.5rem; transform: translateX(-50%); }
+.film circle { fill: #17161A; transition: fill .2s; }
+.film .frame path { fill: #F4F1EA; }
+.film .frame:hover circle { fill: #0B6574; }
+.film .title { margin-top: .75rem; font-family: var(--display); font-weight: 300; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); line-height: 1.2; letter-spacing: -.015em; }
+@media (max-width: 560px) { .film { grid-template-columns: 1fr; } .film .frame { max-width: 17rem; } }
