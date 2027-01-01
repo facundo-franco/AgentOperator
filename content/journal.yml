@@ -1,7 +1,7 @@
 # The Journal's settings. Category and author keys are permanent: they appear in article files and in addresses.
 
 # The Buttondown username that receives newsletter sign-ups. It is public. Empty: no form is published.
-newsletter:
+newsletter: agentoperator
 
 categories:
   ai-native-engineering:
